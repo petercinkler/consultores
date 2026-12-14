@@ -1,0 +1,91 @@
+<header class="login-header">
+  <span class="brand">
+    <mat-icon aria-hidden="true">schedule</mat-icon>
+    Consultores
+  </span>
+  <app-language-menu />
+</header>
+
+<main id="main" tabindex="-1" class="login-main">
+  <mat-card class="login-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>
+        <h1 i18n="@@login.heading">Iniciar sesión</h1>
+      </mat-card-title>
+      <mat-card-subtitle i18n="@@login.subtitle"
+        >Horas y facturación para consultores</mat-card-subtitle
+      >
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (expired() && !error()) {
+        <p class="notice" role="status" i18n="@@login.expired">
+          Tu sesión expiró. Inicia sesión de nuevo para continuar.
+        </p>
+      }
+      @if (error(); as message) {
+        <p class="notice error" role="alert">{{ message }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label i18n="@@login.email">Correo electrónico</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="username" required />
+          @if (form.controls.email.hasError('required')) {
+            <mat-error i18n="@@login.email.required">Ingresa tu correo.</mat-error>
+          } @else if (form.controls.email.hasError('email')) {
+            <mat-error i18n="@@login.email.invalid">El correo no es válido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label i18n="@@login.password">Contraseña</mat-label>
+          <input
+            matInput
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            required
+          />
+          @if (form.controls.password.hasError('required')) {
+            <mat-error i18n="@@login.password.required">Ingresa tu contraseña.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="submit" [disabled]="pending()">
+          @if (pending()) {
+            <mat-spinner diameter="20" aria-hidden="true" />
+          }
+          <span i18n="@@login.submit">Entrar</span>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (showDemo()) {
+    <section class="demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" i18n="@@login.demo.heading">Cuentas demo</h2>
+      <p i18n="@@login.demo.hint">Entra con un clic. La contraseña de todas es demo1234.</p>
+      <ul>
+        @for (account of demoAccounts; track account.email) {
+          <li>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="loginAs(account)"
+              [disabled]="pending()"
+            >
+              <span class="demo-name">{{ account.name }}</span>
+              <span class="demo-role"
+                >{{ roleLabel(account.role) }}
+                @if (account.note) {
+                  · {{ account.note }}
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</main>

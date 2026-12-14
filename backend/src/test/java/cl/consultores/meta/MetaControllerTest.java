@@ -10,7 +10,10 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
+import cl.consultores.support.ImportApiSecurity;
+
 @WebMvcTest(MetaController.class)
+@ImportApiSecurity
 @TestPropertySource(properties = "app.environment=test")
 class MetaControllerTest {
 
@@ -23,6 +26,7 @@ class MetaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("consultores-api"))
                 .andExpect(jsonPath("$.environment").value("test"))
+                .andExpect(jsonPath("$.demo").value(false))
                 .andExpect(jsonPath("$.locales[0]").value("es-CL"))
                 .andExpect(jsonPath("$.currency").value("CLP"));
     }

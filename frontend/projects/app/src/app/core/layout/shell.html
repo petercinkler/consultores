@@ -1,0 +1,120 @@
+<mat-toolbar class="app-toolbar">
+  @if (isHandset()) {
+    <button
+      mat-icon-button
+      (click)="menuOpen.set(!menuOpen())"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="app-sidenav"
+      i18n-aria-label="@@shell.menu.toggle"
+      aria-label="Abrir o cerrar el menú"
+    >
+      <mat-icon aria-hidden="true">menu</mat-icon>
+    </button>
+  }
+  <a
+    class="brand"
+    routerLink="/"
+    i18n-aria-label="@@shell.brand.home"
+    aria-label="Consultores, inicio"
+  >
+    <mat-icon aria-hidden="true">schedule</mat-icon>
+    <span>Consultores</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <app-language-menu />
+
+  <button
+    mat-button
+    class="user-button"
+    [matMenuTriggerFor]="userMenu"
+    i18n-aria-label="@@shell.user.button"
+    aria-label="Menú de usuario"
+  >
+    <mat-icon aria-hidden="true">account_circle</mat-icon>
+    @if (!isHandset()) {
+      <span>{{ auth.user()?.displayName }}</span>
+    }
+  </button>
+  <mat-menu #userMenu="matMenu" xPosition="before">
+    <div class="user-summary" role="presentation">
+      <strong>{{ auth.user()?.displayName }}</strong>
+      <span>{{ auth.user()?.email }}</span>
+      <span class="role">{{ roleText() }}</span>
+    </div>
+    <mat-divider />
+    <button mat-menu-item (click)="logout()">
+      <mat-icon aria-hidden="true">logout</mat-icon>
+      <span i18n="@@shell.user.logout">Cerrar sesión</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav
+    id="app-sidenav"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset() || menuOpen()"
+    (closed)="menuOpen.set(false)"
+  >
+    <nav i18n-aria-label="@@shell.nav.label" aria-label="Navegación principal">
+      <mat-nav-list>
+        @for (item of mainItems(); track item.path) {
+          <a
+            mat-list-item
+            [routerLink]="item.path"
+            routerLinkActive
+            #rla="routerLinkActive"
+            [activated]="rla.isActive"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenuOnHandset()"
+          >
+            <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+      @if (adminItems().length) {
+        <mat-divider />
+        <h2 class="nav-heading" id="nav-admin" i18n="@@nav.adminHeading">Administración</h2>
+        <mat-nav-list aria-labelledby="nav-admin">
+          @for (item of adminItems(); track item.path) {
+            <a
+              mat-list-item
+              [routerLink]="item.path"
+              routerLinkActive
+              #rla="routerLinkActive"
+              [activated]="rla.isActive"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenuOnHandset()"
+            >
+              <mat-icon matListItemIcon aria-hidden="true">{{ item.icon }}</mat-icon>
+              <span matListItemTitle>{{ item.label }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      }
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <main id="main" tabindex="-1">
+      <router-outlet />
+    </main>
+
+    <footer class="app-footer">
+      <span>© {{ year }} Consultores</span>
+      <span class="api-status" aria-live="polite">
+        @if (apiMeta.hasValue()) {
+          <ng-container i18n="@@shell.footer.apiVersion"
+            >API {{ apiMeta.value().version }}</ng-container
+          >
+        } @else if (apiMeta.error()) {
+          <ng-container i18n="@@shell.footer.apiDown">API no disponible</ng-container>
+        }
+      </span>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

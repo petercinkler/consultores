@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.info.BuildProperties;
+import org.springframework.core.env.Environment;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,19 +19,23 @@ class MetaController {
 
     private final String version;
     private final String environment;
+    private final boolean demo;
 
     MetaController(ObjectProvider<BuildProperties> buildProperties,
-                   @Value("${app.environment}") String environment) {
+                   @Value("${app.environment}") String environment, Environment springEnvironment) {
         BuildProperties build = buildProperties.getIfAvailable();
         this.version = build != null ? build.getVersion() : "dev";
         this.environment = environment;
+        this.demo = springEnvironment.matchesProfiles("demo");
     }
 
     @GetMapping
     MetaResponse meta() {
-        return new MetaResponse("consultores-api", version, environment, List.of("es-CL", "en"), "CLP");
+        return new MetaResponse("consultores-api", version, environment, demo, List.of("es-CL", "en"), "CLP");
     }
 
-    record MetaResponse(String name, String version, String environment, List<String> locales, String currency) {
+    /** {@code demo} is true when the seeded demo accounts exist; the login page then offers them. */
+    record MetaResponse(String name, String version, String environment, boolean demo, List<String> locales,
+            String currency) {
     }
 }

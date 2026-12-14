@@ -43,6 +43,16 @@ springdoc:
 
 app:
   environment: ${APP_ENV:local}
+  security:
+    jwt:
+      issuer: consultores
+      access-token-ttl: 15m
+      refresh-token-ttl: 7d
+      private-key: ${JWT_PRIVATE_KEY:}
+      public-key: ${JWT_PUBLIC_KEY:}
+    refresh-cookie:
+      # Browsers accept Secure cookies on http://localhost, so this can stay on everywhere.
+      secure: ${REFRESH_COOKIE_SECURE:true}
 
 ---
 spring:

@@ -244,3 +244,24 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 - The frontend (Angular 22) has the Material shell: skip link, toolbar, language menu and a footer showing the API version. Home and 404 pages are lazy loaded. Production builds are localized and output `/es/` and `/en/`. The workspace includes the `ngx-chile` library stub and ESLint with the accessibility rules.
 - Docker Compose runs db, api and web: nginx serves both locales, sends `/` to the browser's preferred language and proxies `/api`.
 - GitHub Actions has 3 jobs: backend `verify`, frontend (format, lint, test, i18n drift, build), and a smoke test of the full stack through Compose.
+
+## 12. Phase 1 status: done
+- **Backend:**
+  - Flyway `V2__users_and_auth.sql` creates `app_user` and `refresh_token`. The demo seed `V1000__demo_users.sql` adds 4 users with password `demo1234`.
+  - Spring Security issues and checks its own RS256 tokens (`NimbusJwtEncoder`/`NimbusJwtDecoder`). Keys come from PEM environment variables; without them, a temporary pair is generated at startup.
+  - Endpoints: `POST /api/v1/auth/login|refresh|logout`, `GET /api/v1/auth/me`, and the admin-only `GET /api/v1/admin/users`.
+  - Refresh tokens: opaque, stored as SHA-256 hashes, rotated on every use, with reuse detection that revokes the session. They travel only in an HttpOnly, SameSite=Strict cookie scoped to `/api/v1/auth`.
+  - Errors: 401 and 403 responses, validation errors and login failures are all RFC 9457 problems with a stable `code`.
+  - `/api/v1/meta` now reports `demo: true|false`.
+- **Front end:**
+  - `AuthStore` (signals): the access token stays in memory, one refresh is shared by concurrent callers, and the session is restored from the cookie before the first route guard runs.
+  - `authInterceptor` refreshes once after a 401 and retries.
+  - Guards: `authGuard`, `roleGuard(...)` and `guestGuard`, all `CanMatch`.
+  - Pages: the login page (typed form, translated errors, one-click demo accounts, protection against open redirects), the app layout (Material side menu filtered by role, responsive, user menu, ES/EN), the dashboard with cards per role, the 403 page, and lazy placeholder routes for the areas that come in phases 3 and 4.
+  - The initial bundle is 345 kB (93 kB over the wire).
+- **Tests:**
+  - Backend: 24, of which 20 run without Docker (security rules with real signed tokens, rotation and reuse logic, PEM parsing). The 4 Testcontainers tests cover the full flow against Postgres.
+  - Front end: 24 unit tests (store, interceptor, guards, login, layout).
+  - The CI Compose smoke test now also signs in through nginx.
+- **Checked by hand against PostgreSQL 18:** the migrations and the demo seed apply, Hibernate schema validation passes, and curl confirmed login (wrong password and unknown e-mail give the same 401), `/me`, 403 for the wrong role, refresh rotation, reuse detection that revokes the session, and logout.
+- **Not yet run anywhere:** Docker Compose and the Testcontainers tests, which need Docker. CI will run them.

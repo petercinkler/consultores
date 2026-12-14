@@ -26,6 +26,9 @@ services:
       DB_URL: jdbc:postgresql://db:5432/consultores
       DB_USER: consultores
       DB_PASSWORD: ${DB_PASSWORD:-consultores}
+      # Unset → the API generates a temporary key pair (sessions end on every restart).
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:-}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
     depends_on:
       db:
         condition: service_healthy

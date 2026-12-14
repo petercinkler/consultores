@@ -5,6 +5,8 @@ export interface ApiMeta {
   name: string;
   version: string;
   environment: string;
+  /** True when the API runs with seeded demo accounts. */
+  demo: boolean;
   locales: string[];
   currency: string;
 }

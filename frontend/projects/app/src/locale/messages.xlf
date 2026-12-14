@@ -1,41 +1,265 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="es-CL">
   <file id="ngi18n" original="ng.template">
+    <unit id="nav.documents">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:7</note>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:25</note>
+      </notes>
+      <segment>
+        <source>Mis documentos</source>
+      </segment>
+    </unit>
+    <unit id="nav.profile">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:8</note>
+      </notes>
+      <segment>
+        <source>Mi perfil</source>
+      </segment>
+    </unit>
+    <unit id="route.login.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:18</note>
+      </notes>
+      <segment>
+        <source>Iniciar sesión</source>
+      </segment>
+    </unit>
+    <unit id="route.home.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:29</note>
+      </notes>
+      <segment>
+        <source>Inicio</source>
+      </segment>
+    </unit>
+    <unit id="route.forbidden.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:68</note>
+      </notes>
+      <segment>
+        <source>Sin acceso</source>
+      </segment>
+    </unit>
+    <unit id="route.notFound.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:73</note>
+      </notes>
+      <segment>
+        <source>Página no encontrada</source>
+      </segment>
+    </unit>
     <unit id="shell.skipLink">
       <notes>
-        <note category="location">projects/app/src/app/app.html:1,3</note>
+        <note category="location">projects/app/src/app/app.ts:9,11</note>
       </notes>
       <segment>
         <source>Saltar al contenido principal</source>
       </segment>
     </unit>
-    <unit id="shell.brand.home">
+    <unit id="problem.invalidCredentials">
       <notes>
-        <note category="location">projects/app/src/app/app.html:4,5</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:24</note>
       </notes>
       <segment>
-        <source>Consultores, inicio</source>
+        <source>Correo o contraseña incorrectos.</source>
       </segment>
     </unit>
-    <unit id="shell.nav.label">
+    <unit id="problem.forbidden">
       <notes>
-        <note category="location">projects/app/src/app/app.html:9,10</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:26</note>
       </notes>
       <segment>
-        <source>Navegación principal</source>
+        <source>Tu rol no permite esta acción.</source>
+      </segment>
+    </unit>
+    <unit id="problem.unauthorized">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:29</note>
+      </notes>
+      <segment>
+        <source>Tu sesión terminó. Inicia sesión de nuevo.</source>
+      </segment>
+    </unit>
+    <unit id="problem.validation">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:31</note>
+      </notes>
+      <segment>
+        <source>Revisa los campos marcados.</source>
+      </segment>
+    </unit>
+    <unit id="problem.network">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:34</note>
+      </notes>
+      <segment>
+        <source>No hay conexión con el servidor.</source>
+      </segment>
+    </unit>
+    <unit id="problem.unexpected">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:36</note>
+      </notes>
+      <segment>
+        <source>Ocurrió un error inesperado. Inténtalo de nuevo.</source>
+      </segment>
+    </unit>
+    <unit id="role.admin">
+      <notes>
+        <note category="location">projects/app/src/app/core/auth/role-label.ts:6</note>
+      </notes>
+      <segment>
+        <source>Administrador</source>
+      </segment>
+    </unit>
+    <unit id="role.manager">
+      <notes>
+        <note category="location">projects/app/src/app/core/auth/role-label.ts:8</note>
+      </notes>
+      <segment>
+        <source>Jefe de proyecto</source>
+      </segment>
+    </unit>
+    <unit id="role.contractor">
+      <notes>
+        <note category="location">projects/app/src/app/core/auth/role-label.ts:10</note>
+      </notes>
+      <segment>
+        <source>Consultor</source>
       </segment>
     </unit>
     <unit id="shell.language.button">
       <notes>
-        <note category="location">projects/app/src/app/app.html:19,21</note>
+        <note category="location">projects/app/src/app/core/layout/language-menu.ts:19,21</note>
       </notes>
       <segment>
         <source>Cambiar idioma</source>
       </segment>
     </unit>
+    <unit id="nav.home">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:16</note>
+      </notes>
+      <segment>
+        <source>Inicio</source>
+      </segment>
+    </unit>
+    <unit id="nav.timesheets">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:19</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheets.routes.ts:4</note>
+      </notes>
+      <segment>
+        <source>Mis horas</source>
+      </segment>
+    </unit>
+    <unit id="nav.approvals">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:31</note>
+        <note category="location">projects/app/src/app/features/approvals/approvals.routes.ts:4</note>
+      </notes>
+      <segment>
+        <source>Aprobaciones</source>
+      </segment>
+    </unit>
+    <unit id="nav.invoices">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:37</note>
+        <note category="location">projects/app/src/app/features/invoices/invoices.routes.ts:4</note>
+      </notes>
+      <segment>
+        <source>Facturas</source>
+      </segment>
+    </unit>
+    <unit id="nav.clients">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:43</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:13</note>
+      </notes>
+      <segment>
+        <source>Clientes</source>
+      </segment>
+    </unit>
+    <unit id="nav.contractors">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:50</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:14</note>
+      </notes>
+      <segment>
+        <source>Consultores</source>
+      </segment>
+    </unit>
+    <unit id="nav.projects">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:57</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:15</note>
+      </notes>
+      <segment>
+        <source>Proyectos</source>
+      </segment>
+    </unit>
+    <unit id="nav.tax">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/nav-items.ts:64</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:16</note>
+      </notes>
+      <segment>
+        <source>Impuestos y UF</source>
+      </segment>
+    </unit>
+    <unit id="shell.menu.toggle">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:9,11</note>
+      </notes>
+      <segment>
+        <source>Abrir o cerrar el menú</source>
+      </segment>
+    </unit>
+    <unit id="shell.brand.home">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:18,20</note>
+      </notes>
+      <segment>
+        <source>Consultores, inicio</source>
+      </segment>
+    </unit>
+    <unit id="shell.user.button">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:33,35</note>
+      </notes>
+      <segment>
+        <source>Menú de usuario</source>
+      </segment>
+    </unit>
+    <unit id="shell.user.logout">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:49,51</note>
+      </notes>
+      <segment>
+        <source>Cerrar sesión</source>
+      </segment>
+    </unit>
+    <unit id="shell.nav.label">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:61,63</note>
+      </notes>
+      <segment>
+        <source>Navegación principal</source>
+      </segment>
+    </unit>
+    <unit id="nav.adminHeading">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:81,82</note>
+      </notes>
+      <segment>
+        <source>Administración</source>
+      </segment>
+    </unit>
     <unit id="shell.footer.apiVersion">
       <notes>
-        <note category="location">projects/app/src/app/app.html:46,47</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:112,113</note>
       </notes>
       <segment>
         <source>API <ph id="0" equiv="INTERPOLATION" disp="{{ apiMeta.value().version }}"/></source>
@@ -43,42 +267,234 @@
     </unit>
     <unit id="shell.footer.apiDown">
       <notes>
-        <note category="location">projects/app/src/app/app.html:48,51</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:115,117</note>
       </notes>
       <segment>
         <source>API no disponible</source>
       </segment>
     </unit>
-    <unit id="route.home.title">
+    <unit id="dashboard.card.timesheets.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:11</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:22</note>
       </notes>
       <segment>
-        <source>Inicio · Consultores</source>
+        <source>Mis horas</source>
       </segment>
     </unit>
-    <unit id="route.notFound.title">
+    <unit id="dashboard.card.timesheets.body">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:16</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:23</note>
       </notes>
       <segment>
-        <source>Página no encontrada · Consultores</source>
+        <source>Registra las horas de la semana y envíalas a aprobación.</source>
       </segment>
     </unit>
-    <unit id="home.heading">
+    <unit id="dashboard.card.documents.title">
       <notes>
-        <note category="location">projects/app/src/app/features/home/home.ts:8,9</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:29</note>
+      </notes>
+      <segment>
+        <source>Mis documentos</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.documents.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:30</note>
+      </notes>
+      <segment>
+        <source>Revisa las facturas y boletas emitidas a tu nombre.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.approvals.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:36</note>
+      </notes>
+      <segment>
+        <source>Aprobaciones</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.approvals.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:37</note>
+      </notes>
+      <segment>
+        <source>Semanas enviadas por los consultores de tus proyectos.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.invoices.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:43</note>
+      </notes>
+      <segment>
+        <source>Facturas</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.invoices.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:44</note>
+      </notes>
+      <segment>
+        <source>Emite facturas o boletas de honorarios a partir de horas aprobadas.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.tax.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:50</note>
+      </notes>
+      <segment>
+        <source>Impuestos y UF</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.tax.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:51</note>
+      </notes>
+      <segment>
+        <source>Tasas de IVA y retención vigentes, y valores de la UF.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.greeting">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:61,62</note>
+      </notes>
+      <segment>
+        <source>Hola, <ph id="0" equiv="INTERPOLATION" disp="{{ firstName() }}"/></source>
+      </segment>
+    </unit>
+    <unit id="dashboard.card.open">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:79,80</note>
+      </notes>
+      <segment>
+        <source>Abrir</source>
+      </segment>
+    </unit>
+    <unit id="forbidden.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/forbidden/forbidden.ts:9,10</note>
+      </notes>
+      <segment>
+        <source>No tienes acceso a esta página</source>
+      </segment>
+    </unit>
+    <unit id="forbidden.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/forbidden/forbidden.ts:11,13</note>
+      </notes>
+      <segment>
+        <source> Tu rol no permite abrir esta sección. Si crees que es un error, habla con un administrador. </source>
+      </segment>
+    </unit>
+    <unit id="forbidden.back">
+      <notes>
+        <note category="location">projects/app/src/app/features/forbidden/forbidden.ts:13,16</note>
+      </notes>
+      <segment>
+        <source>Volver al inicio</source>
+      </segment>
+    </unit>
+    <unit id="login.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Iniciar sesión</source>
+      </segment>
+    </unit>
+    <unit id="login.subtitle">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:16,18</note>
       </notes>
       <segment>
         <source>Horas y facturación para consultores</source>
       </segment>
     </unit>
-    <unit id="home.intro">
+    <unit id="login.expired">
       <notes>
-        <note category="location">projects/app/src/app/features/home/home.ts:10,13</note>
+        <note category="location">projects/app/src/app/features/login/login.html:23,25</note>
       </notes>
       <segment>
-        <source> Registra horas, apruébalas y emite facturas o boletas de honorarios con IVA, retención y montos en CLP o UF. </source>
+        <source> Tu sesión expiró. Inicia sesión de nuevo para continuar. </source>
+      </segment>
+    </unit>
+    <unit id="login.email">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:32,33</note>
+      </notes>
+      <segment>
+        <source>Correo electrónico</source>
+      </segment>
+    </unit>
+    <unit id="login.email.required">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Ingresa tu correo.</source>
+      </segment>
+    </unit>
+    <unit id="login.email.invalid">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:37,39</note>
+      </notes>
+      <segment>
+        <source>El correo no es válido.</source>
+      </segment>
+    </unit>
+    <unit id="login.password">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:42,43</note>
+      </notes>
+      <segment>
+        <source>Contraseña</source>
+      </segment>
+    </unit>
+    <unit id="login.password.required">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:51,53</note>
+      </notes>
+      <segment>
+        <source>Ingresa tu contraseña.</source>
+      </segment>
+    </unit>
+    <unit id="login.submit">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:59,61</note>
+      </notes>
+      <segment>
+        <source>Entrar</source>
+      </segment>
+    </unit>
+    <unit id="login.demo.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:67,68</note>
+      </notes>
+      <segment>
+        <source>Cuentas demo</source>
+      </segment>
+    </unit>
+    <unit id="login.demo.hint">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.html:68,70</note>
+      </notes>
+      <segment>
+        <source>Entra con un clic. La contraseña de todas es demo1234.</source>
+      </segment>
+    </unit>
+    <unit id="login.demo.factura">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.ts:33</note>
+      </notes>
+      <segment>
+        <source>emite facturas</source>
+      </segment>
+    </unit>
+    <unit id="login.demo.boleta">
+      <notes>
+        <note category="location">projects/app/src/app/features/login/login.ts:39</note>
+      </notes>
+      <segment>
+        <source>emite boletas de honorarios</source>
       </segment>
     </unit>
     <unit id="notFound.heading">
@@ -103,6 +519,14 @@
       </notes>
       <segment>
         <source>Volver al inicio</source>
+      </segment>
+    </unit>
+    <unit id="comingSoon.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/placeholder/coming-soon.ts:16,18</note>
+      </notes>
+      <segment>
+        <source>Esta sección se construye en la fase <ph id="0" equiv="INTERPOLATION" disp="{{ phase() }}"/> del proyecto.</source>
       </segment>
     </unit>
   </file>
