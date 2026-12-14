@@ -1,0 +1,205 @@
+# Consultores — Contractor Time & Invoice Tracker (Chile)
+
+A full-stack portfolio project: Angular + Spring Boot. Contractors log hours, managers approve them, and the app issues invoices that follow Chilean rules. The CRUD is ordinary. The value is in the patterns and the local business rules, which recruiters at Chilean banks, fintechs and consultancies will recognize.
+
+**One-command start:** `docker compose up --build` → http://localhost:8080 (seeded demo users for each role).
+
+---
+
+## 1. What the project shows
+
+| Area | What it demonstrates |
+|---|---|
+| Angular | Signals-based state, a typed reactive-forms wizard, role-based functional guards, lazy-loaded routes, ES/EN i18n, WCAG 2.2 AA accessibility |
+| Reusable library | `ngx-chile`: RUT validator and formatted input, CLP and UF pipes. Built as a separate Angular library that could be published to npm |
+| Chilean rules | RUT check digit, CLP with no decimals, UF amounts, 19% IVA on facturas, boleta de honorarios with a yearly retention rate stored as data |
+| Java / Spring | Spring Boot, Spring Security with JWT, Flyway, JPA, Bean Validation (`@Rut`), ProblemDetail errors, OpenAPI |
+| Quality | Testcontainers (real Postgres), Vitest, Playwright + axe, GitHub Actions CI |
+| Ops | Docker Compose (db + api + web), health checks, demo seed data |
+
+---
+
+## 2. Stack
+
+- **Front end:** Angular 22 on Node 24 (standalone components, zoneless, signals, new control flow, Vitest), **Angular Material 3**, `@angular/localize` (es-CL is the source locale, en is the translation), angular-eslint with the template accessibility rules.
+- **Back end:** Java 25 (LTS), Spring Boot 4, Spring Web, Spring Data JPA, Spring Security with the OAuth2 Resource Server (self-issued JWTs through `NimbusJwtEncoder`, no third-party JWT library), Flyway, PostgreSQL 18, springdoc-openapi.
+- **Build:** Maven (wrapper) and npm workspaces. The Angular app and the `ngx-chile` library live in one Angular workspace.
+- **Tests:** JUnit 5, AssertJ, Testcontainers, Spring Security Test, ArchUnit (optional); Vitest for Angular unit tests; Playwright + `@axe-core/playwright` for e2e and accessibility.
+
+### Repository layout
+```
+consultores/
+├── backend/                 Spring Boot (Maven)
+│   └── src/main/resources/db/migration/   Flyway V1__… V2__…
+├── frontend/                Angular workspace
+│   ├── projects/app/        the application
+│   └── projects/ngx-chile/  reusable library (RUT, CLP, UF)
+├── e2e/                     Playwright
+├── docker-compose.yml
+└── .github/workflows/ci.yml
+```
+
+---
+
+## 3. Domain model
+
+```
+User ── role: ADMIN | MANAGER | CONTRACTOR
+Contractor (1:1 User) ── rut, nombre, documentType: FACTURA | BOLETA_HONORARIOS, hourlyRate (CLP or UF)
+Client ── rut, razonSocial, giro, direccion, comuna
+Project ── client, name, manager, defaultRate, active
+TimeEntry ── contractor, project, date, hours (0.25 steps), description
+Timesheet ── contractor, weekStart, status: DRAFT → SUBMITTED → APPROVED | REJECTED (with comment)
+Invoice ── number, contractor, client, period, documentType, currency (CLP | UF),
+           ufValue + ufDate (snapshot), lines[], neto, iva, retencion, total, liquido, status: DRAFT | ISSUED | PAID | VOID
+TaxRate ── kind: IVA | RETENCION_HONORARIOS, rate, validFrom, validTo (nullable)
+UfValue ── date, value (cache of daily UF values)
+```
+
+---
+
+## 4. Chilean business rules
+
+### 4.1 RUT
+- Format `12.345.678-5`. The check digit uses modulo 11: multiply the digits from right to left by 2,3,4,5,6,7,2,3,… and add them up; `dv = 11 − (sum mod 11)`. A result of 11 gives `0` and 10 gives `K`.
+- Store it normalized (`12345678-5`, uppercase K). Show it formatted.
+- **Front end (`ngx-chile`):**
+  - `rutValidator(): ValidatorFn`. Its error keys are `rutFormat` and `rutCheckDigit`, so the message can say which part is wrong.
+  - `RutInputDirective` (a `ControlValueAccessor`). It formats while the user types, keeps the caret where it belongs, emits the normalized value to the model, and accepts pasted text with or without dots.
+  - `RutPipe` formats RUTs for display.
+- **Back end:** a `Rut` value object (a record, normalized in its constructor), a `@Rut` Bean Validation constraint, and a JPA `AttributeConverter`.
+- Both sides run the **same test vectors** from one shared JSON file, including `K` and `0` check digits, too-short input and leading zeros.
+
+### 4.2 CLP and UF
+- CLP has no decimals. Use `long` (or `BigDecimal` with scale 0) on the back end and round with `HALF_UP` at defined points only. Display `$1.234.567` through the `es-CL` locale.
+- UF is shown as `UF 12,50` in Spanish and `UF 12.50` in English, with 2 to 4 decimals stored as `BigDecimal(…, 4)`.
+- An invoice priced in UF keeps a **snapshot of the UF value and its date**. The CLP totals are computed from that snapshot, so a reissued PDF never changes.
+- **UF source:** a `UfRateProvider` interface. The default uses the CMF Chile API (an API key goes in an environment variable). A fallback uses mindicador.cl. The daily value is cached in `uf_value`. The demo seed includes UF values so the app also works offline.
+
+### 4.3 Invoice math
+Each invoice has one document type, and the two types never mix:
+
+| | Factura (afecta) | Boleta de honorarios |
+|---|---|---|
+| Base | Neto = Σ lines | Bruto = Σ lines |
+| Tax | IVA = round(neto × IVA rate) | Retención = round(bruto × retention rate) |
+| Result | Total = neto + IVA | Líquido = bruto − retención (the client pays the retención to SII) |
+| IVA | yes | **no**, boletas de honorarios are exempt |
+
+- The rates come from `tax_rate`, chosen by the **issue date** (`validFrom ≤ date < validTo`). Nothing is hard-coded. An ADMIN-only settings screen lists rates and adds new ones, and its validation forbids overlapping periods.
+- Seed the retention schedule set by Ley 21.133 (for example 13.75% in 2024, 14.5% in 2025, 15.25% in 2026, rising to 17%). **Check the figures against SII before seeding**, because the schedule has been changed before.
+- Rounding happens once per tax amount, on the total rather than per line, matching SII practice. Unit tests cover the edge cases.
+- All of this lives in a single `InvoiceCalculator` domain service, a pure function with no Spring dependency. It is the most heavily tested class in the project.
+
+---
+
+## 5. Back end (Spring Boot)
+
+- **Packages by feature:** `auth`, `contractor`, `client`, `project`, `timesheet`, `invoice`, `tax`, `uf`, `shared`. ArchUnit rules keep the domain free of web and persistence imports.
+- **Security**
+  - `POST /api/auth/login` returns a short-lived access JWT (15 min) in the response body and a refresh token in an `HttpOnly; Secure; SameSite=Strict` cookie. Refresh tokens are stored hashed and rotated on every use.
+  - Tokens are signed with RS256. Dev keys are generated on first start; in prod they come from an environment variable.
+  - The access token carries a `roles` claim, mapped to `GrantedAuthority`.
+  - Authorization is checked in two places: URL rules in the `SecurityFilterChain` and `@PreAuthorize` on services. Ownership is enforced as well: a contractor sees only their own data, and a manager sees only their projects.
+  - Passwords are hashed with BCrypt (Argon2 is optional).
+- **API:** REST under `/api/v1`. Errors use `ProblemDetail` (RFC 9457) with field errors whose keys the front end can translate. Lists are paginated. Optimistic locking (`@Version`) applies to timesheets and invoices.
+- **Flyway:** `V1__schema.sql`, `V2__tax_rates.sql` (seed), `V3__demo_data.sql` (only under the `demo` profile, from a separate location). Hibernate runs with `ddl-auto=validate`.
+- **SII (mock only):** a `SiiDteGateway` port with one adapter, `MockSiiDteGateway`. When an invoice is issued it is "sent": the mock returns a simulated folio and track ID, a configurable delay, and either *aceptado* or *rechazado* (for example, a test RUT that always gets rejected). The invoice stores the response, and the UI shows a **SIMULADO** badge. A real integration would only need a new adapter. The README says plainly that no real DTE is issued.
+- **Invoice PDF:** OpenPDF or Thymeleaf + Flying Saucer. A bilingual layout shows RUTs, CLP and UF. This is optional and comes in phase 5.
+- **Observability:** Actuator health and info, structured JSON logs.
+
+### Tests
+- `InvoiceCalculatorTest` is parameterized and covers IVA, retention by year and UF conversion.
+- `RutTest` uses the shared vectors.
+- Repository and integration tests run against `@Testcontainers` with `PostgreSQLContainer` and `@ServiceConnection`, so the Flyway migrations run against real Postgres.
+- Security tests check that each role reaches only its own endpoints (403 and 401 cases) and that ownership rules hold.
+- UF provider tests use WireMock.
+
+---
+
+## 6. Front end (Angular)
+
+### 6.1 State: signals
+- Services expose stores built on `signal()`, `computed()` and `linkedSignal()`, and load data with `resource()` / `httpResource()`. The project does not use NgRx; the README explains why, in one paragraph.
+- `AuthStore` holds `user`, `roles` (a computed signal) and `isAuthenticated`. The access token stays in memory only. A functional interceptor attaches the token and runs a single-flight refresh after a 401.
+- `TimesheetStore` holds the week, its entries and computed totals per day and per project, with optimistic updates.
+
+### 6.2 Routing, guards and lazy loading
+```
+/login
+/timesheets/**    CONTRACTOR        (lazy loadChildren)
+/approvals/**     MANAGER
+/invoices/**      MANAGER, ADMIN    (the wizard lives here)
+/admin/**         ADMIN             (clients, contractors, tax rates)
+```
+- `roleGuard(...roles)` is a `CanMatchFn` factory, so the code for a forbidden route is never even downloaded. `authGuard` redirects to `/login?returnUrl=…`.
+- Each feature is a lazy route with its own providers. Heavy widgets load through `@defer`.
+
+### 6.3 Invoice wizard (typed reactive forms)
+Strongly typed `FormGroup<…>` built with `NonNullableFormBuilder`. There is one form group per step, and the steps sit inside a parent group:
+1. **Cliente y período:** pick the client (its RUT is shown formatted) and the date range.
+2. **Horas:** pick from the approved, not-yet-invoiced time entries, in a `FormArray` of line items. Hours and rates can be edited per line.
+3. **Documento:** factura or boleta, currency CLP or UF, the UF date. The UF value is fetched and shown.
+4. **Revisión:** a computed summary with neto/IVA/total or bruto/retención/líquido. The front end only previews these figures; the server's calculation is authoritative, and the confirm step shows the server's numbers.
+- Validators: cross-field checks (the period start must be before its end, at least one line) and an async validator that warns when the period overlaps an earlier invoice.
+- An unsaved-changes `CanDeactivateFn`. The draft is kept in `sessionStorage` so a page reload doesn't lose it.
+
+### 6.4 i18n (ES/EN)
+- `@angular/localize`: the source language is **es-CL**, with translations into `en`. Both locales are built and served under `/es/` and `/en/` by nginx, and the language toggle switches between them.
+- Run `registerLocaleData` for es-CL, so dates, numbers and CLP format correctly. Error messages from the server are translated through the ProblemDetail field keys.
+- CI fails if a message ID has no translation (`ng extract-i18n` is run and compared against the committed file).
+
+### 6.5 Accessibility (WCAG 2.2 AA)
+- Every input has a label. Errors are linked through `aria-describedby` and announced on submit. The wizard uses a `<nav>` with `aria-current="step"`, and focus moves to the step heading.
+- Running totals are announced in an `aria-live="polite"` region. The time grid is a real `<table>` that can be edited from the keyboard. Visible focus, colour contrast and `prefers-reduced-motion` are all checked.
+- The RUT input announces its formatting rule in the hint text and never blocks paste.
+- Playwright + axe runs on every main page in both languages, and CI fails on serious violations.
+
+### 6.6 The `ngx-chile` library
+`rutValidator`, `RutInputDirective`, `RutPipe`, `ClpPipe`, `UfPipe`, plus a `provideChileLocale()` helper. The library has its own README, tests and a short demo page. Publishing it to npm is optional but makes a good talking point.
+
+---
+
+## 7. Docker Compose
+```yaml
+services:
+  db:   postgres:18-alpine, with a healthcheck and a named volume
+  api:  backend (multi-stage Dockerfile: Maven build → a distroless or Temurin JRE image), SPRING_PROFILES_ACTIVE=demo, depends_on db healthy
+  web:  frontend (multi-stage: node build → nginx), serves /es and /en, proxies /api to api
+```
+- Optional `mailpit` for "invoice sent" emails.
+- A `.env.example` holds the CMF key and JWT settings. The app runs without a CMF key, using the seeded UF values.
+- Demo logins are listed in the README (`admin@demo.cl`, `manager@demo.cl`, `contractor@demo.cl`): one contractor who bills with facturas and one who bills with boletas.
+
+---
+
+## 8. Phases
+
+| # | Phase | Done when |
+|---|---|---|
+| 0 | Skeleton | Monorepo, Compose up with an empty API and Angular shell, CI green |
+| 1 | Auth | Login, JWT and refresh, role guards, seeded users, security tests |
+| 2 | Chilean core | `Rut`/`@Rut` and `ngx-chile` with shared vectors; `tax_rate` and `InvoiceCalculator` with full tests; UF provider and cache |
+| 3 | Time tracking | Clients, projects, weekly timesheet grid (signals), submit, approve and reject flow |
+| 4 | Invoicing | The wizard, server-side issuing, the mock SII submission and its status, invoice list and detail, tax-rate admin screen |
+| 5 | Polish | ES/EN complete, axe clean, PDF, README with screenshots and an architecture diagram, short demo GIF |
+| 6 | Public deploy | Hosted demo with a database that resets every night, a demo-mode banner, HTTPS, and the link in the README |
+
+Phase 2 comes before the CRUD on purpose: the local business rules are what set the project apart, so they should be solid and well tested first.
+
+---
+
+## 9. README talking points (for recruiters)
+- "Run `docker compose up`, log in as the manager, issue a boleta de honorarios: the retention comes from the rate in force on the issue date, which an admin can update when SII changes it."
+- A short "Decisions" section: signals instead of NgRx, compile-time i18n, self-issued JWTs through Spring's own encoder, money stored as integer CLP, UF snapshots kept on each invoice.
+
+## 10. Decisions (2026-12-14)
+- **UI kit:** Angular Material.
+- **SII electronic invoicing:** out of scope. A mock gateway (`SiiDteGateway` / `MockSiiDteGateway`) keeps the call in the invoicing flow so the seam is visible. See §5.
+- **Public deployment:** yes, in phase 6. The code is ready for it already: all configuration comes from environment variables (`PORT`, `DB_URL`, `API_UPSTREAM`), nginx serves one origin and proxies `/api`, the containers run as non-root, and readiness and liveness probes are in place. Choose the host when phase 6 starts.
+
+## 11. Phase 0 status: done
+- The backend (Spring Boot 4.2, Java 25) has `GET /api/v1/meta`, actuator health with probes, Swagger UI at `/api/docs`, a Flyway baseline and a `demo` profile with its own migration folder. Its full-context test runs against Postgres through Testcontainers and is skipped when Docker is not available.
+- The frontend (Angular 22) has the Material shell: skip link, toolbar, language menu and a footer showing the API version. Home and 404 pages are lazy loaded. Production builds are localized and output `/es/` and `/en/`. The workspace includes the `ngx-chile` library stub and ESLint with the accessibility rules.
+- Docker Compose runs db, api and web: nginx serves both locales, sends `/` to the browser's preferred language and proxies `/api`.
+- GitHub Actions has 3 jobs: backend `verify`, frontend (format, lint, test, i18n drift, build), and a smoke test of the full stack through Compose.

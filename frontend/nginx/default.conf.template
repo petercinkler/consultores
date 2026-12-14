@@ -1,0 +1,49 @@
+# Rendered by the nginx image's envsubst step: only defined env vars (API_UPSTREAM) are replaced.
+
+map $http_accept_language $preferred_lang {
+    default es;
+    ~*^en   en;
+}
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    server_tokens off;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Bare root: send the visitor to their language (Spanish unless the browser prefers English).
+    location = / {
+        return 302 /$preferred_lang/;
+    }
+
+    location /api/ {
+        proxy_pass ${API_UPSTREAM};
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $http_host;
+    }
+
+    # Each locale is its own SPA build; unknown paths fall back to that build's index.html.
+    location ~ ^/(es|en)/ {
+        try_files $uri /$1/index.html;
+    }
+
+    # Hashed bundles never change: cache them for a year. index.html is always revalidated.
+    location ~* \.(?:js|css|woff2?|ico|svg|png)$ {
+        try_files $uri =404;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location ~ /index\.html$ {
+        add_header Cache-Control "no-cache";
+    }
+}

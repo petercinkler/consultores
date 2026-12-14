@@ -1,0 +1,51 @@
+# One command: docker compose up --build   →   http://localhost:8080
+name: consultores
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: consultores
+      POSTGRES_USER: consultores
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-consultores}
+    volumes:
+      - db-data:/var/lib/postgresql
+    ports:
+      - "${DB_PORT:-5432}:5432"   # handy for running the API from an IDE
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U consultores -d consultores"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      APP_ENV: docker
+      DB_URL: jdbc:postgresql://db:5432/consultores
+      DB_USER: consultores
+      DB_PASSWORD: ${DB_PASSWORD:-consultores}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # The JRE image has bash but no guaranteed curl: talk HTTP over /dev/tcp.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+  web:
+    build: ./frontend
+    environment:
+      API_UPSTREAM: http://api:8080
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:

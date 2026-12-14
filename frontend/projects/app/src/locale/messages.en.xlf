@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="es-CL" trgLang="en">
+  <file id="ngi18n" original="ng.template">
+    <unit id="shell.skipLink">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:1,3</note>
+      </notes>
+      <segment>
+        <source>Saltar al contenido principal</source>
+        <target>Skip to main content</target>
+      </segment>
+    </unit>
+    <unit id="shell.brand.home">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Consultores, inicio</source>
+        <target>Consultores, home</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.label">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Navegación principal</source>
+        <target>Main navigation</target>
+      </segment>
+    </unit>
+    <unit id="shell.language.button">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:19,21</note>
+      </notes>
+      <segment>
+        <source>Cambiar idioma</source>
+        <target>Change language</target>
+      </segment>
+    </unit>
+    <unit id="shell.footer.apiVersion">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:46,47</note>
+      </notes>
+      <segment>
+        <source>API <ph id="0" equiv="INTERPOLATION" disp="{{ apiMeta.value().version }}"/></source>
+        <target>API <ph id="0" equiv="INTERPOLATION" disp="{{ apiMeta.value().version }}"/></target>
+      </segment>
+    </unit>
+    <unit id="shell.footer.apiDown">
+      <notes>
+        <note category="location">projects/app/src/app/app.html:48,51</note>
+      </notes>
+      <segment>
+        <source>API no disponible</source>
+        <target>API unavailable</target>
+      </segment>
+    </unit>
+    <unit id="route.home.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:11</note>
+      </notes>
+      <segment>
+        <source>Inicio · Consultores</source>
+        <target>Home · Consultores</target>
+      </segment>
+    </unit>
+    <unit id="route.notFound.title">
+      <notes>
+        <note category="location">projects/app/src/app/app.routes.ts:16</note>
+      </notes>
+      <segment>
+        <source>Página no encontrada · Consultores</source>
+        <target>Page not found · Consultores</target>
+      </segment>
+    </unit>
+    <unit id="home.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/home/home.ts:8,9</note>
+      </notes>
+      <segment>
+        <source>Horas y facturación para consultores</source>
+        <target>Time tracking and invoicing for contractors</target>
+      </segment>
+    </unit>
+    <unit id="home.intro">
+      <notes>
+        <note category="location">projects/app/src/app/features/home/home.ts:10,13</note>
+      </notes>
+      <segment>
+        <source> Registra horas, apruébalas y emite facturas o boletas de honorarios con IVA, retención y montos en CLP o UF. </source>
+        <target>Log hours, get them approved, and issue facturas or boletas de honorarios with IVA, retention, and amounts in CLP or UF.</target>
+      </segment>
+    </unit>
+    <unit id="notFound.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/not-found/not-found.ts:9,10</note>
+      </notes>
+      <segment>
+        <source>Página no encontrada</source>
+        <target>Page not found</target>
+      </segment>
+    </unit>
+    <unit id="notFound.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/not-found/not-found.ts:10,11</note>
+      </notes>
+      <segment>
+        <source>La dirección que buscas no existe o fue movida.</source>
+        <target>The address you are looking for does not exist or has moved.</target>
+      </segment>
+    </unit>
+    <unit id="notFound.back">
+      <notes>
+        <note category="location">projects/app/src/app/features/not-found/not-found.ts:11,14</note>
+      </notes>
+      <segment>
+        <source>Volver al inicio</source>
+        <target>Back to home</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
