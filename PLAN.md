@@ -11,7 +11,7 @@ A full-stack portfolio project: Angular + Spring Boot. Contractors log hours, ma
 | Area | What it demonstrates |
 |---|---|
 | Angular | Signals-based state, a typed reactive-forms wizard, role-based functional guards, lazy-loaded routes, ES/EN i18n, WCAG 2.2 AA accessibility |
-| Reusable library | `ngx-chile`: RUT validator and formatted input, CLP and UF pipes. Built as a separate Angular library that could be published to npm |
+| Reusable library | `ngx-chile`: the `<ngx-chile-rut>` input component, RUT validator, CLP and UF pipes. Built as a separate Angular library that could be published to npm |
 | Chilean rules | RUT check digit, CLP with no decimals, UF amounts, 19% IVA on facturas, boleta de honorarios with a yearly retention rate stored as data |
 | Java / Spring | Spring Boot, Spring Security with JWT, Flyway, JPA, Bean Validation (`@Rut`), ProblemDetail errors, OpenAPI |
 | Quality | Testcontainers (real Postgres), Vitest, Playwright + axe, GitHub Actions CI |
@@ -65,7 +65,15 @@ UfValue ── date, value (cache of daily UF values)
 - Store it normalized (`12345678-5`, uppercase K). Show it formatted.
 - **Front end (`ngx-chile`):**
   - `rutValidator(): ValidatorFn`. Its error keys are `rutFormat` and `rutCheckDigit`, so the message can say which part is wrong.
-  - `RutInputDirective` (a `ControlValueAccessor`). It formats while the user types, keeps the caret where it belongs, emits the normalized value to the model, and accepts pasted text with or without dots.
+  - **`<ngx-chile-rut>`**, the RUT input component (class `NgxChileRut`, selector `ngx-chile-rut`). It is a `ControlValueAccessor`, so it works with `formControlName` and `[formControl]`. It also implements `MatFormFieldControl`, so it sits inside `<mat-form-field>` with a label, hint and error like any Material input. It formats while the user types, keeps the caret where it belongs, emits the normalized value to the model, and accepts pasted text with or without dots. It applies `rutValidator` itself, so a form gets RUT validation just by using the component.
+    ```html
+    <mat-form-field>
+      <mat-label>RUT</mat-label>
+      <ngx-chile-rut formControlName="rut" />
+      <mat-hint>12.345.678-5</mat-hint>
+    </mat-form-field>
+    ```
+  - The library's selector prefix changes from `cl` to `ngx-chile` (in `angular.json` and the library's ESLint config) in phase 2, so every component it exports starts with `ngx-chile-`.
   - `RutPipe` formats RUTs for display.
 - **Back end:** a `Rut` value object (a record, normalized in its constructor), a `@Rut` Bean Validation constraint, and a JPA `AttributeConverter`.
 - Both sides run the **same test vectors** from one shared JSON file, including `K` and `0` check digits, too-short input and leading zeros.
@@ -126,16 +134,47 @@ Each invoice has one document type, and the two types never mix:
 
 ### 6.2 Routing, guards and lazy loading
 ```
-/login
+/login            public
+/                 any signed-in role  (dashboard)
+/profile          CONTRACTOR
 /timesheets/**    CONTRACTOR        (lazy loadChildren)
+/documents        CONTRACTOR        (my facturas and boletas, read only)
 /approvals/**     MANAGER
 /invoices/**      MANAGER, ADMIN    (the wizard lives here)
-/admin/**         ADMIN             (clients, contractors, tax rates)
+/admin/**         ADMIN             (clients, contractors, projects, tax rates and UF)
 ```
 - `roleGuard(...roles)` is a `CanMatchFn` factory, so the code for a forbidden route is never even downloaded. `authGuard` redirects to `/login?returnUrl=…`.
 - Each feature is a lazy route with its own providers. Heavy widgets load through `@defer`.
 
-### 6.3 Invoice wizard (typed reactive forms)
+### 6.3 Screens
+16 routed pages and about 5 dialogs. Angular Material 3, in a business style with a blue palette.
+
+**Layout.** A toolbar holds the brand, the language menu (ES/EN, staying on the same page) and the user menu (profile, logout). A side menu shows only the links the role may use and collapses behind ☰ on phones. A footer shows the API version. Content is capped at about 1150 px wide.
+
+| # | Page | Route | Role | Contents |
+|---|---|---|---|---|
+| 1 | Login | `/login` | public | Email and password; a "Cuentas demo" panel signs in as any role with one click |
+| 2 | Inicio | `/` | all | Cards per role. Contractor: hours this week, weeks awaiting approval, last invoice. Manager: weeks to approve, uninvoiced hours in CLP. Admin: today's UF, IVA and retention rates in force |
+| 3 | 404 / 403 | `**`, `/forbidden` | all | Not found, and no access |
+| 4 | Mis horas | `/timesheets` | contractor | List of weeks with status chips: Borrador, Enviada, Aprobada, Rechazada |
+| 5 | Semana | `/timesheets/:week` | contractor | Keyboard-editable grid (projects × days) with row and column totals; save and submit; a rejection comment is shown above the grid |
+| 6 | Mis documentos | `/documents` | contractor | Read-only list of facturas and boletas issued for the contractor |
+| 7 | Perfil | `/profile` | contractor | RUT (`<ngx-chile-rut>`), factura or boleta, rate in CLP or UF |
+| 8 | Aprobaciones | `/approvals` | manager | Queue of submitted weeks on the manager's projects |
+| 9 | Revisión de semana | `/approvals/:id` | manager | The week grid, read only, with Aprobar and Rechazar (reject needs a comment) |
+| 10 | Facturas | `/invoices` | manager, admin | Filter by client, status and period; document-type chip; SIMULADO badge with the mock SII status |
+| 11 | Nueva factura | `/invoices/new` | manager, admin | The 4-step wizard (§6.4) |
+| 12 | Detalle de factura | `/invoices/:id` | manager, admin | Lines, totals, UF snapshot, mock SII folio and status, PDF, mark as paid or void |
+| 13 | Clientes | `/admin/clients` | admin | Table plus create and edit dialog: RUT, razón social, giro, dirección, comuna |
+| 14 | Consultores | `/admin/contractors` | admin | Contractors with their user accounts and roles |
+| 15 | Proyectos | `/admin/projects` | admin | Client, manager, default rate, active |
+| 16 | Impuestos y UF | `/admin/tax` | admin | IVA and retention rates with validity dates; "Agregar tasa" dialog that rejects overlapping periods; recent UF values |
+
+Dialogs: client, contractor, project, tax rate, and the reject comment.
+
+The week grid (5) and the invoice wizard (11) carry most of the demo. The other pages are standard list and form screens.
+
+### 6.4 Invoice wizard (typed reactive forms)
 Strongly typed `FormGroup<…>` built with `NonNullableFormBuilder`. There is one form group per step, and the steps sit inside a parent group:
 1. **Cliente y período:** pick the client (its RUT is shown formatted) and the date range.
 2. **Horas:** pick from the approved, not-yet-invoiced time entries, in a `FormArray` of line items. Hours and rates can be edited per line.
@@ -144,19 +183,19 @@ Strongly typed `FormGroup<…>` built with `NonNullableFormBuilder`. There is on
 - Validators: cross-field checks (the period start must be before its end, at least one line) and an async validator that warns when the period overlaps an earlier invoice.
 - An unsaved-changes `CanDeactivateFn`. The draft is kept in `sessionStorage` so a page reload doesn't lose it.
 
-### 6.4 i18n (ES/EN)
+### 6.5 i18n (ES/EN)
 - `@angular/localize`: the source language is **es-CL**, with translations into `en`. Both locales are built and served under `/es/` and `/en/` by nginx, and the language toggle switches between them.
 - Run `registerLocaleData` for es-CL, so dates, numbers and CLP format correctly. Error messages from the server are translated through the ProblemDetail field keys.
 - CI fails if a message ID has no translation (`ng extract-i18n` is run and compared against the committed file).
 
-### 6.5 Accessibility (WCAG 2.2 AA)
+### 6.6 Accessibility (WCAG 2.2 AA)
 - Every input has a label. Errors are linked through `aria-describedby` and announced on submit. The wizard uses a `<nav>` with `aria-current="step"`, and focus moves to the step heading.
 - Running totals are announced in an `aria-live="polite"` region. The time grid is a real `<table>` that can be edited from the keyboard. Visible focus, colour contrast and `prefers-reduced-motion` are all checked.
-- The RUT input announces its formatting rule in the hint text and never blocks paste.
+- The `ngx-chile-rut` component announces its formatting rule in the hint text and never blocks paste.
 - Playwright + axe runs on every main page in both languages, and CI fails on serious violations.
 
-### 6.6 The `ngx-chile` library
-`rutValidator`, `RutInputDirective`, `RutPipe`, `ClpPipe`, `UfPipe`, plus a `provideChileLocale()` helper. The library has its own README, tests and a short demo page. Publishing it to npm is optional but makes a good talking point.
+### 6.7 The `ngx-chile` library
+`<ngx-chile-rut>` (`NgxChileRut`), `rutValidator`, `RutPipe`, `ClpPipe`, `UfPipe`, plus a `provideChileLocale()` helper. The library has its own README, tests and a short demo page. Publishing it to npm is optional but makes a good talking point.
 
 ---
 
@@ -179,7 +218,7 @@ services:
 |---|---|---|
 | 0 | Skeleton | Monorepo, Compose up with an empty API and Angular shell, CI green |
 | 1 | Auth | Login, JWT and refresh, role guards, seeded users, security tests |
-| 2 | Chilean core | `Rut`/`@Rut` and `ngx-chile` with shared vectors; `tax_rate` and `InvoiceCalculator` with full tests; UF provider and cache |
+| 2 | Chilean core | `Rut`/`@Rut` and `ngx-chile` (including `<ngx-chile-rut>`) with shared vectors; `tax_rate` and `InvoiceCalculator` with full tests; UF provider and cache |
 | 3 | Time tracking | Clients, projects, weekly timesheet grid (signals), submit, approve and reject flow |
 | 4 | Invoicing | The wizard, server-side issuing, the mock SII submission and its status, invoice list and detail, tax-rate admin screen |
 | 5 | Polish | ES/EN complete, axe clean, PDF, README with screenshots and an architecture diagram, short demo GIF |
@@ -196,6 +235,8 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 ## 10. Decisions (2026-12-14)
 - **UI kit:** Angular Material.
 - **SII electronic invoicing:** out of scope. A mock gateway (`SiiDteGateway` / `MockSiiDteGateway`) keeps the call in the invoicing flow so the seam is visible. See §5.
+- **RUT input:** an Angular component named `ngx-chile-rut` (class `NgxChileRut`) in the `ngx-chile` library, rather than a directive on a plain `<input>`. See §4.1.
+- **Screens:** 16 pages and about 5 dialogs, as listed in §6.3.
 - **Public deployment:** yes, in phase 6. The code is ready for it already: all configuration comes from environment variables (`PORT`, `DB_URL`, `API_UPSTREAM`), nginx serves one origin and proxies `/api`, the containers run as non-root, and readiness and liveness probes are in place. Choose the host when phase 6 starts.
 
 ## 11. Phase 0 status: done
