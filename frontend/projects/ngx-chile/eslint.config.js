@@ -11,7 +11,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'attribute',
-          prefix: 'cl',
+          prefix: 'ngxChile',
           style: 'camelCase',
         },
       ],
@@ -19,7 +19,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'element',
-          prefix: 'cl',
+          prefix: 'ngx-chile',
           style: 'kebab-case',
         },
       ],

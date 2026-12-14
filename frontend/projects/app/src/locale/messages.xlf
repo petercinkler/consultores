@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="nav.documents">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:7</note>
+        <note category="location">projects/app/src/app/app.routes.ts:6</note>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:25</note>
       </notes>
       <segment>
@@ -12,7 +12,7 @@
     </unit>
     <unit id="nav.profile">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:8</note>
+        <note category="location">projects/app/src/app/app.routes.ts:7</note>
       </notes>
       <segment>
         <source>Mi perfil</source>
@@ -20,7 +20,7 @@
     </unit>
     <unit id="route.login.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:18</note>
+        <note category="location">projects/app/src/app/app.routes.ts:17</note>
       </notes>
       <segment>
         <source>Iniciar sesión</source>
@@ -28,7 +28,7 @@
     </unit>
     <unit id="route.home.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:29</note>
+        <note category="location">projects/app/src/app/app.routes.ts:28</note>
       </notes>
       <segment>
         <source>Inicio</source>
@@ -36,7 +36,7 @@
     </unit>
     <unit id="route.forbidden.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:68</note>
+        <note category="location">projects/app/src/app/app.routes.ts:67</note>
       </notes>
       <segment>
         <source>Sin acceso</source>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="route.notFound.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:73</note>
+        <note category="location">projects/app/src/app/app.routes.ts:72</note>
       </notes>
       <segment>
         <source>Página no encontrada</source>
@@ -82,9 +82,25 @@
         <source>Tu sesión terminó. Inicia sesión de nuevo.</source>
       </segment>
     </unit>
-    <unit id="problem.validation">
+    <unit id="problem.ufUnavailable">
       <notes>
         <note category="location">projects/app/src/app/core/api/problem-message.ts:31</note>
+      </notes>
+      <segment>
+        <source>No hay valor de la UF para esa fecha.</source>
+      </segment>
+    </unit>
+    <unit id="problem.taxRateMissing">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:33</note>
+      </notes>
+      <segment>
+        <source>No hay una tasa de impuesto vigente para esa fecha.</source>
+      </segment>
+    </unit>
+    <unit id="problem.validation">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:35</note>
       </notes>
       <segment>
         <source>Revisa los campos marcados.</source>
@@ -92,7 +108,7 @@
     </unit>
     <unit id="problem.network">
       <notes>
-        <note category="location">projects/app/src/app/core/api/problem-message.ts:34</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:38</note>
       </notes>
       <segment>
         <source>No hay conexión con el servidor.</source>
@@ -100,7 +116,7 @@
     </unit>
     <unit id="problem.unexpected">
       <notes>
-        <note category="location">projects/app/src/app/core/api/problem-message.ts:36</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:40</note>
       </notes>
       <segment>
         <source>Ocurrió un error inesperado. Inténtalo de nuevo.</source>
@@ -275,7 +291,7 @@
     </unit>
     <unit id="dashboard.card.timesheets.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:22</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:23</note>
       </notes>
       <segment>
         <source>Mis horas</source>
@@ -283,7 +299,7 @@
     </unit>
     <unit id="dashboard.card.timesheets.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:23</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:24</note>
       </notes>
       <segment>
         <source>Registra las horas de la semana y envíalas a aprobación.</source>
@@ -291,7 +307,7 @@
     </unit>
     <unit id="dashboard.card.documents.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:29</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:30</note>
       </notes>
       <segment>
         <source>Mis documentos</source>
@@ -299,7 +315,7 @@
     </unit>
     <unit id="dashboard.card.documents.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:30</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:31</note>
       </notes>
       <segment>
         <source>Revisa las facturas y boletas emitidas a tu nombre.</source>
@@ -307,7 +323,7 @@
     </unit>
     <unit id="dashboard.card.approvals.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:36</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:37</note>
       </notes>
       <segment>
         <source>Aprobaciones</source>
@@ -315,7 +331,7 @@
     </unit>
     <unit id="dashboard.card.approvals.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:37</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:38</note>
       </notes>
       <segment>
         <source>Semanas enviadas por los consultores de tus proyectos.</source>
@@ -323,7 +339,7 @@
     </unit>
     <unit id="dashboard.card.invoices.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:43</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:44</note>
       </notes>
       <segment>
         <source>Facturas</source>
@@ -331,31 +347,15 @@
     </unit>
     <unit id="dashboard.card.invoices.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:44</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:45</note>
       </notes>
       <segment>
         <source>Emite facturas o boletas de honorarios a partir de horas aprobadas.</source>
       </segment>
     </unit>
-    <unit id="dashboard.card.tax.title">
-      <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:50</note>
-      </notes>
-      <segment>
-        <source>Impuestos y UF</source>
-      </segment>
-    </unit>
-    <unit id="dashboard.card.tax.body">
-      <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:51</note>
-      </notes>
-      <segment>
-        <source>Tasas de IVA y retención vigentes, y valores de la UF.</source>
-      </segment>
-    </unit>
     <unit id="dashboard.greeting">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:61,62</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:55,56</note>
       </notes>
       <segment>
         <source>Hola, <ph id="0" equiv="INTERPOLATION" disp="{{ firstName() }}"/></source>
@@ -363,10 +363,66 @@
     </unit>
     <unit id="dashboard.card.open">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:79,80</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:74,75</note>
       </notes>
       <segment>
         <source>Abrir</source>
+      </segment>
+    </unit>
+    <unit id="indicators.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:20,22</note>
+      </notes>
+      <segment>
+        <source>Indicadores de hoy</source>
+      </segment>
+    </unit>
+    <unit id="indicators.uf.demo">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:36,38</note>
+      </notes>
+      <segment>
+        <source>valor de demostración</source>
+      </segment>
+    </unit>
+    <unit id="indicators.uf.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:39,41</note>
+      </notes>
+      <segment>
+        <source>sin valor publicado</source>
+      </segment>
+    </unit>
+    <unit id="indicators.iva">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:44,45</note>
+      </notes>
+      <segment>
+        <source>IVA (facturas)</source>
+      </segment>
+    </unit>
+    <unit id="indicators.retention">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>Retención boletas de honorarios</source>
+      </segment>
+    </unit>
+    <unit id="indicators.example">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:53,56</note>
+      </notes>
+      <segment>
+        <source> Ejemplo: una boleta de <ph id="0" equiv="INTERPOLATION" disp="{{ sampleBruto | clp }}"/> paga un líquido de <ph id="1" equiv="INTERPOLATION_1" disp="{{ sampleLiquido() | clp }}"/>. </source>
+      </segment>
+    </unit>
+    <unit id="indicators.loading">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/indicators-card.ts:59,61</note>
+      </notes>
+      <segment>
+        <source>Cargando…</source>
       </segment>
     </unit>
     <unit id="forbidden.heading">

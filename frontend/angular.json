@@ -116,7 +116,7 @@
       "projectType": "library",
       "root": "projects/ngx-chile",
       "sourceRoot": "projects/ngx-chile",
-      "prefix": "cl",
+      "prefix": "ngx-chile",
       "architect": {
         "build": {
           "builder": "@angular/build:library",

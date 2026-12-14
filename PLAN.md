@@ -13,7 +13,7 @@ A full-stack portfolio project: Angular + Spring Boot. Contractors log hours, ma
 | Angular | Signals-based state, a typed reactive-forms wizard, role-based functional guards, lazy-loaded routes, ES/EN i18n, WCAG 2.2 AA accessibility |
 | Reusable library | `ngx-chile`: the `<ngx-chile-rut>` input component, RUT validator, CLP and UF pipes. Built as a separate Angular library that could be published to npm |
 | Chilean rules | RUT check digit, CLP with no decimals, UF amounts, 19% IVA on facturas, boleta de honorarios with a yearly retention rate stored as data |
-| Java / Spring | Spring Boot, Spring Security with JWT, Flyway, JPA, Bean Validation (`@Rut`), ProblemDetail errors, OpenAPI |
+| Java / Spring | Spring Boot, Spring Security with JWT, Flyway, JPA, Bean Validation (`@ValidRut`), ProblemDetail errors, OpenAPI |
 | Quality | Testcontainers (real Postgres), Vitest, Playwright + axe, GitHub Actions CI |
 | Ops | Docker Compose (db + api + web), health checks, demo seed data |
 
@@ -75,7 +75,7 @@ UfValue ── date, value (cache of daily UF values)
     ```
   - The library's selector prefix changes from `cl` to `ngx-chile` (in `angular.json` and the library's ESLint config) in phase 2, so every component it exports starts with `ngx-chile-`.
   - `RutPipe` formats RUTs for display.
-- **Back end:** a `Rut` value object (a record, normalized in its constructor), a `@Rut` Bean Validation constraint, and a JPA `AttributeConverter`.
+- **Back end:** a `Rut` value object (a record, normalized in its constructor), a `@ValidRut` Bean Validation constraint (not `@Rut`, which would clash with the record's name), and a JPA `AttributeConverter`.
 - Both sides run the **same test vectors** from one shared JSON file, including `K` and `0` check digits, too-short input and leading zeros.
 
 ### 4.2 CLP and UF
@@ -195,7 +195,7 @@ Strongly typed `FormGroup<…>` built with `NonNullableFormBuilder`. There is on
 - Playwright + axe runs on every main page in both languages, and CI fails on serious violations.
 
 ### 6.7 The `ngx-chile` library
-`<ngx-chile-rut>` (`NgxChileRut`), `rutValidator`, `RutPipe`, `ClpPipe`, `UfPipe`, plus a `provideChileLocale()` helper. The library has its own README, tests and a short demo page. Publishing it to npm is optional but makes a good talking point.
+`<ngx-chile-rut>` (`NgxChileRut`), `rutValidator`, `RutPipe`, `ClpPipe`, `UfPipe`, and the plain functions behind them (`checkRut`, `formatRut`, `formatClp`, `formatUf`…). The library has its own README and tests. (`provideChileLocale()` was dropped: Angular's localized builds already load the locale data.) Publishing it to npm is optional but makes a good talking point.
 
 ---
 
@@ -265,3 +265,16 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
   - The CI Compose smoke test now also signs in through nginx.
 - **Checked by hand against PostgreSQL 18:** the migrations and the demo seed apply, Hibernate schema validation passes, and curl confirmed login (wrong password and unknown e-mail give the same 401), `/me`, 403 for the wrong role, refresh rotation, reuse detection that revokes the session, and logout.
 - **Not yet run anywhere:** Docker Compose and the Testcontainers tests, which need Docker. CI will run them.
+
+## 13. Phase 2 status: done
+- **RUT:** `test-vectors/rut.json` has 29 cases, generated and cross-checked with two independent check-digit implementations. The back end (`RutTest`) and the library (`rut.spec.ts`) both run them.
+  - Back end: `Rut` record (parse, `check` that tells a format error from a check-digit error, `normalized`, `formatted`), `@ValidRut`, `RutConverter`.
+  - Library: `checkRut`, `rutValidator()` (error keys `rutFormat` and `rutCheckDigit`), `RutPipe` and the `<ngx-chile-rut>` component. The component is a ControlValueAccessor and a MatFormFieldControl: it formats while you type, keeps the caret in place, accepts pasted RUTs, adds its own validator, and works with the form field's label, hint, `aria-invalid` and disabled state.
+- **CLP and UF:** `ClpPipe` (no decimals; es-CL puts the sign after the symbol, as in `$-15.000`) and `UfPipe` (`UF 12,50`, 2–4 decimals).
+- **Tax rates:** `V3__tax_rates.sql` creates the table and an exclusion constraint (`btree_gist`) that rejects overlapping periods. It is seeded with IVA 19% and the Ley 21.133 retention schedule from 2019 to 2028+, checked against SII and the Ministerio de Previsión Social. `TaxRateService.percentOn(kind, date)` reads it, and `GET /api/v1/tax-rates` lists it.
+- **`InvoiceCalculator`:** pure Java, covered by 14 tests (factura and boleta, CLP and UF, each year's retention, half-up rounding, rounding on the subtotal, validation).
+- **UF:** two providers behind `UfRateProvider`: `CmfUfProvider` (needs `CMF_API_KEY`) and `MindicadorUfProvider`. `UfService` keeps a `uf_value` cache, falls back to DEMO values, and after a failure stops asking the providers for 10 minutes. Endpoints: `GET /api/v1/uf/{date}` and `GET /api/v1/indicators` (today's UF, IVA and retention). The demo seed `V1001` adds synthetic values for 2026–2027, labelled DEMO.
+- **UI:** the dashboard has an "Indicadores de hoy" card with the UF value (and a "valor de demostración" note for demo values), both rates, and a worked boleta example, in ES and EN.
+- **Tests:** back end 86 passing plus 8 Testcontainers tests that CI runs. Front end 26 app tests and 45 library tests.
+- **Checked by hand against PostgreSQL 18:** the 6 migrations apply; with mindicador unreachable the API falls back to DEMO and the next call takes 22 ms; the retention changes on January 1st; an unknown date returns a 404 with code `uf.unavailable`; the overlap constraint rejects a conflicting rate. This run also found and fixed a missing dependency (`spring-boot-starter-restclient`, which is a separate module in Boot 4).
+- **Not verified:** the live CMF and mindicador responses. mindicador.cl was unreachable from this machine and CMF needs a key, so the parsers are tested against the documented response formats only.

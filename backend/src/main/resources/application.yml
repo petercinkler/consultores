@@ -53,6 +53,13 @@ app:
     refresh-cookie:
       # Browsers accept Secure cookies on http://localhost, so this can stay on everywhere.
       secure: ${REFRESH_COOKIE_SECURE:true}
+  uf:
+    cmf:
+      api-key: ${CMF_API_KEY:}
+    mindicador:
+      enabled: ${UF_MINDICADOR_ENABLED:true}
+    timeout: 3s
+    retry-after-failure: 10m
 
 ---
 spring:

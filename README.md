@@ -2,25 +2,92 @@
 
 Time tracking and invoicing for contractors, built around Chilean business rules: RUT validation, CLP and UF amounts, 19% IVA on facturas, and boletas de honorarios with a retention rate that changes every year. Full stack: **Angular 22 + Angular Material** on the front end and **Spring Boot 4 / Java 25** on the back end, with PostgreSQL.
 
-> Status: phase 1 (authentication and roles). See [PLAN.md](PLAN.md) for the roadmap.
+> Status: phase 2 (Chilean business rules). See [PLAN.md](PLAN.md) for the roadmap.
 
-## Run everything
+## How to run
+
+There are two ways. Both end at the same login page with the [demo accounts](#demo-accounts) below.
+
+| | What you need | Best for |
+|---|---|---|
+| [A. Docker Compose](#a-docker-compose-one-command) | Docker with the Compose plugin | Trying the app; the closest setup to production |
+| [B. Dev mode](#b-dev-mode-hot-reload) | JDK 25, Node 24, PostgreSQL (local or in Docker) | Working on the code |
+
+### A. Docker Compose (one command)
 
 ```bash
 docker compose up --build
 ```
 
-Open http://localhost:8080. You land on `/es/` or `/en/`, depending on your browser's language.
+The first build takes a few minutes, because it downloads Maven and npm dependencies inside the images. Then open **http://localhost:8080**. You land on `/es/` or `/en/` depending on your browser's language, and the language menu switches between them.
 
 | URL | What |
 |---|---|
 | http://localhost:8080/es/ · /en/ | The app in Spanish (es-CL) and English |
-| http://localhost:8080/api/v1/meta | API metadata |
-| http://localhost:8080/api/docs | Swagger UI (proxied by nginx) |
+| http://localhost:8080/api/docs | Swagger UI. Sign in with `POST /api/v1/auth/login`, then paste the `accessToken` into **Authorize** |
+| http://localhost:8080/api/v1/meta | API metadata (version, demo mode) |
 
-### Demo accounts
+Stop with `Ctrl+C`. To also wipe the database, run `docker compose down -v`. The next start then recreates the tables and demo users.
 
-The `demo` profile (on by default in Compose) seeds these users. Every password is `demo1234`, and the login page offers them as one-click buttons.
+Optional settings go in a `.env` file next to `docker-compose.yml` (copy [`.env.example`](.env.example)):
+
+- `WEB_PORT` and `DB_PORT` change the published ports if 8080 or 5432 are taken.
+- `JWT_PRIVATE_KEY` and `JWT_PUBLIC_KEY` set fixed signing keys, so sessions survive an API restart.
+
+Installing Docker on Ubuntu, if you don't have it:
+
+```bash
+sudo apt install docker.io docker-compose-v2
+sudo usermod -aG docker $USER     # then log out and back in
+```
+
+### B. Dev mode (hot reload)
+
+Prerequisites:
+
+- **JDK 25** on your `PATH` (or `JAVA_HOME` set). Maven isn't needed; the `./mvnw` wrapper downloads it.
+- **Node 24.** With nvm, run `nvm install` and `nvm use` in the repository root, which read `.nvmrc`.
+- **PostgreSQL** with a `consultores` database and user (password `consultores`). Pick one:
+  ```bash
+  # In Docker: only the database service from docker-compose.yml
+  docker compose up -d db
+
+  # Or a local install (Ubuntu)
+  sudo apt install postgresql
+  sudo -u postgres psql -c "CREATE USER consultores PASSWORD 'consultores';" \
+                        -c "CREATE DATABASE consultores OWNER consultores;"
+  ```
+
+**1. API**, in its own terminal:
+
+```bash
+cd backend
+SPRING_PROFILES_ACTIVE=demo ./mvnw spring-boot:run
+```
+
+It serves on http://localhost:8080. On first start Flyway creates the tables, and the `demo` profile adds the demo users; without that profile no users are created. To use a different database, set `DB_URL`, `DB_USER` and `DB_PASSWORD` (the defaults are `jdbc:postgresql://localhost:5432/consultores`, `consultores` and `consultores`).
+
+**2. Front end**, in a second terminal:
+
+```bash
+cd frontend
+npm ci              # first time only
+npm start           # Spanish, http://localhost:4200
+npm run start:en    # or English
+```
+
+The dev server forwards `/api` to the API on port 8080. It builds only one language at a time, so the language menu's link to the other language works only in the Docker setup.
+
+### Troubleshooting
+
+- **Port 8080 or 5432 already in use:** set `WEB_PORT` or `DB_PORT` in `.env` (Docker), or stop the other program.
+- **The footer says "API no disponible":** the API isn't running or can't be reached. In dev mode, check terminal 1.
+- **Signed out after restarting the API:** expected when no JWT keys are configured. See `.env.example` for how to generate a stable pair.
+- **`ng` complains about the Node.js version:** run `nvm use` in the repository root.
+
+## Demo accounts
+
+The `demo` profile (on by default in Docker Compose; set `SPRING_PROFILES_ACTIVE=demo` in dev mode) seeds these users. Every password is `demo1234`, and the login page offers them as one-click buttons.
 
 | Email | Role |
 |---|---|
@@ -28,6 +95,13 @@ The `demo` profile (on by default in Compose) seeds these users. Every password 
 | manager@demo.cl | Project manager |
 | contractor@demo.cl | Contractor (bills with facturas) |
 | contractor.boleta@demo.cl | Contractor (bills with boletas de honorarios) |
+
+## Chilean business rules
+
+- **RUT:** the check digit is validated on both sides with the same rules. The front end uses the `<ngx-chile-rut>` input from the `ngx-chile` library; the back end uses a `Rut` value object and a `@ValidRut` constraint. Both test suites run the shared cases in [`test-vectors/rut.json`](test-vectors/rut.json).
+- **CLP and UF:** pesos are whole numbers, displayed as `$1.234.567` (es-CL) or `$1,234,567` (en). UF amounts are displayed as `UF 12,50`. Each day's UF value comes from CMF or mindicador.cl and is cached in the database; see `.env.example`. **The demo profile seeds synthetic UF values for 2026–2027, marked "DEMO" in the API and the UI. They are not official figures.**
+- **Taxes:** IVA (19%) and the boleta de honorarios retention are rows in `tax_rate` with validity dates, seeded with the Ley 21.133 schedule: 14.5% in 2025, 15.25% in 2026, 16% in 2027 and 17% from 2028. The rate is chosen by date, and a database constraint refuses overlapping periods.
+- **Invoice math:** `InvoiceCalculator` is a pure function. A factura adds IVA to the neto. A boleta has no IVA: the client withholds the retention and pays the contractor the líquido. CLP lines are rounded to whole pesos, and each tax is rounded once, on the subtotal.
 
 ## How sign-in works
 
@@ -37,23 +111,15 @@ The `demo` profile (on by default in Compose) seeds these users. Every password 
 - Roles (`ADMIN`, `MANAGER`, `CONTRACTOR`) travel in the token's `roles` claim. The API checks them with URL rules and `@PreAuthorize`. The Angular routes check them with `CanMatch` guards, so a role never downloads code for pages it can't open.
 - Every error is an RFC 9457 problem with a stable `code` (for example `auth.invalid-credentials`), which the UI translates.
 
-## Develop
-
-Requirements: JDK 25, Node 24 (`nvm use`), Docker.
-
-```bash
-docker compose up db                   # PostgreSQL on :5432
-cd backend && ./mvnw spring-boot:run   # API on :8080
-cd frontend && npm ci && npm start     # UI on :4200, /api proxied to :8080
-npm run start:en                       # the same, in English
-```
+## Tests and other tasks
 
 | Task | Command |
 |---|---|
 | Backend tests (Testcontainers needs Docker) | `cd backend && ./mvnw verify` |
 | Frontend unit tests | `cd frontend && npm test` |
-| Lint and format | `npm run lint` · `npm run format` |
-| Update the translation source after changing UI text | `npm run i18n:extract`, then translate the new units in `messages.en.xlf` |
+| Lint and format (in `frontend/`) | `npm run lint` · `npm run format` |
+| Update the translation source after changing UI text (in `frontend/`) | `npm run i18n:extract`, then translate the new units in `projects/app/src/locale/messages.en.xlf` |
+| Production build of both languages | `cd frontend && npm run build` (output in `dist/app/browser/es` and `/en`) |
 
 ## Layout
 

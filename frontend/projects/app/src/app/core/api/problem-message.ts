@@ -27,6 +27,10 @@ export function problemMessage(error: unknown): string {
     case 'auth.unauthorized':
     case 'auth.invalid-refresh-token':
       return $localize`:@@problem.unauthorized:Tu sesión terminó. Inicia sesión de nuevo.`;
+    case 'uf.unavailable':
+      return $localize`:@@problem.ufUnavailable:No hay valor de la UF para esa fecha.`;
+    case 'tax.rate-missing':
+      return $localize`:@@problem.taxRateMissing:No hay una tasa de impuesto vigente para esa fecha.`;
     case 'validation':
       return $localize`:@@problem.validation:Revisa los campos marcados.`;
   }

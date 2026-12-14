@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { Role } from '../../core/auth/auth.models';
 import { AuthStore } from '../../core/auth/auth-store';
 import { roleLabel } from '../../core/auth/role-label';
+import { IndicatorsCard } from './indicators-card';
 
 interface DashboardCard {
   icon: string;
@@ -45,23 +46,17 @@ const CARDS: readonly DashboardCard[] = [
     link: '/invoices',
     roles: ['MANAGER', 'ADMIN'],
   },
-  {
-    icon: 'percent',
-    title: $localize`:@@dashboard.card.tax.title:Impuestos y UF`,
-    body: $localize`:@@dashboard.card.tax.body:Tasas de IVA y retención vigentes, y valores de la UF.`,
-    link: '/admin/tax',
-    roles: ['ADMIN'],
-  },
 ];
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MatCardModule, MatButtonModule, MatIconModule, RouterLink],
+  imports: [MatCardModule, MatButtonModule, MatIconModule, RouterLink, IndicatorsCard],
   template: `
     <h1 i18n="@@dashboard.greeting">Hola, {{ firstName() }}</h1>
     <p class="role">{{ roleText() }}</p>
 
     <ul class="cards">
+      <li><app-indicators-card /></li>
       @for (card of cards(); track card.link) {
         <li>
           <mat-card appearance="outlined">

@@ -61,6 +61,13 @@ class SecurityRulesTest {
     @MockitoBean
     AppUserRepository users;
 
+    // Other controllers in the slice; not exercised here.
+    @MockitoBean
+    cl.consultores.tax.TaxRateService taxRates;
+
+    @MockitoBean
+    cl.consultores.uf.UfService uf;
+
     @Test
     void anonymousRequestGets401ProblemWithBearerChallenge() throws Exception {
         mvc.perform(get(ADMIN_USERS))
