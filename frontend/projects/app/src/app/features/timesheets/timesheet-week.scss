@@ -29,16 +29,34 @@
   margin-top: 1rem;
 }
 
+// Numbers in a column share one right edge: the text inside an input sits $cell-pad + 1px border
+// + $input-pad from the column's edge, and header and total cells use the same inset.
+$cell-pad: 0.25rem;
+$input-pad: 0.5rem;
+$num-inset: calc(#{$cell-pad} + 1px + #{$input-pad});
+
 .grid {
   border-collapse: collapse;
   width: 100%;
-  min-width: 44rem;
+  min-width: 52rem;
 
   th,
   td {
     border-bottom: 1px solid var(--mat-sys-outline-variant);
-    padding: 0.25rem;
-    text-align: center;
+    padding: $cell-pad;
+    text-align: start;
+  }
+
+  // Fixed-width number columns; the project column takes the rest.
+  .day,
+  .sum {
+    width: 5rem;
+  }
+
+  .num {
+    text-align: end;
+    padding-inline-end: $num-inset;
+    font-variant-numeric: tabular-nums;
   }
 
   thead th {
@@ -56,7 +74,6 @@
   }
 
   tbody th {
-    text-align: start;
     font-weight: normal;
   }
 
@@ -76,11 +93,13 @@
   }
 
   input {
-    width: 4rem;
-    padding: 0.5rem 0.25rem;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem $input-pad;
     border: 1px solid var(--mat-sys-outline-variant);
     border-radius: 4px;
     font: var(--mat-sys-body-large);
+    font-variant-numeric: tabular-nums;
     text-align: end;
     background: var(--mat-sys-surface);
     color: var(--mat-sys-on-surface);
@@ -104,8 +123,6 @@
   .total {
     font: var(--mat-sys-title-small);
     font-variant-numeric: tabular-nums;
-    text-align: end;
-    padding-inline-end: 0.75rem;
   }
 
   .over {

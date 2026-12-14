@@ -67,12 +67,12 @@
           <tr>
             <th scope="col" i18n="@@week.project">Proyecto</th>
             @for (day of store.days(); track day) {
-              <th scope="col" [class.weekend]="$index >= 5">
+              <th scope="col" class="day num" [class.weekend]="$index >= 5">
                 <span class="dow">{{ displayDate(day) | date: 'EEE' : 'UTC' }}</span>
                 <span class="dom">{{ displayDate(day) | date: 'd' : 'UTC' }}</span>
               </th>
             }
-            <th scope="col" i18n="@@week.total">Total</th>
+            <th scope="col" class="sum num" i18n="@@week.total">Total</th>
           </tr>
         </thead>
         <tbody>
@@ -83,7 +83,7 @@
                 <span class="client">{{ project.clientName }}</span>
               </th>
               @for (day of store.days(); track day; let col = $index) {
-                <td [class.weekend]="col >= 5">
+                <td class="day" [class.weekend]="col >= 5">
                   <input
                     type="text"
                     inputmode="decimal"
@@ -101,7 +101,7 @@
                   />
                 </td>
               }
-              <td class="total">
+              <td class="sum num total">
                 {{ store.projectTotals().get(project.id) ?? 0 | number: '1.0-2' }}
               </td>
             </tr>
@@ -110,12 +110,16 @@
         <tfoot>
           <tr>
             <th scope="row" i18n="@@week.dayTotal">Total del día</th>
-            @for (day of store.days(); track day) {
-              <td class="total" [class.over]="store.overfullDays().has(day)">
+            @for (day of store.days(); track day; let col = $index) {
+              <td
+                class="day num total"
+                [class.weekend]="col >= 5"
+                [class.over]="store.overfullDays().has(day)"
+              >
                 {{ store.dayTotals().get(day) | number: '1.0-2' }}
               </td>
             }
-            <td class="total grand">{{ store.weekTotal() | number: '1.0-2' }}</td>
+            <td class="sum num total grand">{{ store.weekTotal() | number: '1.0-2' }}</td>
           </tr>
         </tfoot>
       </table>
