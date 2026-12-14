@@ -56,8 +56,7 @@ public class ContractorService {
                 .orElseThrow(() -> new NotFoundException("contractor.not-found", "No contractor " + id));
         Versions.check(version, contractor.getVersion());
         ensureRutFree(rut, id);
-        contractor.getUser().setDisplayName(displayName.trim());
-        contractor.getUser().setEnabled(enabled);
+        contractor.updateLogin(displayName.trim(), enabled);
         contractor.updateOwnProfile(rut, documentType);
         contractor.updateTerms(rateCurrency, hourlyRate);
         return ContractorResponse.from(contractors.saveAndFlush(contractor));

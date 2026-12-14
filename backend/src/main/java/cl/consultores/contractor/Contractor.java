@@ -84,6 +84,20 @@ public class Contractor {
         this.documentType = documentType;
     }
 
+    /**
+     * The name and access flag live on the login ({@code app_user}), which has no version of its
+     * own. When either changes, this row is touched too, so the profile's {@code @Version} moves and
+     * a second admin editing from a stale copy gets a conflict instead of overwriting.
+     */
+    public void updateLogin(String displayName, boolean enabled) {
+        if (displayName.equals(user.getDisplayName()) && enabled == user.isEnabled()) {
+            return;
+        }
+        user.setDisplayName(displayName);
+        user.setEnabled(enabled);
+        updatedAt = Instant.now();
+    }
+
     public void updateTerms(InvoiceCurrency rateCurrency, BigDecimal hourlyRate) {
         this.rateCurrency = rateCurrency;
         this.hourlyRate = hourlyRate;

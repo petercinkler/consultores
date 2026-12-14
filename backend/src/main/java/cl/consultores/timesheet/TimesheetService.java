@@ -68,7 +68,7 @@ public class TimesheetService {
         Contractor me = contractors.byUser(userId);
         Timesheet sheet = timesheets.findByContractorIdAndWeekStart(me.getId(), weekStart)
                 .orElseGet(() -> new Timesheet(me, weekStart));
-        if (sheet.getId() != null) {
+        if (sheet.getId() != null) { // a week's first save creates it, so there is no version to send yet
             Versions.check(version, sheet.getVersion());
         }
 
