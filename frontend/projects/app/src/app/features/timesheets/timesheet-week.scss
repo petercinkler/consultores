@@ -1,0 +1,141 @@
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  .range {
+    font: var(--mat-sys-title-medium);
+    min-width: 11rem;
+    text-align: center;
+  }
+}
+
+.rejection {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.grid {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 44rem;
+
+  th,
+  td {
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    padding: 0.25rem;
+    text-align: center;
+  }
+
+  thead th {
+    font: var(--mat-sys-label-large);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .dow,
+  .dom {
+    display: block;
+  }
+
+  .dow {
+    text-transform: capitalize;
+  }
+
+  tbody th {
+    text-align: start;
+    font-weight: normal;
+  }
+
+  .project {
+    display: block;
+    font: var(--mat-sys-title-small);
+  }
+
+  .client {
+    display: block;
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .weekend {
+    background: var(--mat-sys-surface-container-low);
+  }
+
+  input {
+    width: 4rem;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: 4px;
+    font: var(--mat-sys-body-large);
+    text-align: end;
+    background: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+
+    &:focus {
+      outline: 2px solid var(--mat-sys-primary);
+      outline-offset: 1px;
+    }
+
+    &[aria-invalid='true'] {
+      border: 2px solid var(--mat-sys-error);
+      background: var(--mat-sys-error-container);
+    }
+
+    &[readonly] {
+      border-color: transparent;
+      background: transparent;
+    }
+  }
+
+  .total {
+    font: var(--mat-sys-title-small);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    padding-inline-end: 0.75rem;
+  }
+
+  .over {
+    color: var(--mat-sys-error);
+    text-decoration: underline wavy;
+  }
+
+  .grand {
+    font: var(--mat-sys-title-medium);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.save-state {
+  color: var(--mat-sys-on-surface-variant);
+  min-height: 1.5em;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.back {
+  margin-top: 2rem;
+}

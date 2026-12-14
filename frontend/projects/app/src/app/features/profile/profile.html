@@ -1,0 +1,62 @@
+<header class="page-header">
+  <h1 i18n="@@nav.profile">Mi perfil</h1>
+</header>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" i18n-aria-label="@@common.loading" />
+} @else if (error(); as error) {
+  <p class="error-text" role="alert">{{ error }}</p>
+} @else if (profile(); as p) {
+  <dl class="facts">
+    <dt i18n="@@profile.name">Nombre</dt>
+    <dd>{{ p.displayName }}</dd>
+    <dt i18n="@@profile.email">Correo</dt>
+    <dd>{{ p.email }}</dd>
+    <dt i18n="@@profile.rate">Tarifa por hora</dt>
+    <dd>
+      @if (p.rateCurrency === 'UF') {
+        {{ p.hourlyRate | uf: 4 }}
+      } @else {
+        {{ p.hourlyRate | clp }}
+      }
+      <span class="muted" i18n="@@profile.rateNote">(acordada con el administrador)</span>
+    </dd>
+  </dl>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <mat-form-field appearance="outline">
+      <mat-label i18n="@@profile.rut">RUT</mat-label>
+      <ngx-chile-rut formControlName="rut" />
+      <mat-hint i18n="@@profile.rutHint">Con el que emites tus documentos</mat-hint>
+      <mat-error>{{ rutErrorText(form.controls.rut) }}</mat-error>
+    </mat-form-field>
+
+    <fieldset>
+      <legend i18n="@@profile.documentType">Documento que emites</legend>
+      <mat-radio-group formControlName="documentType">
+        <mat-radio-button value="FACTURA" i18n="@@profile.factura"
+          >Factura (se suma 19% de IVA)</mat-radio-button
+        >
+        <mat-radio-button value="BOLETA_HONORARIOS" i18n="@@profile.boleta"
+          >Boleta de honorarios (el cliente retiene impuesto)</mat-radio-button
+        >
+      </mat-radio-group>
+    </fieldset>
+    @if (form.controls.documentType.value === 'BOLETA_HONORARIOS' && indicators.hasValue()) {
+      <p class="note" i18n="@@profile.retentionNote">
+        La retención vigente es {{ indicators.value().retencionHonorarios | number: '1.0-2' }}%.
+      </p>
+    }
+
+    <div>
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="saving() || form.pristine"
+        i18n="@@common.save"
+      >
+        Guardar
+      </button>
+    </div>
+  </form>
+}

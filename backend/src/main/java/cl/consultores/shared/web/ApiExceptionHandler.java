@@ -3,6 +3,7 @@ package cl.consultores.shared.web;
 import java.util.List;
 
 import org.springframework.http.HttpHeaders;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
@@ -67,6 +68,15 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail api(ApiException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.status(), ex.getMessage());
         problem.setProperty(CODE, ex.code());
+        return problem;
+    }
+
+    /** Two users saved the same record; JPA's @Version caught it. */
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    ProblemDetail staleObject(ObjectOptimisticLockingFailureException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "The record was changed by someone else");
+        problem.setProperty(CODE, "conflict.stale");
         return problem;
     }
 

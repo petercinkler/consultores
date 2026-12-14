@@ -96,6 +96,10 @@ The `demo` profile (on by default in Docker Compose; set `SPRING_PROFILES_ACTIVE
 | contractor@demo.cl | Contractor (bills with facturas) |
 | contractor.boleta@demo.cl | Contractor (bills with boletas de honorarios) |
 
+The seed also adds three clients, three projects managed by `manager@demo.cl`, an approved week three weeks back and a submitted week last week, dated from the day the database is created. The current week is left empty for you to fill in.
+
+**A two-minute tour:** sign in as María (`contractor@demo.cl`) and log this week's hours under *Mis horas*. Type `7,5` or `7:30`, move with the arrow keys, and submit. Then sign in as Rodrigo (`manager@demo.cl`), open *Aprobaciones* and reject one project with a comment. Back as María, the comment shows above the grid and the week can be edited again.
+
 ## Chilean business rules
 
 - **RUT:** the check digit is validated on both sides with the same rules. The front end uses the `<ngx-chile-rut>` input from the `ngx-chile` library; the back end uses a `Rut` value object and a `@ValidRut` constraint. Both test suites run the shared cases in [`test-vectors/rut.json`](test-vectors/rut.json).
@@ -110,6 +114,13 @@ The `demo` profile (on by default in Docker Compose; set `SPRING_PROFILES_ACTIVE
 - Every refresh rotates the cookie. If an already-used refresh token comes back, the API treats it as stolen and revokes that whole login session.
 - Roles (`ADMIN`, `MANAGER`, `CONTRACTOR`) travel in the token's `roles` claim. The API checks them with URL rules and `@PreAuthorize`. The Angular routes check them with `CanMatch` guards, so a role never downloads code for pages it can't open.
 - Every error is an RFC 9457 problem with a stable `code` (for example `auth.invalid-credentials`), which the UI translates.
+
+## How timesheets work
+
+- One timesheet per contractor and week (Monday to Sunday). Hours go in quarter-hour steps, at most 24 per day across projects, only on projects the contractor is assigned to.
+- Submitting sends each project's hours to that project's manager. The week is approved when every manager approves, and goes back to the contractor as soon as one rejects, always with a comment.
+- The grid saves itself shortly after you stop typing. If you edit the same week in two tabs, the second save gets a 409 and reloads instead of overwriting the first (`@Version` optimistic locking).
+- Contractors only ever reach their own weeks; the API takes the contractor from the token, never from the URL. A manager asking for a review on someone else's project gets a 404.
 
 ## Tests and other tasks
 

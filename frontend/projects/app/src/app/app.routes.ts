@@ -44,8 +44,7 @@ export const routes: Routes = [
         path: 'profile',
         canMatch: [roleGuard('CONTRACTOR')],
         title: title(profile),
-        component: ComingSoon,
-        data: { heading: profile, phase: 3 },
+        loadComponent: () => import('./features/profile/profile').then((m) => m.Profile),
       },
       {
         path: 'approvals',

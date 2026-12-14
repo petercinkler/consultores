@@ -1,0 +1,171 @@
+<header class="page-header">
+  <h1 i18n="@@week.heading">Semana</h1>
+  <nav class="week-nav" aria-label="Cambiar de semana" i18n-aria-label="@@week.nav.label">
+    <a
+      mat-icon-button
+      [routerLink]="['/timesheets', previousWeek()]"
+      matTooltip="Semana anterior"
+      i18n-matTooltip="@@week.previous"
+      aria-label="Semana anterior"
+      i18n-aria-label="@@week.previous"
+    >
+      <mat-icon>chevron_left</mat-icon>
+    </a>
+    <span class="range">
+      {{ displayDate(monday()) | date: 'd MMM' : 'UTC' }} –
+      {{ displayDate(store.days().at(-1) ?? monday()) | date: 'd MMM y' : 'UTC' }}
+    </span>
+    @if (canGoForward()) {
+      <a
+        mat-icon-button
+        [routerLink]="['/timesheets', nextWeek()]"
+        matTooltip="Semana siguiente"
+        i18n-matTooltip="@@week.next"
+        aria-label="Semana siguiente"
+        i18n-aria-label="@@week.next"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </a>
+    }
+    @if (monday() !== thisWeek) {
+      <a mat-button [routerLink]="['/timesheets', thisWeek]" i18n="@@week.today">Esta semana</a>
+    }
+  </nav>
+  @if (store.week(); as week) {
+    <app-status-chip [status]="week.status" />
+  }
+</header>
+
+@if (store.loading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" i18n-aria-label="@@common.loading" />
+} @else if (store.loadError(); as error) {
+  <p class="error" role="alert">{{ error }}</p>
+} @else if (store.week(); as week) {
+  @for (review of store.rejections(); track review.id) {
+    <div class="rejection" role="note">
+      <mat-icon aria-hidden="true">feedback</mat-icon>
+      <div>
+        <strong i18n="@@week.rejectedBy"
+          >{{ review.projectName }}: rechazada por {{ review.decidedBy }}</strong
+        >
+        <p>{{ review.comment }}</p>
+      </div>
+    </div>
+  }
+
+  @if (store.projects().length === 0) {
+    <p i18n="@@week.noProjects">
+      No tienes proyectos asignados. El administrador te asigna a los proyectos.
+    </p>
+  } @else {
+    <div class="grid-scroll">
+      <table class="grid">
+        <caption class="visually-hidden" i18n="@@week.caption">
+          Horas por proyecto y día. Usa las flechas para moverte entre celdas.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" i18n="@@week.project">Proyecto</th>
+            @for (day of store.days(); track day) {
+              <th scope="col" [class.weekend]="$index >= 5">
+                <span class="dow">{{ displayDate(day) | date: 'EEE' : 'UTC' }}</span>
+                <span class="dom">{{ displayDate(day) | date: 'd' : 'UTC' }}</span>
+              </th>
+            }
+            <th scope="col" i18n="@@week.total">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (project of store.projects(); track project.id; let row = $index) {
+            <tr>
+              <th scope="row">
+                <span class="project">{{ project.name }}</span>
+                <span class="client">{{ project.clientName }}</span>
+              </th>
+              @for (day of store.days(); track day; let col = $index) {
+                <td [class.weekend]="col >= 5">
+                  <input
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [attr.data-row]="row"
+                    [attr.data-col]="col"
+                    [value]="cellText(project.id, day)"
+                    [readOnly]="!week.editable"
+                    [attr.aria-invalid]="store.invalidTextAt(key(project.id, day)) !== undefined"
+                    [attr.aria-label]="
+                      project.name + ', ' + (displayDate(day) | date: 'fullDate' : 'UTC')
+                    "
+                    (change)="commit(project.id, day, $any($event.target))"
+                    (keydown)="move($event, row, col)"
+                  />
+                </td>
+              }
+              <td class="total">
+                {{ store.projectTotals().get(project.id) ?? 0 | number: '1.0-2' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" i18n="@@week.dayTotal">Total del día</th>
+            @for (day of store.days(); track day) {
+              <td class="total" [class.over]="store.overfullDays().has(day)">
+                {{ store.dayTotals().get(day) | number: '1.0-2' }}
+              </td>
+            }
+            <td class="total grand">{{ store.weekTotal() | number: '1.0-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="hints">
+      @if (store.overfullDays().size > 0) {
+        <p class="error" i18n="@@week.over24">
+          Un día suma más de 24 horas. Corrígelo para guardar.
+        </p>
+      }
+      @if (store.hasProblems() && store.overfullDays().size === 0) {
+        <p class="error" i18n="@@week.invalidCell">
+          Las celdas en rojo no son horas válidas: usa cuartos de hora, como 7,5 o 7:45.
+        </p>
+      }
+    </div>
+
+    <footer class="actions">
+      <p class="save-state" role="status" aria-live="polite">
+        @switch (store.saveState()) {
+          @case ('pending') {
+            <ng-container i18n="@@week.state.pending">Cambios sin guardar…</ng-container>
+          }
+          @case ('saving') {
+            <ng-container i18n="@@week.state.saving">Guardando…</ng-container>
+          }
+          @case ('saved') {
+            <ng-container i18n="@@week.state.saved">Guardado</ng-container>
+          }
+          @case ('error') {
+            <span class="error">{{ store.message() }}</span>
+          }
+        }
+      </p>
+      @if (week.editable) {
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="!store.canSubmit()"
+          (click)="submit()"
+          i18n="@@week.submit"
+        >
+          Enviar a aprobación
+        </button>
+      } @else if (week.status === 'SUBMITTED') {
+        <p i18n="@@week.waiting">Enviada. Espera la revisión de tu jefe de proyecto.</p>
+      }
+    </footer>
+  }
+}
+
+<p class="back"><a routerLink="/timesheets" i18n="@@week.back">← Todas mis semanas</a></p>

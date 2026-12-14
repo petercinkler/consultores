@@ -89,4 +89,12 @@ public class AppUser {
     public void disable() {
         enabled = false;
     }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
 }

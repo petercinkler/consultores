@@ -1,13 +1,16 @@
 import { Routes } from '@angular/router';
-import { ComingSoon } from '../placeholder/coming-soon';
 
-const heading = $localize`:@@nav.approvals:Aprobaciones`;
+const title = (page: string) => `${page} · Consultores`;
 
 export default [
   {
     path: '',
-    title: `${heading} · Consultores`,
-    component: ComingSoon,
-    data: { heading, phase: 3 },
+    title: title($localize`:@@nav.approvals:Aprobaciones`),
+    loadComponent: () => import('./approval-list').then((m) => m.ApprovalList),
+  },
+  {
+    path: ':id',
+    title: title($localize`:@@review.heading:Revisión de semana`),
+    loadComponent: () => import('./approval-detail').then((m) => m.ApprovalDetail),
   },
 ] satisfies Routes;

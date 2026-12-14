@@ -44,6 +44,12 @@
       <span class="role">{{ roleText() }}</span>
     </div>
     <mat-divider />
+    @if (auth.user()?.roles?.includes('CONTRACTOR')) {
+      <a mat-menu-item routerLink="/profile">
+        <mat-icon aria-hidden="true">person</mat-icon>
+        <span i18n="@@nav.profile">Mi perfil</span>
+      </a>
+    }
     <button mat-menu-item (click)="logout()">
       <mat-icon aria-hidden="true">logout</mat-icon>
       <span i18n="@@shell.user.logout">Cerrar sesión</span>

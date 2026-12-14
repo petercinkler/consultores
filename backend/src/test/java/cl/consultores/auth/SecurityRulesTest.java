@@ -68,6 +68,45 @@ class SecurityRulesTest {
     @MockitoBean
     cl.consultores.uf.UfService uf;
 
+    @MockitoBean
+    cl.consultores.client.ClientRepository clients;
+
+    @MockitoBean
+    cl.consultores.contractor.ContractorService contractorService;
+
+    @MockitoBean
+    cl.consultores.contractor.ContractorRepository contractorRepository;
+
+    @MockitoBean
+    cl.consultores.project.ProjectRepository projects;
+
+    @MockitoBean
+    cl.consultores.timesheet.TimesheetService timesheets;
+
+    @MockitoBean
+    cl.consultores.timesheet.ApprovalService approvals;
+
+    @Test
+    void eachAreaIsLimitedToItsRole() throws Exception {
+        record Rule(String path, Role allowed) {
+        }
+        List<Rule> rules = List.of(
+                new Rule("/api/v1/timesheets", Role.CONTRACTOR),
+                new Rule("/api/v1/me/contractor", Role.CONTRACTOR),
+                new Rule("/api/v1/approvals", Role.MANAGER),
+                new Rule("/api/v1/admin/clients", Role.ADMIN),
+                new Rule("/api/v1/admin/contractors", Role.ADMIN),
+                new Rule("/api/v1/admin/projects", Role.ADMIN));
+        for (Rule rule : rules) {
+            for (Role role : Role.values()) {
+                var request = get(rule.path()).with(jwt().jwt(j -> j.subject("1"))
+                        .authorities(new SimpleGrantedAuthority(role.authority())));
+                var expected = role == rule.allowed() ? status().isOk() : status().isForbidden();
+                mvc.perform(request).andExpect(expected);
+            }
+        }
+    }
+
     @Test
     void anonymousRequestGets401ProblemWithBearerChallenge() throws Exception {
         mvc.perform(get(ADMIN_USERS))

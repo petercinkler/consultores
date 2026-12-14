@@ -13,6 +13,8 @@
     <unit id="nav.profile">
       <notes>
         <note category="location">projects/app/src/app/app.routes.ts:7</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:50,53</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:2,5</note>
       </notes>
       <segment>
         <source>Mi perfil</source>
@@ -36,7 +38,7 @@
     </unit>
     <unit id="route.forbidden.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:67</note>
+        <note category="location">projects/app/src/app/app.routes.ts:66</note>
       </notes>
       <segment>
         <source>Sin acceso</source>
@@ -44,7 +46,7 @@
     </unit>
     <unit id="route.notFound.title">
       <notes>
-        <note category="location">projects/app/src/app/app.routes.ts:72</note>
+        <note category="location">projects/app/src/app/app.routes.ts:71</note>
       </notes>
       <segment>
         <source>Página no encontrada</source>
@@ -56,6 +58,22 @@
       </notes>
       <segment>
         <source>Saltar al contenido principal</source>
+      </segment>
+    </unit>
+    <unit id="doc.factura">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/document-type.ts:6</note>
+      </notes>
+      <segment>
+        <source>Factura</source>
+      </segment>
+    </unit>
+    <unit id="doc.boleta">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/document-type.ts:7</note>
+      </notes>
+      <segment>
+        <source>Boleta de honorarios</source>
       </segment>
     </unit>
     <unit id="problem.invalidCredentials">
@@ -98,9 +116,129 @@
         <source>No hay una tasa de impuesto vigente para esa fecha.</source>
       </segment>
     </unit>
-    <unit id="problem.validation">
+    <unit id="problem.stale">
       <notes>
         <note category="location">projects/app/src/app/core/api/problem-message.ts:35</note>
+      </notes>
+      <segment>
+        <source>Alguien más modificó estos datos. Se cargó la versión actual.</source>
+      </segment>
+    </unit>
+    <unit id="problem.clientRutTaken">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:37</note>
+      </notes>
+      <segment>
+        <source>Ya existe un cliente con ese RUT.</source>
+      </segment>
+    </unit>
+    <unit id="problem.contractorRutTaken">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:39</note>
+      </notes>
+      <segment>
+        <source>Ese RUT ya pertenece a otro consultor.</source>
+      </segment>
+    </unit>
+    <unit id="problem.emailTaken">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:41</note>
+      </notes>
+      <segment>
+        <source>Ya existe un usuario con ese correo.</source>
+      </segment>
+    </unit>
+    <unit id="problem.noProfile">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:43</note>
+      </notes>
+      <segment>
+        <source>Tu perfil de consultor aún no está creado. Contacta al administrador.</source>
+      </segment>
+    </unit>
+    <unit id="problem.notEditable">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:45</note>
+      </notes>
+      <segment>
+        <source>Esta semana ya fue enviada y no se puede modificar.</source>
+      </segment>
+    </unit>
+    <unit id="problem.emptyWeek">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:47</note>
+      </notes>
+      <segment>
+        <source>No puedes enviar una semana sin horas.</source>
+      </segment>
+    </unit>
+    <unit id="problem.dayOver24">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:49</note>
+      </notes>
+      <segment>
+        <source>Un día no puede sumar más de 24 horas.</source>
+      </segment>
+    </unit>
+    <unit id="problem.hoursInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:51</note>
+      </notes>
+      <segment>
+        <source>Las horas van en cuartos de hora, entre 0 y 24.</source>
+      </segment>
+    </unit>
+    <unit id="problem.projectNotAssigned">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:53</note>
+      </notes>
+      <segment>
+        <source>No estás asignado a ese proyecto.</source>
+      </segment>
+    </unit>
+    <unit id="problem.weekFuture">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:55</note>
+      </notes>
+      <segment>
+        <source>Solo puedes registrar horas hasta la próxima semana.</source>
+      </segment>
+    </unit>
+    <unit id="problem.reviewClosed">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:57</note>
+      </notes>
+      <segment>
+        <source>Esta revisión ya fue resuelta.</source>
+      </segment>
+    </unit>
+    <unit id="problem.commentRequired">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:59</note>
+      </notes>
+      <segment>
+        <source>Para rechazar, escribe un comentario.</source>
+      </segment>
+    </unit>
+    <unit id="problem.notFound">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:64</note>
+      </notes>
+      <segment>
+        <source>No se encontró el registro.</source>
+      </segment>
+    </unit>
+    <unit id="problem.managerInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:66</note>
+      </notes>
+      <segment>
+        <source>El jefe de proyecto debe tener rol de jefe.</source>
+      </segment>
+    </unit>
+    <unit id="problem.validation">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:68</note>
       </notes>
       <segment>
         <source>Revisa los campos marcados.</source>
@@ -108,7 +246,7 @@
     </unit>
     <unit id="problem.network">
       <notes>
-        <note category="location">projects/app/src/app/core/api/problem-message.ts:38</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:71</note>
       </notes>
       <segment>
         <source>No hay conexión con el servidor.</source>
@@ -116,10 +254,50 @@
     </unit>
     <unit id="problem.unexpected">
       <notes>
-        <note category="location">projects/app/src/app/core/api/problem-message.ts:40</note>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:73</note>
       </notes>
       <segment>
         <source>Ocurrió un error inesperado. Inténtalo de nuevo.</source>
+      </segment>
+    </unit>
+    <unit id="status.draft">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:8</note>
+      </notes>
+      <segment>
+        <source>Borrador</source>
+      </segment>
+    </unit>
+    <unit id="status.submitted">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:10</note>
+      </notes>
+      <segment>
+        <source>Enviada</source>
+      </segment>
+    </unit>
+    <unit id="status.approved">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:12</note>
+      </notes>
+      <segment>
+        <source>Aprobada</source>
+      </segment>
+    </unit>
+    <unit id="status.rejected">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:14</note>
+      </notes>
+      <segment>
+        <source>Rechazada</source>
+      </segment>
+    </unit>
+    <unit id="status.pending">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:20</note>
+      </notes>
+      <segment>
+        <source>Pendiente</source>
       </segment>
     </unit>
     <unit id="role.admin">
@@ -165,7 +343,8 @@
     <unit id="nav.timesheets">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:19</note>
-        <note category="location">projects/app/src/app/features/timesheets/timesheets.routes.ts:4</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:28,29</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheets.routes.ts:8</note>
       </notes>
       <segment>
         <source>Mis horas</source>
@@ -174,7 +353,8 @@
     <unit id="nav.approvals">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:31</note>
-        <note category="location">projects/app/src/app/features/approvals/approvals.routes.ts:4</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:25,26</note>
+        <note category="location">projects/app/src/app/features/approvals/approvals.routes.ts:8</note>
       </notes>
       <segment>
         <source>Aprobaciones</source>
@@ -192,7 +372,9 @@
     <unit id="nav.clients">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:43</note>
-        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:13</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:11</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:17,18</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:37,38</note>
       </notes>
       <segment>
         <source>Clientes</source>
@@ -201,7 +383,9 @@
     <unit id="nav.contractors">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:50</note>
-        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:14</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:16</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:27,28</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:47,49</note>
       </notes>
       <segment>
         <source>Consultores</source>
@@ -210,7 +394,9 @@
     <unit id="nav.projects">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:57</note>
-        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:15</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:21</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:18,19</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:38,39</note>
       </notes>
       <segment>
         <source>Proyectos</source>
@@ -219,7 +405,7 @@
     <unit id="nav.tax">
       <notes>
         <note category="location">projects/app/src/app/core/layout/nav-items.ts:64</note>
-        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:16</note>
+        <note category="location">projects/app/src/app/features/admin/admin.routes.ts:5</note>
       </notes>
       <segment>
         <source>Impuestos y UF</source>
@@ -251,7 +437,7 @@
     </unit>
     <unit id="shell.user.logout">
       <notes>
-        <note category="location">projects/app/src/app/core/layout/shell.html:49,51</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:55,57</note>
       </notes>
       <segment>
         <source>Cerrar sesión</source>
@@ -259,7 +445,7 @@
     </unit>
     <unit id="shell.nav.label">
       <notes>
-        <note category="location">projects/app/src/app/core/layout/shell.html:61,63</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:67,69</note>
       </notes>
       <segment>
         <source>Navegación principal</source>
@@ -267,7 +453,7 @@
     </unit>
     <unit id="nav.adminHeading">
       <notes>
-        <note category="location">projects/app/src/app/core/layout/shell.html:81,82</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:87,88</note>
       </notes>
       <segment>
         <source>Administración</source>
@@ -275,7 +461,7 @@
     </unit>
     <unit id="shell.footer.apiVersion">
       <notes>
-        <note category="location">projects/app/src/app/core/layout/shell.html:112,113</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:118,119</note>
       </notes>
       <segment>
         <source>API <ph id="0" equiv="INTERPOLATION" disp="{{ apiMeta.value().version }}"/></source>
@@ -283,10 +469,556 @@
     </unit>
     <unit id="shell.footer.apiDown">
       <notes>
-        <note category="location">projects/app/src/app/core/layout/shell.html:115,117</note>
+        <note category="location">projects/app/src/app/core/layout/shell.html:121,123</note>
       </notes>
       <segment>
         <source>API no disponible</source>
+      </segment>
+    </unit>
+    <unit id="client.edit">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>Editar cliente</source>
+      </segment>
+    </unit>
+    <unit id="client.new">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:30,32</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:21,22</note>
+      </notes>
+      <segment>
+        <source>Nuevo cliente</source>
+      </segment>
+    </unit>
+    <unit id="client.rut">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:36,37</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:50</note>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:76,77</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:61</note>
+      </notes>
+      <segment>
+        <source>RUT</source>
+      </segment>
+    </unit>
+    <unit id="client.razonSocial">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:41,42</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>Razón social</source>
+      </segment>
+    </unit>
+    <unit id="common.required">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:43,44</note>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:45,46</note>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:45,46</note>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:54,55</note>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:64,65</note>
+      </notes>
+      <segment>
+        <source>Este campo es obligatorio.</source>
+      </segment>
+    </unit>
+    <unit id="client.giro">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:46,47</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:53,54</note>
+      </notes>
+      <segment>
+        <source>Giro</source>
+      </segment>
+    </unit>
+    <unit id="client.direccion">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Dirección</source>
+      </segment>
+    </unit>
+    <unit id="client.comuna">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:54,55</note>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:57,58</note>
+      </notes>
+      <segment>
+        <source>Comuna</source>
+      </segment>
+    </unit>
+    <unit id="common.active">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:57,58</note>
+      </notes>
+      <segment>
+        <source>Activo</source>
+      </segment>
+    </unit>
+    <unit id="common.cancel">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:63,64</note>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:118,119</note>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:82,83</note>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>Cancelar</source>
+      </segment>
+    </unit>
+    <unit id="common.save">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/client-dialog.ts:65,66</note>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:120,121</note>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:84,85</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:58,60</note>
+      </notes>
+      <segment>
+        <source> Guardar </source>
+      </segment>
+    </unit>
+    <unit id="common.loading">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:27,28</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:37,38</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:28,29</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:32,33</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:41,42</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:6</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:39,40</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:40</note>
+      </notes>
+      <segment>
+        <source>Cargando</source>
+      </segment>
+    </unit>
+    <unit id="common.inactive">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:44,46</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:45,47</note>
+      </notes>
+      <segment>
+        <source>(inactivo)</source>
+      </segment>
+    </unit>
+    <unit id="common.actions">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:62,64</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:77,79</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:65,67</note>
+      </notes>
+      <segment>
+        <source>Acciones</source>
+      </segment>
+    </unit>
+    <unit id="common.edit">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/clients-page.ts:91</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:113</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:90</note>
+      </notes>
+      <segment>
+        <source>Editar</source>
+      </segment>
+    </unit>
+    <unit id="contractor.edit">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>Editar consultor</source>
+      </segment>
+    </unit>
+    <unit id="contractor.new">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:37,39</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:31,32</note>
+      </notes>
+      <segment>
+        <source>Nuevo consultor</source>
+      </segment>
+    </unit>
+    <unit id="profile.name">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:43,44</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:50,51</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Nombre</source>
+      </segment>
+    </unit>
+    <unit id="profile.email">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:49,50</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Correo</source>
+      </segment>
+    </unit>
+    <unit id="contractor.emailInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:56,58</note>
+      </notes>
+      <segment>
+        <source>Ingresa un correo válido.</source>
+      </segment>
+    </unit>
+    <unit id="contractor.password">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:62,64</note>
+      </notes>
+      <segment>
+        <source>Contraseña inicial</source>
+      </segment>
+    </unit>
+    <unit id="contractor.passwordHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:70,72</note>
+      </notes>
+      <segment>
+        <source>Mínimo 8 caracteres. Compártela por un canal seguro.</source>
+      </segment>
+    </unit>
+    <unit id="contractor.passwordShort">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:72,73</note>
+      </notes>
+      <segment>
+        <source>Mínimo 8 caracteres.</source>
+      </segment>
+    </unit>
+    <unit id="profile.documentType">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:81,82</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Documento que emites</source>
+      </segment>
+    </unit>
+    <unit id="contractor.currency">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:90,91</note>
+      </notes>
+      <segment>
+        <source>Moneda</source>
+      </segment>
+    </unit>
+    <unit id="profile.rate">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:97,98</note>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:69,70</note>
+        <note category="location">projects/app/src/app/features/profile/profile.html:15,17</note>
+      </notes>
+      <segment>
+        <source>Tarifa por hora</source>
+      </segment>
+    </unit>
+    <unit id="contractor.rateInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:105,106</note>
+      </notes>
+      <segment>
+        <source>Ingresa una tarifa válida.</source>
+      </segment>
+    </unit>
+    <unit id="contractor.enabled">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractor-dialog.ts:110,112</note>
+      </notes>
+      <segment>
+        <source>Puede iniciar sesión</source>
+      </segment>
+    </unit>
+    <unit id="contractor.disabled">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:55,57</note>
+      </notes>
+      <segment>
+        <source>(sin acceso)</source>
+      </segment>
+    </unit>
+    <unit id="contractor.document">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/contractors-page.ts:64,65</note>
+      </notes>
+      <segment>
+        <source>Documento</source>
+      </segment>
+    </unit>
+    <unit id="project.edit">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>Editar proyecto</source>
+      </segment>
+    </unit>
+    <unit id="project.new">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:37,39</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:22,23</note>
+      </notes>
+      <segment>
+        <source>Nuevo proyecto</source>
+      </segment>
+    </unit>
+    <unit id="project.name">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:43,44</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:41,42</note>
+      </notes>
+      <segment>
+        <source>Nombre</source>
+      </segment>
+    </unit>
+    <unit id="project.client">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:48,49</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Cliente</source>
+      </segment>
+    </unit>
+    <unit id="project.manager">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:57,58</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:54,55</note>
+      </notes>
+      <segment>
+        <source>Jefe de proyecto</source>
+      </segment>
+    </unit>
+    <unit id="project.managerHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:63,64</note>
+      </notes>
+      <segment>
+        <source>Aprueba las horas de este proyecto</source>
+      </segment>
+    </unit>
+    <unit id="project.contractors">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:67,68</note>
+        <note category="location">projects/app/src/app/features/admin/projects-page.ts:59,61</note>
+      </notes>
+      <segment>
+        <source>Consultores asignados</source>
+      </segment>
+    </unit>
+    <unit id="project.active">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/project-dialog.ts:75,77</note>
+      </notes>
+      <segment>
+        <source>Activo (acepta horas)</source>
+      </segment>
+    </unit>
+    <unit id="review.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:39,40</note>
+        <note category="location">projects/app/src/app/features/approvals/approvals.routes.ts:13</note>
+      </notes>
+      <segment>
+        <source>Revisión de semana</source>
+      </segment>
+    </unit>
+    <unit id="approvals.col.contractor">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:43,44</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:63,64</note>
+      </notes>
+      <segment>
+        <source>Consultor</source>
+      </segment>
+    </unit>
+    <unit id="week.project">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:45,46</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:67,68</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:68,69</note>
+      </notes>
+      <segment>
+        <source>Proyecto</source>
+      </segment>
+    </unit>
+    <unit id="timesheets.col.week">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:47,49</note>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:55,56</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:53,54</note>
+      </notes>
+      <segment>
+        <source>Semana</source>
+      </segment>
+    </unit>
+    <unit id="review.caption">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:57,58</note>
+      </notes>
+      <segment>
+        <source> Horas por día </source>
+      </segment>
+    </unit>
+    <unit id="week.total">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:64,66</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:75,77</note>
+      </notes>
+      <segment>
+        <source>Total</source>
+      </segment>
+    </unit>
+    <unit id="review.decidedBy">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:86,88</note>
+      </notes>
+      <segment>
+        <source> Resuelta por <ph id="0" equiv="INTERPOLATION" disp="{{ d.decidedBy }}"/> el <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.decidedAt | date: &apos;medium&apos; }}"/> </source>
+      </segment>
+    </unit>
+    <unit id="review.reject">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:94,95</note>
+      </notes>
+      <segment>
+        <source>Rechazar</source>
+      </segment>
+    </unit>
+    <unit id="review.approve">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:98,99</note>
+      </notes>
+      <segment>
+        <source>Aprobar</source>
+      </segment>
+    </unit>
+    <unit id="review.back">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:103,106</note>
+      </notes>
+      <segment>
+        <source>← Volver a aprobaciones</source>
+      </segment>
+    </unit>
+    <unit id="review.approved">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:194</note>
+      </notes>
+      <segment>
+        <source>Horas aprobadas.</source>
+      </segment>
+    </unit>
+    <unit id="review.rejected">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-detail.ts:207</note>
+      </notes>
+      <segment>
+        <source>Semana devuelta al consultor.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.filter">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:31</note>
+      </notes>
+      <segment>
+        <source>Filtro</source>
+      </segment>
+    </unit>
+    <unit id="approvals.pending">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:33,34</note>
+      </notes>
+      <segment>
+        <source>Pendientes</source>
+      </segment>
+    </unit>
+    <unit id="approvals.all">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Todas</source>
+      </segment>
+    </unit>
+    <unit id="approvals.empty">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:47,49</note>
+      </notes>
+      <segment>
+        <source>No hay semanas por revisar.</source>
+      </segment>
+    </unit>
+    <unit id="approvals.caption">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:52,53</note>
+      </notes>
+      <segment>
+        <source> Semanas enviadas en tus proyectos </source>
+      </segment>
+    </unit>
+    <unit id="timesheets.col.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:74,76</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:63,65</note>
+      </notes>
+      <segment>
+        <source> Horas </source>
+      </segment>
+    </unit>
+    <unit id="common.status">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/approval-list.ts:79,80</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:68,69</note>
+      </notes>
+      <segment>
+        <source>Estado</source>
+      </segment>
+    </unit>
+    <unit id="reject.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>Rechazar semana</source>
+      </segment>
+    </unit>
+    <unit id="reject.body">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:28,30</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ data.contractorName }}"/> verá tu comentario sobre <ph id="1" equiv="INTERPOLATION_1" disp="{{ data.projectName }}"/> y podrá corregir sus horas. </source>
+      </segment>
+    </unit>
+    <unit id="reject.comment">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:32,33</note>
+      </notes>
+      <segment>
+        <source>Motivo del rechazo</source>
+      </segment>
+    </unit>
+    <unit id="reject.required">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:42,44</note>
+      </notes>
+      <segment>
+        <source>Escribe un comentario.</source>
+      </segment>
+    </unit>
+    <unit id="reject.confirm">
+      <notes>
+        <note category="location">projects/app/src/app/features/approvals/reject-dialog.ts:49,51</note>
+      </notes>
+      <segment>
+        <source> Rechazar </source>
       </segment>
     </unit>
     <unit id="dashboard.card.timesheets.title">
@@ -583,6 +1315,257 @@
       </notes>
       <segment>
         <source>Esta sección se construye en la fase <ph id="0" equiv="INTERPOLATION" disp="{{ phase() }}"/> del proyecto.</source>
+      </segment>
+    </unit>
+    <unit id="profile.rateNote">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:22,26</note>
+      </notes>
+      <segment>
+        <source>(acordada con el administrador)</source>
+      </segment>
+    </unit>
+    <unit id="profile.rut">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:28,29</note>
+      </notes>
+      <segment>
+        <source>RUT</source>
+      </segment>
+    </unit>
+    <unit id="profile.rutHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:30,31</note>
+      </notes>
+      <segment>
+        <source>Con el que emites tus documentos</source>
+      </segment>
+    </unit>
+    <unit id="profile.factura">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:38,40</note>
+      </notes>
+      <segment>
+        <source>Factura (se suma 19% de IVA)</source>
+      </segment>
+    </unit>
+    <unit id="profile.boleta">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:41,43</note>
+      </notes>
+      <segment>
+        <source>Boleta de honorarios (el cliente retiene impuesto)</source>
+      </segment>
+    </unit>
+    <unit id="profile.retentionNote">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.html:47,50</note>
+      </notes>
+      <segment>
+        <source> La retención vigente es <ph id="0" equiv="INTERPOLATION" disp="{{ indicators.value().retencionHonorarios | number: &apos;1.0-2&apos; }}"/>%. </source>
+      </segment>
+    </unit>
+    <unit id="profile.saved">
+      <notes>
+        <note category="location">projects/app/src/app/features/profile/profile.ts:109</note>
+      </notes>
+      <segment>
+        <source>Perfil guardado.</source>
+      </segment>
+    </unit>
+    <unit id="timesheets.thisWeek">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:32,34</note>
+      </notes>
+      <segment>
+        <source>Registrar esta semana</source>
+      </segment>
+    </unit>
+    <unit id="timesheets.empty">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:45,47</note>
+      </notes>
+      <segment>
+        <source>Aún no registras horas.</source>
+      </segment>
+    </unit>
+    <unit id="timesheets.caption">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-list.ts:50,52</note>
+      </notes>
+      <segment>
+        <source> Tus semanas recientes </source>
+      </segment>
+    </unit>
+    <unit id="week.heading">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:2,3</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheets.routes.ts:13</note>
+      </notes>
+      <segment>
+        <source>Semana</source>
+      </segment>
+    </unit>
+    <unit id="week.nav.label">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:3</note>
+      </notes>
+      <segment>
+        <source>Cambiar de semana</source>
+      </segment>
+    </unit>
+    <unit id="week.previous">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:7,8</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Semana anterior</source>
+      </segment>
+    </unit>
+    <unit id="week.next">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:22,23</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Semana siguiente</source>
+      </segment>
+    </unit>
+    <unit id="week.today">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:31,34</note>
+      </notes>
+      <segment>
+        <source>Esta semana</source>
+      </segment>
+    </unit>
+    <unit id="week.rejectedBy">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:49,51</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ review.projectName }}"/>: rechazada por <ph id="1" equiv="INTERPOLATION_1" disp="{{ review.decidedBy }}"/></source>
+      </segment>
+    </unit>
+    <unit id="week.noProjects">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:58,61</note>
+      </notes>
+      <segment>
+        <source> No tienes proyectos asignados. El administrador te asigna a los proyectos. </source>
+      </segment>
+    </unit>
+    <unit id="week.caption">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:64,65</note>
+      </notes>
+      <segment>
+        <source> Horas por proyecto y día. Usa las flechas para moverte entre celdas. </source>
+      </segment>
+    </unit>
+    <unit id="week.dayTotal">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:112,113</note>
+      </notes>
+      <segment>
+        <source>Total del día</source>
+      </segment>
+    </unit>
+    <unit id="week.over24">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:127,129</note>
+      </notes>
+      <segment>
+        <source> Un día suma más de 24 horas. Corrígelo para guardar. </source>
+      </segment>
+    </unit>
+    <unit id="week.invalidCell">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:132,135</note>
+      </notes>
+      <segment>
+        <source> Las celdas en rojo no son horas válidas: usa cuartos de hora, como 7,5 o 7:45. </source>
+      </segment>
+    </unit>
+    <unit id="week.state.pending">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:141,143</note>
+      </notes>
+      <segment>
+        <source>Cambios sin guardar…</source>
+      </segment>
+    </unit>
+    <unit id="week.state.saving">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:144,146</note>
+      </notes>
+      <segment>
+        <source>Guardando…</source>
+      </segment>
+    </unit>
+    <unit id="week.state.saved">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:147,149</note>
+      </notes>
+      <segment>
+        <source>Guardado</source>
+      </segment>
+    </unit>
+    <unit id="week.submit">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:162,163</note>
+      </notes>
+      <segment>
+        <source> Enviar a aprobación </source>
+      </segment>
+    </unit>
+    <unit id="week.waiting">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:165,168</note>
+      </notes>
+      <segment>
+        <source>Enviada. Espera la revisión de tu jefe de proyecto.</source>
+      </segment>
+    </unit>
+    <unit id="week.back">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:171,172</note>
+      </notes>
+      <segment>
+        <source>← Todas mis semanas</source>
+      </segment>
+    </unit>
+    <unit id="week.submitted">
+      <notes>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.ts:123</note>
+      </notes>
+      <segment>
+        <source>Semana enviada a aprobación.</source>
+      </segment>
+    </unit>
+    <unit id="rut.required">
+      <notes>
+        <note category="location">projects/app/src/app/shared/rut-errors.ts:10</note>
+      </notes>
+      <segment>
+        <source>Ingresa el RUT.</source>
+      </segment>
+    </unit>
+    <unit id="rut.checkDigit">
+      <notes>
+        <note category="location">projects/app/src/app/shared/rut-errors.ts:13</note>
+      </notes>
+      <segment>
+        <source>El dígito verificador no coincide.</source>
+      </segment>
+    </unit>
+    <unit id="rut.format">
+      <notes>
+        <note category="location">projects/app/src/app/shared/rut-errors.ts:16</note>
+      </notes>
+      <segment>
+        <source>Escribe un RUT como 12.345.678-5.</source>
       </segment>
     </unit>
   </file>

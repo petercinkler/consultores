@@ -31,6 +31,39 @@ export function problemMessage(error: unknown): string {
       return $localize`:@@problem.ufUnavailable:No hay valor de la UF para esa fecha.`;
     case 'tax.rate-missing':
       return $localize`:@@problem.taxRateMissing:No hay una tasa de impuesto vigente para esa fecha.`;
+    case 'conflict.stale':
+      return $localize`:@@problem.stale:Alguien más modificó estos datos. Se cargó la versión actual.`;
+    case 'client.rut-taken':
+      return $localize`:@@problem.clientRutTaken:Ya existe un cliente con ese RUT.`;
+    case 'contractor.rut-taken':
+      return $localize`:@@problem.contractorRutTaken:Ese RUT ya pertenece a otro consultor.`;
+    case 'user.email-taken':
+      return $localize`:@@problem.emailTaken:Ya existe un usuario con ese correo.`;
+    case 'contractor.no-profile':
+      return $localize`:@@problem.noProfile:Tu perfil de consultor aún no está creado. Contacta al administrador.`;
+    case 'timesheet.not-editable':
+      return $localize`:@@problem.notEditable:Esta semana ya fue enviada y no se puede modificar.`;
+    case 'timesheet.empty':
+      return $localize`:@@problem.emptyWeek:No puedes enviar una semana sin horas.`;
+    case 'timesheet.day-over-24':
+      return $localize`:@@problem.dayOver24:Un día no puede sumar más de 24 horas.`;
+    case 'timesheet.hours-invalid':
+      return $localize`:@@problem.hoursInvalid:Las horas van en cuartos de hora, entre 0 y 24.`;
+    case 'timesheet.project-not-assigned':
+      return $localize`:@@problem.projectNotAssigned:No estás asignado a ese proyecto.`;
+    case 'timesheet.week-future':
+      return $localize`:@@problem.weekFuture:Solo puedes registrar horas hasta la próxima semana.`;
+    case 'timesheet.review-closed':
+      return $localize`:@@problem.reviewClosed:Esta revisión ya fue resuelta.`;
+    case 'timesheet.comment-required':
+      return $localize`:@@problem.commentRequired:Para rechazar, escribe un comentario.`;
+    case 'review.not-found':
+    case 'client.not-found':
+    case 'contractor.not-found':
+    case 'project.not-found':
+      return $localize`:@@problem.notFound:No se encontró el registro.`;
+    case 'project.manager-invalid':
+      return $localize`:@@problem.managerInvalid:El jefe de proyecto debe tener rol de jefe.`;
     case 'validation':
       return $localize`:@@problem.validation:Revisa los campos marcados.`;
   }
