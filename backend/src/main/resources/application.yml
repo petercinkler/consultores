@@ -68,3 +68,7 @@ spring:
       on-profile: demo
   flyway:
     locations: classpath:db/migration,classpath:db/demo
+    # Demo seeds are V1000+, so once one is applied every later schema migration (V7, V8…) is
+    # lower than it and Flyway would refuse to start. Seeds only add rows, so running schema
+    # migrations after them is safe. Production does not load db/demo and keeps strict ordering.
+    out-of-order: true
