@@ -1,6 +1,25 @@
 {
   "name": "ngx-chile",
-  "version": "0.0.1",
+  "version": "0.1.0",
+  "description": "Angular helpers for Chilean data: RUT input, validator and pipe, CLP and UF formatting.",
+  "keywords": [
+    "angular",
+    "chile",
+    "rut",
+    "clp",
+    "uf",
+    "angular-material"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/petercinkler/consultores/tree/main/frontend/projects/ngx-chile#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petercinkler/consultores.git",
+    "directory": "frontend/projects/ngx-chile"
+  },
+  "bugs": {
+    "url": "https://github.com/petercinkler/consultores/issues"
+  },
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
@@ -12,15 +31,5 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts"
-  },
-  "description": "Angular helpers for Chilean data: RUT input and validator, CLP and UF formatting.",
-  "keywords": [
-    "angular",
-    "chile",
-    "rut",
-    "clp",
-    "uf",
-    "angular-material"
-  ],
-  "license": "MIT"
+  }
 }

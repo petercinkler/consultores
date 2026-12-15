@@ -48,6 +48,13 @@ jobs:
       # Production build fails on any message missing from messages.en.xlf.
       - run: npm run build
       - run: npm run build:lib
+      - name: Library package has its files
+        working-directory: frontend/dist/ngx-chile
+        run: |
+          npm pack --dry-run --json > ../ngx-chile-pack.json
+          for f in package.json README.md LICENSE CHANGELOG.md fesm2022/ngx-chile.mjs types/ngx-chile.d.ts; do
+            grep -q "\"path\": \"$f\"" ../ngx-chile-pack.json || { echo "::error::$f is missing from the ngx-chile package"; exit 1; }
+          done
 
   compose:
     runs-on: ubuntu-latest

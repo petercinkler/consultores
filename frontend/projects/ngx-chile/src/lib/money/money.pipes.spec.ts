@@ -18,6 +18,7 @@ describe('money formatting', () => {
     expect(formatUf(12.5, 'es-CL')).toBe(`UF${NBSP}12,50`);
     expect(formatUf(12.5, 'en')).toBe(`UF${NBSP}12.50`);
     expect(formatUf(39727.8512, 'es-CL', 4)).toBe(`UF${NBSP}39.727,8512`);
+    expect(formatUf(39727.8512, 'en', 4)).toBe(`UF${NBSP}39,727.8512`);
   });
 
   it('pipes use the app locale and ignore empty values', () => {
@@ -28,5 +29,14 @@ describe('money formatting', () => {
     expect(clp.transform(null)).toBe('');
     expect(uf.transform(1.25)).toBe(`UF${NBSP}1,25`);
     expect(uf.transform(undefined)).toBe('');
+  });
+
+  it('pipes take an explicit locale over the app locale', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'es-CL' }] });
+    const clp = TestBed.runInInjectionContext(() => new ClpPipe());
+    const uf = TestBed.runInInjectionContext(() => new UfPipe());
+    expect(clp.transform(1234567, 'en')).toBe('$1,234,567');
+    expect(uf.transform(12.5, 2, 'en')).toBe(`UF${NBSP}12.50`);
+    expect(uf.transform(Number.NaN)).toBe('');
   });
 });
