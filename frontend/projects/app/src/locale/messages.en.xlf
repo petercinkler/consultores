@@ -447,7 +447,7 @@
       </notes>
       <segment>
         <source>IVA (facturas)</source>
-        <target>IVA (facturas)</target>
+        <target>VAT (facturas)</target>
       </segment>
     </unit>
     <unit id="indicators.retention">
