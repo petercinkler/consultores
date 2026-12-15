@@ -51,6 +51,7 @@ describe('InvoiceWizard', () => {
       list: vi.fn(),
       detail: vi.fn(),
       pay: vi.fn(),
+      pdf: vi.fn(),
       void: vi.fn(),
       myDocuments: vi.fn(),
     };

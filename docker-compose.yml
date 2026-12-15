@@ -34,6 +34,9 @@ services:
       UF_MINDICADOR_ENABLED: ${UF_MINDICADOR_ENABLED:-true}
       # Simulated SII: answer delay for issued invoices (no real DTE is ever sent).
       SII_MOCK_DELAY: ${SII_MOCK_DELAY:-5s}
+      # The firm printed on invoice PDFs (unset: a fictional demo firm).
+      ISSUER_NAME: ${ISSUER_NAME:-}
+      ISSUER_RUT: ${ISSUER_RUT:-}
     depends_on:
       db:
         condition: service_healthy

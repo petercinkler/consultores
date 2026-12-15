@@ -3132,5 +3132,14 @@
         <target>, user menu</target>
       </segment>
     </unit>
+    <unit id="invoice.pdf">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:81,82</note>
+      </notes>
+      <segment>
+        <source>Descargar PDF</source>
+        <target>Download PDF</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -4,6 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -91,6 +94,8 @@ class InvoiceFlowIntegrationTest {
         String stranger = otherManagerToken();
         mvc.perform(get("/api/v1/invoices/" + id).header("Authorization", bearer(stranger)))
                 .andExpect(status().isNotFound());
+        mvc.perform(get("/api/v1/invoices/" + id + "/pdf").header("Authorization", bearer(stranger)))
+                .andExpect(status().isNotFound());
         mvc.perform(get("/api/v1/invoices/billable").param("clientId", "" + client).param("from", from)
                 .param("to", to).header("Authorization", bearer(stranger)))
                 .andExpect(status().isNotFound());
@@ -104,6 +109,21 @@ class InvoiceFlowIntegrationTest {
                 "{\"version\":" + (version - 1) + ",\"paidOn\":\"" + to + "\"}", status().isConflict());
         send(manager, post("/api/v1/invoices/" + id + "/pay"),
                 "{\"version\":" + version + ",\"paidOn\":\"" + to + "\"}", status().isOk());
+
+        // The PDF, in either language, and never for a contractor.
+        byte[] pdf = mvc.perform(get("/api/v1/invoices/" + id + "/pdf").header("Authorization", bearer(manager)))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                .andExpect(header().string("Content-Disposition", containsString("factura-")))
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(new String(pdf, 0, 5)).isEqualTo("%PDF-");
+        mvc.perform(get("/api/v1/invoices/" + id + "/pdf").param("lang", "en")
+                .header("Authorization", bearer(manager)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Disposition", containsString("invoice-")));
+        mvc.perform(get("/api/v1/invoices/" + id + "/pdf")
+                .header("Authorization", bearer(token("contractor@demo.cl", "demo1234"))))
+                .andExpect(status().isForbidden());
 
         String list = fetch(manager, "/api/v1/invoices?clientId=" + client + "&status=PAID");
         assertThat(JsonPath.<List<Integer>>read(list, "$.items[*].id")).contains(id);

@@ -43,6 +43,10 @@ springdoc:
 
 app:
   environment: ${APP_ENV:local}
+  # The firm printed on invoice PDFs. Unset: a fictional demo firm (see IssuerProperties).
+  issuer:
+    name: ${ISSUER_NAME:}
+    rut: ${ISSUER_RUT:}
   security:
     jwt:
       issuer: consultores

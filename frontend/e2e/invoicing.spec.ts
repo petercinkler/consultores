@@ -40,6 +40,13 @@ test('issue, SII rejects, void', async ({ page }, info) => {
   );
   await expectAccessible(page, info, 'invoice detail');
 
+  // The PDF downloads with a file name in the page's language.
+  const download = page.waitForEvent('download');
+  await page.locator('[data-testid=pdf]').click();
+  expect((await download).suggestedFilename()).toMatch(
+    info.project.name === 'en' ? /^fee-receipt-\d+\.pdf$/ : /^boleta-\d+\.pdf$/,
+  );
+
   await page.locator('[data-testid=void]').click();
   await page.locator('mat-dialog-container textarea').fill('Rechazada por el SII (prueba e2e)');
   await page.locator('mat-dialog-container [data-testid=confirm]').click();

@@ -5,7 +5,12 @@ import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.format.annotation.DateTimeFormat.ISO;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,9 +47,11 @@ final class InvoiceControllers {
     static class Invoices {
 
         private final InvoiceService service;
+        private final InvoicePdf pdf;
 
-        Invoices(InvoiceService service) {
+        Invoices(InvoiceService service, InvoicePdf pdf) {
             this.service = service;
+            this.pdf = pdf;
         }
 
         @GetMapping
@@ -59,6 +66,17 @@ final class InvoiceControllers {
         @GetMapping("/{id}")
         InvoiceDetail detail(@PathVariable long id) {
             return service.detail(CurrentUser.id(), id);
+        }
+
+        /** The invoice as a PDF, in Spanish ({@code lang=es}, the default) or English. */
+        @GetMapping(value = "/{id}/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+        ResponseEntity<byte[]> pdf(@PathVariable long id, @RequestParam(defaultValue = "es") String lang) {
+            InvoicePdf.Rendered pdf = this.pdf.render(service.detail(CurrentUser.id(), id), InvoicePdf.Language.of(lang));
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION,
+                            ContentDisposition.attachment().filename(pdf.filename()).build().toString())
+                    .cacheControl(CacheControl.noStore())
+                    .body(pdf.bytes());
         }
 
         /** Clients the user may invoice, for the wizard's first step. */

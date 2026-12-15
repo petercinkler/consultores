@@ -187,6 +187,20 @@ export class InvoicesApi {
     return firstValueFrom(this.http.get<Page<InvoiceSummary>>('/api/v1/invoices', { params }));
   }
 
+  /** The invoice as a PDF in the given language, with the file name the server suggests. */
+  async pdf(id: number, lang: 'es' | 'en'): Promise<{ blob: Blob; filename: string }> {
+    const response = await firstValueFrom(
+      this.http.get(`/api/v1/invoices/${id}/pdf`, {
+        params: { lang },
+        responseType: 'blob',
+        observe: 'response',
+      }),
+    );
+    const disposition = response.headers.get('Content-Disposition') ?? '';
+    const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? `${id}.pdf`;
+    return { blob: response.body!, filename };
+  }
+
   detail(id: number): Promise<InvoiceDetail> {
     return firstValueFrom(this.http.get<InvoiceDetail>(`/api/v1/invoices/${id}`));
   }
