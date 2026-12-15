@@ -41,6 +41,29 @@ public class TaxRate {
     protected TaxRate() {
     }
 
+    TaxRate(TaxKind kind, BigDecimal rate, LocalDate validFrom, LocalDate validTo, String legalBasis) {
+        this.kind = kind;
+        this.rate = rate;
+        this.validFrom = validFrom;
+        this.validTo = validTo;
+        this.legalBasis = legalBasis;
+    }
+
+    boolean isOpenEnded() {
+        return validTo == null;
+    }
+
+    /** Ends this rate where the next one starts. */
+    void endOn(LocalDate validTo) {
+        this.validTo = validTo;
+    }
+
+    boolean overlaps(LocalDate from, LocalDate to) {
+        boolean startsBeforeOtherEnds = to == null || validFrom.isBefore(to);
+        boolean endsAfterOtherStarts = validTo == null || validTo.isAfter(from);
+        return startsBeforeOtherEnds && endsAfterOtherStarts;
+    }
+
     public Long getId() {
         return id;
     }

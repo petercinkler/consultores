@@ -60,6 +60,12 @@ app:
       enabled: ${UF_MINDICADOR_ENABLED:true}
     timeout: 3s
     retry-after-failure: 10m
+  sii:
+    mock:
+      # The simulated SII answers after this delay; documents for these receivers are rejected.
+      delay: ${SII_MOCK_DELAY:5s}
+      reject-ruts: 11111111-1
+      poll-every: 2s
 
 ---
 spring:
