@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { ComingSoon } from '../placeholder/coming-soon';
 
 const title = (page: string) => `${page} · Consultores`;
 const tax = $localize`:@@nav.tax:Impuestos y UF`;
@@ -21,5 +20,9 @@ export default [
     title: title($localize`:@@nav.projects:Proyectos`),
     loadComponent: () => import('./projects-page').then((m) => m.ProjectsPage),
   },
-  { path: 'tax', title: title(tax), component: ComingSoon, data: { heading: tax, phase: 4 } },
+  {
+    path: 'tax',
+    title: title(tax),
+    loadComponent: () => import('./tax-page').then((m) => m.TaxPage),
+  },
 ] satisfies Routes;

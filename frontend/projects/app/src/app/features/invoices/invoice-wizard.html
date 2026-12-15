@@ -1,0 +1,336 @@
+<header class="page-header">
+  <h1 i18n="@@invoices.new">Nueva factura</h1>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/invoices" i18n="@@wizard.back">← Todas las facturas</a>
+</header>
+
+<mat-stepper linear orientation="vertical" #stepper (selectionChange)="onStep($event)">
+  <!-- 1. Client and period -->
+  <mat-step [stepControl]="form.controls.client">
+    <ng-template matStepLabel i18n="@@wizard.step.client">Cliente y período</ng-template>
+    <div [formGroup]="form.controls.client" class="step">
+      <mat-form-field appearance="outline" class="wide">
+        <mat-label i18n="@@invoices.client">Cliente</mat-label>
+        <mat-select formControlName="clientId">
+          @for (c of clients(); track c.id) {
+            <mat-option [value]="c.id">
+              {{ c.razonSocial }} · {{ c.rut | rut }}
+              @if (!c.active) {
+                <span class="muted" i18n="@@common.inactive">(inactivo)</span>
+              }
+            </mat-option>
+          }
+        </mat-select>
+        @if (selectedClient(); as c) {
+          <mat-hint>
+            RUT {{ c.rut | rut }}
+            @if (!c.active) {
+              ·
+              <ng-container i18n="@@wizard.inactiveClient"
+                >Cliente inactivo: sus horas aprobadas se pueden facturar igual.</ng-container
+              >
+            }
+          </mat-hint>
+        }
+        <mat-error i18n="@@wizard.clientRequired">Elige un cliente.</mat-error>
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label i18n="@@invoices.from">Desde</mat-label>
+          <input matInput type="date" formControlName="periodFrom" [max]="today" />
+          <mat-error i18n="@@common.required">Este campo es obligatorio.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label i18n="@@invoices.to">Hasta</mat-label>
+          <input matInput type="date" formControlName="periodTo" />
+          <mat-error i18n="@@common.required">Este campo es obligatorio.</mat-error>
+        </mat-form-field>
+      </div>
+      @if (form.controls.client.hasError('periodOrder')) {
+        <p class="error-text" role="alert" i18n="@@problem.periodInvalid">
+          El período debe empezar antes de terminar.
+        </p>
+      } @else if (periodDays() > 0) {
+        <p class="muted" i18n="@@wizard.periodDays">
+          {periodDays(), plural, =1 {1 día} other {{{periodDays()}} días}}
+        </p>
+      }
+
+      @if (overlapping().length > 0) {
+        <div class="warning" role="status">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          <div>
+            <p i18n="@@wizard.overlap">
+              Este período se cruza con facturas ya emitidas para el cliente. Las horas ya
+              facturadas no se vuelven a ofrecer.
+            </p>
+            <ul>
+              @for (o of overlapping(); track o.id) {
+                <li>
+                  <a [routerLink]="['/invoices', o.id]" target="_blank">N.º {{ o.number }}</a
+                  >: {{ displayDate(o.periodFrom) | date: 'd MMM' : 'UTC' }} –
+                  {{ displayDate(o.periodTo) | date: 'd MMM y' : 'UTC' }}
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+
+      <div class="actions">
+        <button mat-flat-button matStepperNext type="button" i18n="@@wizard.next">Siguiente</button>
+      </div>
+    </div>
+  </mat-step>
+
+  <!-- 2. Document -->
+  <mat-step [stepControl]="form.controls.document">
+    <ng-template matStepLabel i18n="@@wizard.step.document">Documento</ng-template>
+    <div [formGroup]="form.controls.document" class="step">
+      <fieldset>
+        <legend i18n="@@wizard.documentType">Tipo de documento</legend>
+        <mat-radio-group formControlName="documentType" class="radios">
+          <mat-radio-button value="FACTURA">
+            {{ typeLabel('FACTURA') }}
+            <span class="muted" i18n="@@wizard.facturaHint">: neto + IVA</span>
+          </mat-radio-button>
+          <mat-radio-button value="BOLETA_HONORARIOS">
+            {{ typeLabel('BOLETA_HONORARIOS') }}
+            <span class="muted" i18n="@@wizard.boletaHint">: sin IVA, con retención</span>
+          </mat-radio-button>
+        </mat-radio-group>
+      </fieldset>
+
+      <fieldset>
+        <legend i18n="@@wizard.currency">Moneda de las tarifas</legend>
+        <mat-radio-group formControlName="currency" class="radios">
+          <mat-radio-button value="CLP" i18n="@@wizard.clp">Pesos (CLP)</mat-radio-button>
+          <mat-radio-button value="UF" i18n="@@wizard.uf"
+            >Unidades de fomento (UF)</mat-radio-button
+          >
+        </mat-radio-group>
+      </fieldset>
+
+      @if (currency() === 'UF') {
+        <mat-form-field appearance="outline">
+          <mat-label i18n="@@wizard.ufDate">Fecha de la UF</mat-label>
+          <input matInput type="date" formControlName="ufDate" />
+          <mat-hint i18n="@@wizard.ufDateHint"
+            >Los montos en UF se pasan a pesos con este valor.</mat-hint
+          >
+        </mat-form-field>
+      }
+      <p class="uf-value" aria-live="polite">
+        @if (uf.isLoading()) {
+          <span class="muted" i18n="@@common.loading">Cargando</span>…
+        } @else if (uf.hasValue()) {
+          <ng-container i18n="@@wizard.ufValue"
+            >UF del {{ displayDate(uf.value().date) | date: 'longDate' : 'UTC' }}: ${{
+              uf.value().value | number: '1.2-2'
+            }}</ng-container
+          >
+        } @else if (uf.error()) {
+          <span class="error-text" i18n="@@problem.ufUnavailable"
+            >No hay valor de la UF para esa fecha.</span
+          >
+        }
+      </p>
+
+      <div class="actions">
+        <button mat-button matStepperPrevious type="button" i18n="@@wizard.previous">Atrás</button>
+        <button mat-flat-button matStepperNext type="button" i18n="@@wizard.next">Siguiente</button>
+      </div>
+    </div>
+  </mat-step>
+
+  <!-- 3. Hours -->
+  <mat-step [stepControl]="form.controls.lines">
+    <ng-template matStepLabel i18n="@@wizard.step.hours">Horas</ng-template>
+    <div class="step">
+      @if (loadingLines()) {
+        <mat-progress-bar
+          mode="indeterminate"
+          aria-label="Cargando"
+          i18n-aria-label="@@common.loading"
+        />
+      } @else if (linesError(); as error) {
+        <p class="error-text" role="alert">{{ error }}</p>
+      } @else if (lines.length === 0) {
+        <p class="muted" i18n="@@wizard.noHours">
+          No hay horas aprobadas sin facturar para este cliente en el período.
+        </p>
+      } @else {
+        <p class="muted" i18n="@@wizard.hoursIntro">
+          Horas aprobadas y aún no facturadas, una línea por consultor y proyecto. Puedes ajustar el
+          texto, rebajar las horas o cambiar la tarifa.
+        </p>
+        @if (needsUf() && !uf.hasValue()) {
+          <p class="error-text" role="alert" i18n="@@wizard.ufMissing">
+            Falta el valor de la UF para convertir tarifas. Elige otra fecha de UF o escribe la
+            tarifa.
+          </p>
+        }
+        <ol class="lines">
+          @for (line of lines.controls; track $index; let i = $index) {
+            @let g = group(i);
+            <li [formGroup]="line" [class.excluded]="!line.controls.include.value">
+              <mat-checkbox formControlName="include" (change)="toggle(i)">
+                <strong>{{ g.projectName }}</strong> · {{ g.contractorName }}
+                <span class="muted">
+                  ({{ g.hours | number: '1.0-2' }} h,
+                  {{ displayDate(g.firstDate) | date: 'd MMM' : 'UTC' }} –
+                  {{ displayDate(g.lastDate) | date: 'd MMM' : 'UTC' }})
+                </span>
+              </mat-checkbox>
+              <div class="line-fields">
+                <mat-form-field appearance="outline" class="description" subscriptSizing="dynamic">
+                  <mat-label i18n="@@wizard.description">Descripción</mat-label>
+                  <input matInput formControlName="description" maxlength="300" />
+                  <mat-error i18n="@@common.required">Este campo es obligatorio.</mat-error>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="hours" subscriptSizing="dynamic">
+                  <mat-label i18n="@@timesheets.col.hours">Horas</mat-label>
+                  <input
+                    matInput
+                    type="number"
+                    formControlName="hours"
+                    min="0.25"
+                    [max]="g.hours"
+                    step="0.25"
+                  />
+                  @if (line.controls.hours.hasError('max')) {
+                    <mat-error i18n="@@wizard.hoursMax"
+                      >Máximo {{ g.hours | number: '1.0-2' }} h.</mat-error
+                    >
+                  } @else if (line.controls.hours.hasError('quarter')) {
+                    <mat-error i18n="@@wizard.quarter">En cuartos de hora.</mat-error>
+                  } @else {
+                    <mat-error i18n="@@wizard.hoursMin">Al menos 0,25 h.</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="rate" subscriptSizing="dynamic">
+                  <mat-label>{{ rateLabel() }}</mat-label>
+                  <input matInput type="number" formControlName="rate" min="0" step="any" />
+                  @if (g.rateCurrency !== currency()) {
+                    <mat-hint i18n="@@wizard.rateConverted">Acordada: {{ agreedRate(g) }}</mat-hint>
+                  }
+                  <mat-error i18n="@@wizard.rateInvalid">Tarifa no válida.</mat-error>
+                </mat-form-field>
+                <output class="amount" [attr.aria-label]="g.projectName + ' · ' + g.contractorName">
+                  @if (currency() === 'UF') {
+                    {{ amounts()[i] | uf: 4 }}
+                  } @else {
+                    {{ amounts()[i] | clp }}
+                  }
+                </output>
+              </div>
+            </li>
+          }
+        </ol>
+        <p class="estimate">
+          <span i18n="@@wizard.estimate">Subtotal estimado:</span>
+          <strong>
+            @if (currency() === 'UF') {
+              {{ estimate() | uf: 4 }}
+            } @else {
+              {{ estimate() | clp }}
+            }
+          </strong>
+        </p>
+        @if (lines.hasError('noLines')) {
+          <p class="error-text" role="alert" i18n="@@wizard.noLines">Incluye al menos una línea.</p>
+        }
+      }
+      <div class="actions">
+        <button mat-button matStepperPrevious type="button" i18n="@@wizard.previous">Atrás</button>
+        <button mat-button type="button" (click)="loadLines(true)" i18n="@@wizard.reload">
+          Volver a cargar horas
+        </button>
+        <button mat-flat-button matStepperNext type="button" i18n="@@wizard.next">Siguiente</button>
+      </div>
+    </div>
+  </mat-step>
+
+  <!-- 4. Review -->
+  <mat-step>
+    <ng-template matStepLabel i18n="@@wizard.step.review">Revisión</ng-template>
+    <div class="step" aria-live="polite">
+      @if (previewing()) {
+        <mat-progress-bar
+          mode="indeterminate"
+          aria-label="Cargando"
+          i18n-aria-label="@@common.loading"
+        />
+      }
+      @if (previewError(); as error) {
+        <p class="error-text" role="alert">{{ error }}</p>
+      }
+      @if (preview(); as p) {
+        <p>
+          <strong>{{ typeLabel(p.documentType) }}</strong>
+          <ng-container i18n="@@wizard.reviewFor"> para </ng-container>
+          <strong>{{ selectedClient()?.razonSocial }}</strong>
+          · <ng-container i18n="@@wizard.issueDate">emisión</ng-container>
+          {{ displayDate(p.issueDate) | date: 'longDate' : 'UTC' }}
+        </p>
+        <div class="table-scroll">
+          <table class="review">
+            <caption class="visually-hidden" i18n="@@wizard.reviewCaption">
+              Líneas de la factura
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" i18n="@@wizard.description">Descripción</th>
+                <th scope="col" class="num" i18n="@@timesheets.col.hours">Horas</th>
+                <th scope="col" class="num">{{ rateLabel() }}</th>
+                <th scope="col" class="num" i18n="@@wizard.amount">Monto</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of p.lines; track $index) {
+                <tr>
+                  <td>{{ l.description }}</td>
+                  <td class="num">{{ l.hours | number: '1.0-2' }}</td>
+                  <td class="num">
+                    @if (p.currency === 'UF') {
+                      {{ l.rate | uf: 4 }}
+                    } @else {
+                      {{ l.rate | clp }}
+                    }
+                  </td>
+                  <td class="num">
+                    {{ l.amountClp | clp }}
+                    @if (p.currency === 'UF') {
+                      <div class="muted">{{ l.amount | uf: 4 }}</div>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-invoice-totals [totals]="p" />
+        <p class="muted note" i18n="@@wizard.serverNote">
+          Montos calculados por el servidor con las tasas vigentes hoy. Al emitir, el documento se
+          envía al SII simulado.
+        </p>
+      }
+      <div class="actions">
+        <button mat-button matStepperPrevious type="button" i18n="@@wizard.previous">Atrás</button>
+        <button mat-button type="button" (click)="discard()" i18n="@@wizard.discard">
+          Descartar borrador
+        </button>
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="!preview() || issuing()"
+          (click)="issue()"
+          i18n="@@wizard.issue"
+        >
+          Emitir
+        </button>
+      </div>
+    </div>
+  </mat-step>
+</mat-stepper>

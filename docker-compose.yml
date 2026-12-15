@@ -32,6 +32,8 @@ services:
       # UF values: CMF when a key is set, then mindicador.cl, then the demo seed.
       CMF_API_KEY: ${CMF_API_KEY:-}
       UF_MINDICADOR_ENABLED: ${UF_MINDICADOR_ENABLED:-true}
+      # Simulated SII: answer delay for issued invoices (no real DTE is ever sent).
+      SII_MOCK_DELAY: ${SII_MOCK_DELAY:-5s}
     depends_on:
       db:
         condition: service_healthy

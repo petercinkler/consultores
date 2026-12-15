@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { authGuard, guestGuard, roleGuard } from './core/auth/auth.guards';
-import { ComingSoon } from './features/placeholder/coming-soon';
 
 const title = (page: string) => `${page} · Consultores`;
 const documents = $localize`:@@nav.documents:Mis documentos`;
@@ -37,8 +36,8 @@ export const routes: Routes = [
         path: 'documents',
         canMatch: [roleGuard('CONTRACTOR')],
         title: title(documents),
-        component: ComingSoon,
-        data: { heading: documents, phase: 4 },
+        loadComponent: () =>
+          import('./features/documents/documents-page').then((m) => m.DocumentsPage),
       },
       {
         path: 'profile',
