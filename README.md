@@ -2,7 +2,6 @@
 
 Registro de horas y facturación para consultores externos, construido sobre las reglas de negocio chilenas: validación de RUT, montos en CLP y UF, IVA del 19% en facturas, y boletas de honorarios con una tasa de retención que cambia cada año. Stack completo: **Angular 22 + Angular Material** en el front end y **Spring Boot 4 / Java 25** en el back end, con PostgreSQL.
 
-> Estado: fase 5 (pulido). La hoja de ruta está en [PLAN.md](PLAN.md).
 
 ![Emitir una factura: elegir el cliente, cotizar en UF, ajustar las horas, revisar los totales del servidor y emitir; el SII simulado la acepta y queda marcada como pagada](docs/demo.gif)
 
