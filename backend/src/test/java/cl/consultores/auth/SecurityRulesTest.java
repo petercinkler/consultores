@@ -19,6 +19,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,22 +87,28 @@ class SecurityRulesTest {
     @MockitoBean
     cl.consultores.timesheet.ApprovalService approvals;
 
+    @MockitoBean
+    cl.consultores.invoice.InvoiceService invoices;
+
     @Test
     void eachAreaIsLimitedToItsRole() throws Exception {
-        record Rule(String path, Role allowed) {
+        record Rule(String path, Set<Role> allowed) {
         }
         List<Rule> rules = List.of(
-                new Rule("/api/v1/timesheets", Role.CONTRACTOR),
-                new Rule("/api/v1/me/contractor", Role.CONTRACTOR),
-                new Rule("/api/v1/approvals", Role.MANAGER),
-                new Rule("/api/v1/admin/clients", Role.ADMIN),
-                new Rule("/api/v1/admin/contractors", Role.ADMIN),
-                new Rule("/api/v1/admin/projects", Role.ADMIN));
+                new Rule("/api/v1/timesheets", Set.of(Role.CONTRACTOR)),
+                new Rule("/api/v1/me/contractor", Set.of(Role.CONTRACTOR)),
+                new Rule("/api/v1/me/documents", Set.of(Role.CONTRACTOR)),
+                new Rule("/api/v1/approvals", Set.of(Role.MANAGER)),
+                new Rule("/api/v1/invoices", Set.of(Role.MANAGER, Role.ADMIN)),
+                new Rule("/api/v1/invoices/clients", Set.of(Role.MANAGER, Role.ADMIN)),
+                new Rule("/api/v1/admin/clients", Set.of(Role.ADMIN)),
+                new Rule("/api/v1/admin/contractors", Set.of(Role.ADMIN)),
+                new Rule("/api/v1/admin/projects", Set.of(Role.ADMIN)));
         for (Rule rule : rules) {
             for (Role role : Role.values()) {
                 var request = get(rule.path()).with(jwt().jwt(j -> j.subject("1"))
                         .authorities(new SimpleGrantedAuthority(role.authority())));
-                var expected = role == rule.allowed() ? status().isOk() : status().isForbidden();
+                var expected = rule.allowed().contains(role) ? status().isOk() : status().isForbidden();
                 mvc.perform(request).andExpect(expected);
             }
         }

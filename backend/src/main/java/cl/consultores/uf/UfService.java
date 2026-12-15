@@ -9,6 +9,7 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +44,12 @@ public class UfService {
         this.providers = providers;
         this.properties = properties;
         this.clock = clock;
+    }
+
+    /** Cached values up to today, newest first. Listing never calls a provider. */
+    @Transactional(readOnly = true)
+    public List<UfValue> recent(int count) {
+        return values.findByDateLessThanEqualOrderByDateDesc(ChileTime.today(clock), Limit.of(count));
     }
 
     @Transactional

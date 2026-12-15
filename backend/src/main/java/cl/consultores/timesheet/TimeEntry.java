@@ -52,6 +52,14 @@ public class TimeEntry {
         this.hours = hours;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public Timesheet getTimesheet() {
+        return timesheet;
+    }
+
     public Project getProject() {
         return project;
     }
