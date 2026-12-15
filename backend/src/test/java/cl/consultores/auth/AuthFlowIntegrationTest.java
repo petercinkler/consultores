@@ -1,6 +1,7 @@
 package cl.consultores.auth;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItems;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -81,7 +82,9 @@ class AuthFlowIntegrationTest {
         String contractor = token("contractor@demo.cl");
         mvc.perform(get("/api/v1/admin/users").header("Authorization", "Bearer " + admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(4));
+                // Other integration tests share this database and may add users, so check the seeded ones only.
+                .andExpect(jsonPath("$[*].email").value(hasItems(
+                        "admin@demo.cl", "manager@demo.cl", "contractor@demo.cl", "contractor.boleta@demo.cl")));
         mvc.perform(get("/api/v1/admin/users").header("Authorization", "Bearer " + contractor))
                 .andExpect(status().isForbidden());
     }
