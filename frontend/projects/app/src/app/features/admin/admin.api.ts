@@ -18,6 +18,27 @@ export interface Client {
 
 export type ClientInput = Omit<Client, 'id' | 'version'> & { version?: number };
 
+export type TaxKind = 'IVA' | 'RETENCION_HONORARIOS';
+
+export interface TaxRate {
+  id: number;
+  kind: TaxKind;
+  /** Percent, e.g. 15.25. */
+  rate: number;
+  validFrom: string;
+  /** Exclusive; null while in force until further notice. */
+  validTo: string | null;
+  legalBasis: string | null;
+}
+
+export type TaxRateInput = Omit<TaxRate, 'id'>;
+
+export interface UfValue {
+  date: string;
+  value: number;
+  source: 'CMF' | 'MINDICADOR' | 'DEMO';
+}
+
 export interface Project {
   id: number;
   clientId: number;
@@ -102,6 +123,22 @@ export class AdminApi {
 
   users(): Promise<UserSummary[]> {
     return this.get('/api/v1/admin/users');
+  }
+
+  taxRates(): Promise<TaxRate[]> {
+    return this.get('/api/v1/tax-rates');
+  }
+
+  createTaxRate(body: TaxRateInput): Promise<TaxRate> {
+    return firstValueFrom(this.http.post<TaxRate>('/api/v1/admin/tax-rates', body));
+  }
+
+  deleteTaxRate(id: number): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`/api/v1/admin/tax-rates/${id}`));
+  }
+
+  recentUf(): Promise<UfValue[]> {
+    return this.get('/api/v1/uf');
   }
 
   private get<T>(url: string): Promise<T> {

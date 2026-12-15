@@ -57,7 +57,35 @@ export function problemMessage(error: unknown): string {
       return $localize`:@@problem.reviewClosed:Esta revisión ya fue resuelta.`;
     case 'timesheet.comment-required':
       return $localize`:@@problem.commentRequired:Para rechazar, escribe un comentario.`;
+    case 'invoice.period-invalid':
+      return $localize`:@@problem.periodInvalid:El período debe empezar antes de terminar.`;
+    case 'invoice.hours-not-billable':
+      return $localize`:@@problem.hoursNotBillable:Algunas de esas horas ya no se pueden facturar. Vuelve a cargar las horas del período.`;
+    case 'invoice.hours-taken':
+      return $localize`:@@problem.hoursTaken:Otra persona facturó algunas de estas horas mientras tanto.`;
+    case 'invoice.hours-exceed':
+      return $localize`:@@problem.hoursExceed:No puedes facturar más horas de las aprobadas.`;
+    case 'invoice.hours-invalid':
+      return $localize`:@@problem.invoiceHoursInvalid:Las horas van en cuartos de hora.`;
+    case 'invoice.line-duplicate':
+      return $localize`:@@problem.lineDuplicate:Cada consultor y proyecto puede aparecer una sola vez.`;
+    case 'invoice.uf-date-required':
+      return $localize`:@@problem.ufDateRequired:Una factura en UF necesita la fecha de la UF.`;
+    case 'invoice.not-payable':
+      return $localize`:@@problem.notPayable:Solo se puede marcar como pagada una factura emitida que el SII aceptó.`;
+    case 'invoice.paid-on-invalid':
+      return $localize`:@@problem.paidOnInvalid:La fecha de pago debe estar entre la emisión y hoy.`;
+    case 'invoice.not-voidable':
+      return $localize`:@@problem.notVoidable:Solo se puede anular una factura emitida y no pagada.`;
+    case 'tax.rate-overlap':
+      return $localize`:@@problem.rateOverlap:Ese período se cruza con otra tasa del mismo tipo.`;
+    case 'tax.period-invalid':
+      return $localize`:@@problem.ratePeriodInvalid:La fecha de término debe ser posterior a la de inicio.`;
+    case 'tax.rate-not-deletable':
+      return $localize`:@@problem.rateNotDeletable:Solo se pueden eliminar tasas que aún no entran en vigencia.`;
     case 'review.not-found':
+    case 'invoice.not-found':
+    case 'tax.rate-not-found':
     case 'client.not-found':
     case 'contractor.not-found':
     case 'project.not-found':

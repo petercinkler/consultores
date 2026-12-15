@@ -1,10 +1,16 @@
 import { Component, computed, input } from '@angular/core';
 import {
+  InvoiceStatus,
   ReviewStatus,
+  SiiStatus,
   TimesheetStatus,
+  invoiceStatusLabel,
   reviewStatusLabel,
+  siiStatusLabel,
   timesheetStatusLabel,
 } from '../core/api/status-labels';
+
+export type ChipStatus = TimesheetStatus | ReviewStatus | InvoiceStatus | SiiStatus;
 
 /** A small colored label. Colour is never the only cue: the text says the status. */
 @Component({
@@ -37,21 +43,39 @@ import {
   `,
 })
 export class StatusChip {
-  readonly status = input.required<TimesheetStatus | ReviewStatus>();
+  readonly status = input.required<ChipStatus>();
 
   protected readonly label = computed(() => {
     const status = this.status();
-    return status === 'PENDING' ? reviewStatusLabel(status) : timesheetStatusLabel(status);
+    switch (status) {
+      case 'PENDING':
+        return reviewStatusLabel(status);
+      case 'ISSUED':
+      case 'PAID':
+      case 'VOID':
+        return invoiceStatusLabel(status);
+      case 'ENVIADO':
+      case 'ACEPTADO':
+      case 'RECHAZADO':
+        return siiStatusLabel(status);
+      default:
+        return timesheetStatusLabel(status);
+    }
   });
 
   protected readonly tone = computed(() => {
     switch (this.status()) {
       case 'APPROVED':
+      case 'PAID':
+      case 'ACEPTADO':
         return 'ok';
       case 'REJECTED':
+      case 'RECHAZADO':
         return 'bad';
       case 'SUBMITTED':
       case 'PENDING':
+      case 'ISSUED':
+      case 'ENVIADO':
         return 'info';
       default:
         return 'neutral';

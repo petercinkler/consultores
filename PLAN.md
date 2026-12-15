@@ -50,8 +50,9 @@ Client ── rut, razonSocial, giro, direccion, comuna
 Project ── client, name, manager, defaultRate, active
 TimeEntry ── contractor, project, date, hours (0.25 steps), description
 Timesheet ── contractor, weekStart, status: DRAFT → SUBMITTED → APPROVED | REJECTED (with comment)
-Invoice ── number, contractor, client, period, documentType, currency (CLP | UF),
-           ufValue + ufDate (snapshot), lines[], neto, iva, retencion, total, liquido, status: DRAFT | ISSUED | PAID | VOID
+Invoice ── number, client, period, documentType, currency (CLP | UF), ufValue + ufDate (snapshot),
+           lines[] (one per project × contractor), neto, iva, retencion, total, liquido,
+           status: ISSUED | PAID | VOID, mock SII status: ENVIADO | ACEPTADO | RECHAZADO
 TaxRate ── kind: IVA | RETENCION_HONORARIOS, rate, validFrom, validTo (nullable)
 UfValue ── date, value (cache of daily UF values)
 ```
@@ -177,10 +178,10 @@ The week grid (5) and the invoice wizard (11) carry most of the demo. The other 
 ### 6.4 Invoice wizard (typed reactive forms)
 Strongly typed `FormGroup<…>` built with `NonNullableFormBuilder`. There is one form group per step, and the steps sit inside a parent group:
 1. **Cliente y período:** pick the client (its RUT is shown formatted) and the date range.
-2. **Horas:** pick from the approved, not-yet-invoiced time entries, in a `FormArray` of line items. Hours and rates can be edited per line.
-3. **Documento:** factura or boleta, currency CLP or UF, the UF date. The UF value is fetched and shown.
+2. **Documento:** factura or boleta, currency CLP or UF, the UF date. The UF value is fetched and shown. (This step comes before the hours since 2026-12-15: line rates are shown in the invoice's currency, so the currency must be known first.)
+3. **Horas:** the approved, not-yet-invoiced hours, one line per contractor and project, in a `FormArray`. Text, hours (down only) and rates can be edited per line.
 4. **Revisión:** a computed summary with neto/IVA/total or bruto/retención/líquido. The front end only previews these figures; the server's calculation is authoritative, and the confirm step shows the server's numbers.
-- Validators: cross-field checks (the period start must be before its end, at least one line) and an async validator that warns when the period overlaps an earlier invoice.
+- Validators: cross-field checks (the period start must be before its end, at least one line), quarter hours, hours up to those approved. A debounced check warns, without blocking, when the period overlaps an earlier invoice.
 - An unsaved-changes `CanDeactivateFn`. The draft is kept in `sessionStorage` so a page reload doesn't lose it.
 
 ### 6.5 i18n (ES/EN)
@@ -239,6 +240,13 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 - **Screens:** 16 pages and about 5 dialogs, as listed in §6.3.
 - **Public deployment:** yes, in phase 6. The code is ready for it already: all configuration comes from environment variables (`PORT`, `DB_URL`, `API_UPSTREAM`), nginx serves one origin and proxies `/api`, the containers run as non-root, and readiness and liveness probes are in place. Choose the host when phase 6 starts.
 
+### Decisions (2026-12-15, phase 4)
+- **An invoice is from the firm to the client** and may cover several contractors' hours. Its document type is chosen in the wizard, not taken from a contractor's profile.
+- **Rates** stay on the contractor. A line's rate is converted into the invoice's currency at the UF value of the day, and can be edited.
+- **Line text** is derived from project, contractor and dates, and is editable; time entries keep no description.
+- **Inactive clients** can still be invoiced for approved hours.
+- **Managers** invoice only hours of projects they lead and see only invoices made entirely of those; admins see all.
+
 ## 11. Phase 0 status: done
 - The backend (Spring Boot 4.2, Java 25) has `GET /api/v1/meta`, actuator health with probes, Swagger UI at `/api/docs`, a Flyway baseline and a `demo` profile with its own migration folder. Its full-context test runs against Postgres through Testcontainers and is skipped when Docker is not available.
 - The frontend (Angular 22) has the Material shell: skip link, toolbar, language menu and a footer showing the API version. Home and 404 pages are lazy loaded. Production builds are localized and output `/es/` and `/en/`. The workspace includes the `ngx-chile` library stub and ESLint with the accessibility rules.
@@ -292,3 +300,12 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 - **Checked by hand** against PostgreSQL 18 and in headless Chromium: all 9 migrations apply and Hibernate validates the schema. Every flow above worked through curl and through the UI: keyboard entry with `2,5` and `6:30`, autosave, the totals, reload persistence, the submit lock, the reject flow with its comment, RUT errors on the profile page, and a duplicate RUT in the client dialog. The browser check found two bugs, both fixed. RUT error messages did not refresh, because form errors are not signals and Angular 22 components only re-render on signal changes. And hours-only edits did not bump `@Version`.
 - **Not done here:** the dashboard cards per role still show only the indicators card; they need invoice data from phase 4.
 
+## 15. Phase 4 status: done
+- **Schema:** `V7` adds `invoice` (snapshot of UF value and date, tax percent and every total; status ISSUED, PAID or VOID; the simulated SII's status, folio and track id), `invoice_line` (one per project and contractor, with billed hours and rate) and `invoice_line_entry` (which time entries a line bills, `time_entry_id` unique). CHECKs tie status to dates, IVA to facturas and retention to boletas. The demo seed `V1003` adds a client whose RUT (`11.111.111-1`) the simulated SII always rejects, with approved hours.
+- **Issuing:** `InvoiceService` builds the lines from billable hours (fully approved weeks, not on an invoice in force), checks quarter hours and that no line bills more than was approved, takes the tax rate in force on the issue date and the UF value of the chosen date, and runs `InvoiceCalculator`. The number comes from a sequence before the document is sent, so the folio is known. A second invoice for the same hours fails on the unique index and answers 409. Voiding frees the hours; the lines keep what was billed.
+- **Simulated SII:** `SiiDteGateway` port, `MockSiiDteGateway` adapter. It answers after `SII_MOCK_DELAY` (5 s by default), rejecting the RUTs in `app.sii.mock.reject-ruts`. `SiiStatusPoller` checks pending documents every 2 s from the database, so a restart forgets nothing. Paying needs SII's acceptance.
+- **Endpoints:** `GET /api/v1/invoices` (paged; client, status and period filters), `GET …/{id}`, `GET …/clients`, `GET …/billable`, `GET …/overlapping`, `POST …/preview`, `POST /api/v1/invoices`, `POST …/{id}/pay`, `POST …/{id}/void`, `GET /api/v1/me/documents`, `POST` and `DELETE /api/v1/admin/tax-rates`, `GET /api/v1/uf` (recent cached values).
+- **Screens:** Facturas (filters, paginator, SII status with a SIMULADO badge), Nueva factura (the 4-step wizard; draft kept in `sessionStorage` and saved on leaving the page too; unsaved-changes guard; the review shows the server's preview), Detalle de factura (client, period, UF snapshot, SII folio, track id and answer, lines and totals; it polls while SII is thinking; pay and void dialogs), Mis documentos for contractors, and Impuestos y UF for admins ("Agregar tasa" dialog, delete future rates, recent UF values).
+- **Tests:** back end `InvoiceTest`, `MockSiiDteGatewayTest`, `TaxRateTest`, the role matrix in `SecurityRulesTest`, and `InvoiceFlowIntegrationTest` (Testcontainers: issue, accept, pay, stale version, ownership 404s, rejection then void, rule codes, tax-rate add and delete). Front end: invoice math, the pay/void dialog, and the wizard (lines, validators, issue, draft restore in CLP and UF).
+- **Checked by hand** against PostgreSQL and in headless Chromium: the whole flow above, both languages build, and the screenshots looked right. The browser check found two wizard bugs, both fixed with tests. A restored UF draft converted untyped rates as if the invoice were in CLP (35.000 UF per hour). And a reload right after an edit could lose the last 300 ms of changes.
+- **Not done here:** dashboard cards per role, and the invoice PDF (phase 5).

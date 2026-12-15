@@ -648,15 +648,6 @@
         <target>Back to home</target>
       </segment>
     </unit>
-    <unit id="comingSoon.body">
-      <notes>
-        <note category="location">projects/app/src/app/features/placeholder/coming-soon.ts:16,18</note>
-      </notes>
-      <segment>
-        <source>Esta sección se construye en la fase <ph id="0" equiv="INTERPOLATION" disp="{{ phase() }}"/> del proyecto.</source>
-        <target>This section is built in phase <ph id="0" equiv="INTERPOLATION" disp="{{ phase() }}"/> of the project.</target>
-      </segment>
-    </unit>
     <unit id="doc.factura">
       <notes>
         <note category="location">projects/app/src/app/core/api/document-type.ts:6</note>
@@ -1743,6 +1734,1267 @@
       <segment>
         <source>Escribe un RUT como 12.345.678-5.</source>
         <target>Enter a RUT such as 12.345.678-5.</target>
+      </segment>
+    </unit>
+    <unit id="problem.periodInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:61</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:52,54</note>
+      </notes>
+      <segment>
+        <source>El período debe empezar antes de terminar.</source>
+        <target>The period must start before it ends.</target>
+      </segment>
+    </unit>
+    <unit id="problem.hoursNotBillable">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:63</note>
+      </notes>
+      <segment>
+        <source>Algunas de esas horas ya no se pueden facturar. Vuelve a cargar las horas del período.</source>
+        <target>Some of those hours can no longer be invoiced. Reload the hours for the period.</target>
+      </segment>
+    </unit>
+    <unit id="problem.hoursTaken">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:65</note>
+      </notes>
+      <segment>
+        <source>Otra persona facturó algunas de estas horas mientras tanto.</source>
+        <target>Someone else invoiced some of these hours in the meantime.</target>
+      </segment>
+    </unit>
+    <unit id="problem.hoursExceed">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:67</note>
+      </notes>
+      <segment>
+        <source>No puedes facturar más horas de las aprobadas.</source>
+        <target>You cannot invoice more hours than were approved.</target>
+      </segment>
+    </unit>
+    <unit id="problem.invoiceHoursInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:69</note>
+      </notes>
+      <segment>
+        <source>Las horas van en cuartos de hora.</source>
+        <target>Hours go in quarter-hour steps.</target>
+      </segment>
+    </unit>
+    <unit id="problem.lineDuplicate">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:71</note>
+      </notes>
+      <segment>
+        <source>Cada consultor y proyecto puede aparecer una sola vez.</source>
+        <target>Each contractor and project can appear only once.</target>
+      </segment>
+    </unit>
+    <unit id="problem.ufDateRequired">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:73</note>
+      </notes>
+      <segment>
+        <source>Una factura en UF necesita la fecha de la UF.</source>
+        <target>A UF invoice needs the UF date.</target>
+      </segment>
+    </unit>
+    <unit id="problem.notPayable">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:75</note>
+      </notes>
+      <segment>
+        <source>Solo se puede marcar como pagada una factura emitida que el SII aceptó.</source>
+        <target>Only an issued invoice that SII accepted can be marked as paid.</target>
+      </segment>
+    </unit>
+    <unit id="problem.paidOnInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:77</note>
+      </notes>
+      <segment>
+        <source>La fecha de pago debe estar entre la emisión y hoy.</source>
+        <target>The payment date must be between the issue date and today.</target>
+      </segment>
+    </unit>
+    <unit id="problem.notVoidable">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:79</note>
+      </notes>
+      <segment>
+        <source>Solo se puede anular una factura emitida y no pagada.</source>
+        <target>Only an issued, unpaid invoice can be voided.</target>
+      </segment>
+    </unit>
+    <unit id="problem.rateOverlap">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:81</note>
+      </notes>
+      <segment>
+        <source>Ese período se cruza con otra tasa del mismo tipo.</source>
+        <target>That period overlaps another rate of the same kind.</target>
+      </segment>
+    </unit>
+    <unit id="problem.ratePeriodInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:83</note>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:67,70</note>
+      </notes>
+      <segment>
+        <source>La fecha de término debe ser posterior a la de inicio.</source>
+        <target>The end date must be after the start date.</target>
+      </segment>
+    </unit>
+    <unit id="problem.rateNotDeletable">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/problem-message.ts:85</note>
+      </notes>
+      <segment>
+        <source>Solo se pueden eliminar tasas que aún no entran en vigencia.</source>
+        <target>Only rates that are not in force yet can be deleted.</target>
+      </segment>
+    </unit>
+    <unit id="status.issued">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:30</note>
+      </notes>
+      <segment>
+        <source>Emitida</source>
+        <target>Issued</target>
+      </segment>
+    </unit>
+    <unit id="status.paid">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:32</note>
+      </notes>
+      <segment>
+        <source>Pagada</source>
+        <target>Paid</target>
+      </segment>
+    </unit>
+    <unit id="status.void">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:34</note>
+      </notes>
+      <segment>
+        <source>Anulada</source>
+        <target>Void</target>
+      </segment>
+    </unit>
+    <unit id="status.siiSent">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:42</note>
+      </notes>
+      <segment>
+        <source>Enviada al SII</source>
+        <target>Sent to SII</target>
+      </segment>
+    </unit>
+    <unit id="status.siiAccepted">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:44</note>
+      </notes>
+      <segment>
+        <source>Aceptada por el SII</source>
+        <target>Accepted by SII</target>
+      </segment>
+    </unit>
+    <unit id="status.siiRejected">
+      <notes>
+        <note category="location">projects/app/src/app/core/api/status-labels.ts:46</note>
+      </notes>
+      <segment>
+        <source>Rechazada por el SII</source>
+        <target>Rejected by SII</target>
+      </segment>
+    </unit>
+    <unit id="tax.iva">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-labels.ts:5</note>
+      </notes>
+      <segment>
+        <source>IVA</source>
+        <target>VAT (IVA)</target>
+      </segment>
+    </unit>
+    <unit id="tax.retencion">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-labels.ts:6</note>
+      </notes>
+      <segment>
+        <source>Retención de honorarios</source>
+        <target>Fee withholding (retención)</target>
+      </segment>
+    </unit>
+    <unit id="tax.add">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:24,25</note>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:35,36</note>
+      </notes>
+      <segment>
+        <source>Agregar tasa</source>
+        <target>Add rate</target>
+      </segment>
+    </unit>
+    <unit id="tax.rate">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:45,46</note>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>Tasa (%)</source>
+        <target>Rate (%)</target>
+      </segment>
+    </unit>
+    <unit id="tax.validFrom">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:46,47</note>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:55,56</note>
+      </notes>
+      <segment>
+        <source>Vigente desde</source>
+        <target>In force from</target>
+      </segment>
+    </unit>
+    <unit id="tax.validToShort">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>Hasta</source>
+        <target>Until</target>
+      </segment>
+    </unit>
+    <unit id="tax.legalBasis">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:48,49</note>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:71,72</note>
+      </notes>
+      <segment>
+        <source>Base legal</source>
+        <target>Legal basis</target>
+      </segment>
+    </unit>
+    <unit id="tax.open">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:63,64</note>
+      </notes>
+      <segment>
+        <source>sin término</source>
+        <target>no end date</target>
+      </segment>
+    </unit>
+    <unit id="tax.current">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:66,67</note>
+      </notes>
+      <segment>
+        <source>vigente</source>
+        <target>in force</target>
+      </segment>
+    </unit>
+    <unit id="tax.ufHeading">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:91,92</note>
+      </notes>
+      <segment>
+        <source>Valores recientes de la UF</source>
+        <target>Recent UF values</target>
+      </segment>
+    </unit>
+    <unit id="tax.date">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:99,100</note>
+      </notes>
+      <segment>
+        <source>Fecha</source>
+        <target>Date</target>
+      </segment>
+    </unit>
+    <unit id="tax.value">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:100,101</note>
+      </notes>
+      <segment>
+        <source>Valor</source>
+        <target>Value</target>
+      </segment>
+    </unit>
+    <unit id="tax.source">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:101,103</note>
+      </notes>
+      <segment>
+        <source>Fuente</source>
+        <target>Source</target>
+      </segment>
+    </unit>
+    <unit id="tax.ufEmpty">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:114,115</note>
+      </notes>
+      <segment>
+        <source> Aún no hay valores guardados. </source>
+        <target> No values saved yet. </target>
+      </segment>
+    </unit>
+    <unit id="tax.delete">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:165</note>
+      </notes>
+      <segment>
+        <source>Eliminar tasa</source>
+        <target>Delete rate</target>
+      </segment>
+    </unit>
+    <unit id="tax.deleteConfirm">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-page.ts:191</note>
+      </notes>
+      <segment>
+        <source>¿Eliminar la tasa de <ph id="0" equiv="rate" disp="rate.rate"/> % desde <ph id="1" equiv="from" disp="rate.validFrom"/>?</source>
+        <target>Delete the <ph id="0" equiv="rate" disp="rate.rate"/> % rate from <ph id="1" equiv="from" disp="rate.validFrom"/>?</target>
+      </segment>
+    </unit>
+    <unit id="tax.kind">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:39,40</note>
+      </notes>
+      <segment>
+        <source>Impuesto</source>
+        <target>Tax</target>
+      </segment>
+    </unit>
+    <unit id="tax.rateError">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:50,52</note>
+      </notes>
+      <segment>
+        <source>Un porcentaje entre 0 y 99,99, con hasta dos decimales.</source>
+        <target>A percentage between 0 and 99.99, with up to two decimals.</target>
+      </segment>
+    </unit>
+    <unit id="tax.validTo">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:60,61</note>
+      </notes>
+      <segment>
+        <source>Hasta (sin incluir)</source>
+        <target>Until (exclusive)</target>
+      </segment>
+    </unit>
+    <unit id="tax.validToHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:62,63</note>
+      </notes>
+      <segment>
+        <source>Vacío: sin fecha de término.</source>
+        <target>Empty: no end date.</target>
+      </segment>
+    </unit>
+    <unit id="tax.openHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/admin/tax-rate-dialog.ts:75,77</note>
+      </notes>
+      <segment>
+        <source> Si hay una tasa del mismo impuesto sin fecha de término, termina el día en que empieza la nueva. </source>
+        <target> If a rate of the same tax has no end date, it ends on the day the new one starts. </target>
+      </segment>
+    </unit>
+    <unit id="documents.intro">
+      <notes>
+        <note category="location">projects/app/src/app/features/documents/documents-page.ts:31,33</note>
+      </notes>
+      <segment>
+        <source> Facturas y boletas emitidas que incluyen tus horas. Los montos son solo los de tus líneas. </source>
+        <target> Invoices and fee receipts that include your hours. Amounts cover your lines only. </target>
+      </segment>
+    </unit>
+    <unit id="documents.empty">
+      <notes>
+        <note category="location">projects/app/src/app/features/documents/documents-page.ts:42,44</note>
+      </notes>
+      <segment>
+        <source>Aún no hay documentos con tus horas.</source>
+        <target>No documents with your hours yet.</target>
+      </segment>
+    </unit>
+    <unit id="invoices.col.type">
+      <notes>
+        <note category="location">projects/app/src/app/features/documents/documents-page.ts:50,51</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:123,124</note>
+      </notes>
+      <segment>
+        <source>Documento</source>
+        <target>Document</target>
+      </segment>
+    </unit>
+    <unit id="invoices.client">
+      <notes>
+        <note category="location">projects/app/src/app/features/documents/documents-page.ts:57,58</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:90,91</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:58,59</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:109,110</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Cliente</source>
+        <target>Client</target>
+      </segment>
+    </unit>
+    <unit id="documents.amount">
+      <notes>
+        <note category="location">projects/app/src/app/features/documents/documents-page.ts:75,76</note>
+      </notes>
+      <segment>
+        <source> Tu monto </source>
+        <target> Your amount </target>
+      </segment>
+    </unit>
+    <unit id="invoice.payTitle">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:30,31</note>
+      </notes>
+      <segment>
+        <source>Marcar la factura N.º <ph id="0" equiv="INTERPOLATION" disp="{{ data.number }}"/> como pagada</source>
+        <target>Mark invoice No. <ph id="0" equiv="INTERPOLATION" disp="{{ data.number }}"/> as paid</target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidTitle">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Anular la factura N.º <ph id="0" equiv="INTERPOLATION" disp="{{ data.number }}"/></source>
+        <target>Void invoice No. <ph id="0" equiv="INTERPOLATION" disp="{{ data.number }}"/></target>
+      </segment>
+    </unit>
+    <unit id="invoice.paidOn">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:42,43</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:121,122</note>
+      </notes>
+      <segment>
+        <source>Fecha de pago</source>
+        <target>Payment date</target>
+      </segment>
+    </unit>
+    <unit id="invoice.paidOnError">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:51,52</note>
+      </notes>
+      <segment>
+        <source>Una fecha entre la emisión y hoy.</source>
+        <target>A date between the issue date and today.</target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidExplain">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:55,57</note>
+      </notes>
+      <segment>
+        <source> Las horas de esta factura quedarán disponibles para otra. La anulación no se puede deshacer. </source>
+        <target> The hours on this invoice become available for another one. Voiding cannot be undone. </target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidReason">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:59,60</note>
+      </notes>
+      <segment>
+        <source>Motivo</source>
+        <target>Reason</target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidReasonRequired">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:67,69</note>
+      </notes>
+      <segment>
+        <source>Escribe el motivo.</source>
+        <target>Write the reason.</target>
+      </segment>
+    </unit>
+    <unit id="invoice.markPaid">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:75,76</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:76,77</note>
+      </notes>
+      <segment>
+        <source>Marcar como pagada</source>
+        <target>Mark as paid</target>
+      </segment>
+    </unit>
+    <unit id="invoice.void">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-action-dialog.ts:77,78</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:80,81</note>
+      </notes>
+      <segment>
+        <source>Anular</source>
+        <target>Void</target>
+      </segment>
+    </unit>
+    <unit id="wizard.back">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:59,60</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:203,206</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:4,7</note>
+      </notes>
+      <segment>
+        <source>← Todas las facturas</source>
+        <target>← All invoices</target>
+      </segment>
+    </unit>
+    <unit id="invoice.number">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:64,65</note>
+      </notes>
+      <segment>
+        <source>N.º <ph id="0" equiv="INTERPOLATION" disp="{{ d.number }}"/></source>
+        <target>No. <ph id="0" equiv="INTERPOLATION" disp="{{ d.number }}"/></target>
+      </segment>
+    </unit>
+    <unit id="wizard.step.document">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:106,108</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:89,90</note>
+      </notes>
+      <segment>
+        <source>Documento</source>
+        <target>Document</target>
+      </segment>
+    </unit>
+    <unit id="invoices.col.period">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:108,110</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:116,117</note>
+      </notes>
+      <segment>
+        <source>Período</source>
+        <target>Period</target>
+      </segment>
+    </unit>
+    <unit id="wizard.issueDateLabel">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:113,115</note>
+      </notes>
+      <segment>
+        <source>Emisión</source>
+        <target>Issued</target>
+      </segment>
+    </unit>
+    <unit id="wizard.currency">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:118,119</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:106,107</note>
+      </notes>
+      <segment>
+        <source>Moneda de las tarifas</source>
+        <target>Rate currency</target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidedAt">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:125,126</note>
+      </notes>
+      <segment>
+        <source>Anulada</source>
+        <target>Voided</target>
+      </segment>
+    </unit>
+    <unit id="invoice.sii">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:132,133</note>
+      </notes>
+      <segment>
+        <source>SII</source>
+        <target>SII</target>
+      </segment>
+    </unit>
+    <unit id="invoice.siiWaiting">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:138,140</note>
+      </notes>
+      <segment>
+        <source>esperando respuesta…</source>
+        <target>waiting for an answer…</target>
+      </segment>
+    </unit>
+    <unit id="invoice.folio">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:142,143</note>
+      </notes>
+      <segment>
+        <source>Folio</source>
+        <target>Folio</target>
+      </segment>
+    </unit>
+    <unit id="invoice.trackId">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:144,146</note>
+      </notes>
+      <segment>
+        <source>Track ID</source>
+        <target>Track ID</target>
+      </segment>
+    </unit>
+    <unit id="invoice.siiMessage">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:149,150</note>
+      </notes>
+      <segment>
+        <source>Respuesta</source>
+        <target>Answer</target>
+      </segment>
+    </unit>
+    <unit id="invoice.rejectedHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:155,157</note>
+      </notes>
+      <segment>
+        <source> Anula esta factura para liberar sus horas y emite una nueva. </source>
+        <target> Void this invoice to free its hours, then issue a new one. </target>
+      </segment>
+    </unit>
+    <unit id="invoice.lines">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:161,162</note>
+      </notes>
+      <segment>
+        <source>Detalle</source>
+        <target>Lines</target>
+      </segment>
+    </unit>
+    <unit id="wizard.reviewCaption">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:165,167</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:280,281</note>
+      </notes>
+      <segment>
+        <source> Líneas de la factura </source>
+        <target> Invoice lines </target>
+      </segment>
+    </unit>
+    <unit id="wizard.description">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:169,170</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:188,189</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:284,285</note>
+      </notes>
+      <segment>
+        <source>Descripción</source>
+        <target>Description</target>
+      </segment>
+    </unit>
+    <unit id="invoice.rate">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:171,172</note>
+      </notes>
+      <segment>
+        <source>Tarifa</source>
+        <target>Rate</target>
+      </segment>
+    </unit>
+    <unit id="wizard.amount">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:172,174</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:287,289</note>
+      </notes>
+      <segment>
+        <source>Monto</source>
+        <target>Amount</target>
+      </segment>
+    </unit>
+    <unit id="invoice.paidDone">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:315</note>
+      </notes>
+      <segment>
+        <source>Factura marcada como pagada.</source>
+        <target>Invoice marked as paid.</target>
+      </segment>
+    </unit>
+    <unit id="invoice.voidDone">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-detail.ts:316</note>
+      </notes>
+      <segment>
+        <source>Factura anulada. Sus horas se pueden facturar otra vez.</source>
+        <target>Invoice voided. Its hours can be invoiced again.</target>
+      </segment>
+    </unit>
+    <unit id="invoices.new">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:52,54</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:2,3</note>
+        <note category="location">projects/app/src/app/features/invoices/invoices.routes.ts:14</note>
+      </notes>
+      <segment>
+        <source>Nueva factura</source>
+        <target>New invoice</target>
+      </segment>
+    </unit>
+    <unit id="common.all">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:60,61</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:69,70</note>
+      </notes>
+      <segment>
+        <source>Todos</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="invoices.from">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:76,77</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:40,41</note>
+      </notes>
+      <segment>
+        <source>Desde</source>
+        <target>From</target>
+      </segment>
+    </unit>
+    <unit id="invoices.to">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:80,81</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Hasta</source>
+        <target>To</target>
+      </segment>
+    </unit>
+    <unit id="invoices.empty">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:95,97</note>
+      </notes>
+      <segment>
+        <source>No hay facturas con estos filtros.</source>
+        <target>No invoices match these filters.</target>
+      </segment>
+    </unit>
+    <unit id="invoices.col.number">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:104</note>
+      </notes>
+      <segment>
+        <source>N.º</source>
+        <target>No.</target>
+      </segment>
+    </unit>
+    <unit id="totals.total">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:132,133</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:38,39</note>
+      </notes>
+      <segment>
+        <source>Total</source>
+        <target>Total</target>
+      </segment>
+    </unit>
+    <unit id="invoices.col.sii">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-list.ts:141</note>
+      </notes>
+      <segment>
+        <source>SII</source>
+        <target>SII</target>
+      </segment>
+    </unit>
+    <unit id="totals.neto">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:29,31</note>
+      </notes>
+      <segment>
+        <source>Neto</source>
+        <target>Net</target>
+      </segment>
+    </unit>
+    <unit id="totals.iva">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:36,37</note>
+      </notes>
+      <segment>
+        <source>IVA (<ph id="0" equiv="INTERPOLATION" disp="{{ t.taxPercent | number: &apos;1.0-2&apos; }}"/> %)</source>
+        <target>VAT (<ph id="0" equiv="INTERPOLATION" disp="{{ t.taxPercent | number: &apos;1.0-2&apos; }}"/> %)</target>
+      </segment>
+    </unit>
+    <unit id="totals.bruto">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:41,43</note>
+      </notes>
+      <segment>
+        <source>Bruto</source>
+        <target>Gross</target>
+      </segment>
+    </unit>
+    <unit id="totals.retencion">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>Retención (<ph id="0" equiv="INTERPOLATION" disp="{{ t.taxPercent | number: &apos;1.0-2&apos; }}"/> %)</source>
+        <target>Withholding (<ph id="0" equiv="INTERPOLATION" disp="{{ t.taxPercent | number: &apos;1.0-2&apos; }}"/> %)</target>
+      </segment>
+    </unit>
+    <unit id="totals.liquido">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Líquido</source>
+        <target>Net payable</target>
+      </segment>
+    </unit>
+    <unit id="totals.ufSnapshot">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:56,60</note>
+      </notes>
+      <segment>
+        <source> Convertido a pesos con la UF del <ph id="0" equiv="INTERPOLATION" disp="{{ displayDate(t.ufDate) | date: &apos;longDate&apos; : &apos;UTC&apos; }}"/>: $<ph id="1" equiv="INTERPOLATION_1" disp="{{ t.ufValue | number: &apos;1.2-2&apos; }}"/> </source>
+        <target> Converted to pesos at the UF of <ph id="0" equiv="INTERPOLATION" disp="{{ displayDate(t.ufDate) | date: &apos;longDate&apos; : &apos;UTC&apos; }}"/>: $<ph id="1" equiv="INTERPOLATION_1" disp="{{ t.ufValue | number: &apos;1.2-2&apos; }}"/> </target>
+      </segment>
+    </unit>
+    <unit id="totals.retencionNote">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-totals.ts:62,66</note>
+      </notes>
+      <segment>
+        <source> El cliente paga el líquido al emisor y entera la retención al SII. </source>
+        <target> The client pays the net amount to the issuer and pays the withholding to SII. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.step.client">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:10,11</note>
+      </notes>
+      <segment>
+        <source>Cliente y período</source>
+        <target>Client and period</target>
+      </segment>
+    </unit>
+    <unit id="wizard.inactiveClient">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:30,32</note>
+      </notes>
+      <segment>
+        <source>Cliente inactivo: sus horas aprobadas se pueden facturar igual.</source>
+        <target>Inactive client: its approved hours can still be invoiced.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.clientRequired">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Elige un cliente.</source>
+        <target>Choose a client.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.periodDays">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:56,60</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="ICU" disp="{periodDays(), plural, =1 {1 día} other {{{periodDays()}} días}}" subFlows="3011404153726310493"/> </source>
+        <target> <ph id="0" equiv="ICU" disp="{periodDays(), plural, =1 {1 día} other {{{periodDays()}} días}}" subFlows="3011404153726310493"/> </target>
+      </segment>
+    </unit>
+    <unit id="7043237877750874746">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:56,57</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 día} other {<ph id="0" equiv="INTERPOLATION"/> días}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 day} other {<ph id="0" equiv="INTERPOLATION"/> days}}</target>
+      </segment>
+    </unit>
+    <unit id="wizard.overlap">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:65,67</note>
+      </notes>
+      <segment>
+        <source> Este período se cruza con facturas ya emitidas para el cliente. Las horas ya facturadas no se vuelven a ofrecer. </source>
+        <target> This period overlaps invoices already issued for the client. Hours already invoiced are not offered again. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.next">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:82,84</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:142,144</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:250,252</note>
+      </notes>
+      <segment>
+        <source>Siguiente</source>
+        <target>Next</target>
+      </segment>
+    </unit>
+    <unit id="wizard.documentType">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:92,93</note>
+      </notes>
+      <segment>
+        <source>Tipo de documento</source>
+        <target>Document type</target>
+      </segment>
+    </unit>
+    <unit id="wizard.facturaHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:96,97</note>
+      </notes>
+      <segment>
+        <source>: neto + IVA</source>
+        <target>: net + VAT</target>
+      </segment>
+    </unit>
+    <unit id="wizard.boletaHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:100,101</note>
+      </notes>
+      <segment>
+        <source>: sin IVA, con retención</source>
+        <target>: no VAT, with withholding</target>
+      </segment>
+    </unit>
+    <unit id="wizard.clp">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:108,109</note>
+      </notes>
+      <segment>
+        <source>Pesos (CLP)</source>
+        <target>Pesos (CLP)</target>
+      </segment>
+    </unit>
+    <unit id="wizard.uf">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:110,111</note>
+      </notes>
+      <segment>
+        <source>Unidades de fomento (UF)</source>
+        <target>Unidades de fomento (UF)</target>
+      </segment>
+    </unit>
+    <unit id="wizard.ufDate">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:117,118</note>
+      </notes>
+      <segment>
+        <source>Fecha de la UF</source>
+        <target>UF date</target>
+      </segment>
+    </unit>
+    <unit id="wizard.ufDateHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:120,122</note>
+      </notes>
+      <segment>
+        <source>Los montos en UF se pasan a pesos con este valor.</source>
+        <target>UF amounts are converted to pesos at this value.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.ufValue">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:129,132</note>
+      </notes>
+      <segment>
+        <source>UF del <ph id="0" equiv="INTERPOLATION" disp="{{ displayDate(uf.value().date) | date: &apos;longDate&apos; : &apos;UTC&apos; }}"/>: $<ph id="1" equiv="INTERPOLATION_1" disp="{{
+              uf.value().value | number: &apos;1.2-2&apos;
+            }}"/></source>
+        <target>UF of <ph id="0" equiv="INTERPOLATION" disp="{{ displayDate(uf.value().date) | date: &apos;longDate&apos; : &apos;UTC&apos; }}"/>: $<ph id="1" equiv="INTERPOLATION_1" disp="{{
+              uf.value().value | number: &apos;1.2-2&apos;
+            }}"/></target>
+      </segment>
+    </unit>
+    <unit id="wizard.previous">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:141,142</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:246,247</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:320,321</note>
+      </notes>
+      <segment>
+        <source>Atrás</source>
+        <target>Back</target>
+      </segment>
+    </unit>
+    <unit id="wizard.step.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:149,150</note>
+      </notes>
+      <segment>
+        <source>Horas</source>
+        <target>Hours</target>
+      </segment>
+    </unit>
+    <unit id="wizard.noHours">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:161,163</note>
+      </notes>
+      <segment>
+        <source> No hay horas aprobadas sin facturar para este cliente en el período. </source>
+        <target> There are no approved, uninvoiced hours for this client in the period. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.hoursIntro">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:165,167</note>
+      </notes>
+      <segment>
+        <source> Horas aprobadas y aún no facturadas, una línea por consultor y proyecto. Puedes ajustar el texto, rebajar las horas o cambiar la tarifa. </source>
+        <target> Approved hours not yet invoiced, one line per contractor and project. You can adjust the text, lower the hours or change the rate. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.ufMissing">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:170,172</note>
+      </notes>
+      <segment>
+        <source> Falta el valor de la UF para convertir tarifas. Elige otra fecha de UF o escribe la tarifa. </source>
+        <target> The UF value needed to convert rates is missing. Pick another UF date or type the rate. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.hoursMax">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:204,205</note>
+      </notes>
+      <segment>
+        <source>Máximo <ph id="0" equiv="INTERPOLATION" disp="{{ g.hours | number: &apos;1.0-2&apos; }}"/> h.</source>
+        <target>At most <ph id="0" equiv="INTERPOLATION" disp="{{ g.hours | number: &apos;1.0-2&apos; }}"/> h.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.quarter">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:207,208</note>
+      </notes>
+      <segment>
+        <source>En cuartos de hora.</source>
+        <target>In quarter hours.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.hoursMin">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:209,210</note>
+      </notes>
+      <segment>
+        <source>Al menos 0,25 h.</source>
+        <target>At least 0.25 h.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.rateConverted">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:216,217</note>
+      </notes>
+      <segment>
+        <source>Acordada: <ph id="0" equiv="INTERPOLATION" disp="{{ agreedRate(g) }}"/></source>
+        <target>Agreed: <ph id="0" equiv="INTERPOLATION" disp="{{ agreedRate(g) }}"/></target>
+      </segment>
+    </unit>
+    <unit id="wizard.rateInvalid">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:218,219</note>
+      </notes>
+      <segment>
+        <source>Tarifa no válida.</source>
+        <target>Invalid rate.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.estimate">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:232,234</note>
+      </notes>
+      <segment>
+        <source>Subtotal estimado:</source>
+        <target>Estimated subtotal:</target>
+      </segment>
+    </unit>
+    <unit id="wizard.noLines">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:242,245</note>
+      </notes>
+      <segment>
+        <source>Incluye al menos una línea.</source>
+        <target>Include at least one line.</target>
+      </segment>
+    </unit>
+    <unit id="wizard.reload">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:248,250</note>
+      </notes>
+      <segment>
+        <source> Volver a cargar horas </source>
+        <target> Reload hours </target>
+      </segment>
+    </unit>
+    <unit id="wizard.step.review">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:257,258</note>
+      </notes>
+      <segment>
+        <source>Revisión</source>
+        <target>Review</target>
+      </segment>
+    </unit>
+    <unit id="wizard.reviewFor">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:272,273</note>
+      </notes>
+      <segment>
+        <source> para </source>
+        <target> for </target>
+      </segment>
+    </unit>
+    <unit id="wizard.issueDate">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:274,275</note>
+      </notes>
+      <segment>
+        <source>emisión</source>
+        <target>issued</target>
+      </segment>
+    </unit>
+    <unit id="wizard.serverNote">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:315,317</note>
+      </notes>
+      <segment>
+        <source> Montos calculados por el servidor con las tasas vigentes hoy. Al emitir, el documento se envía al SII simulado. </source>
+        <target> Amounts calculated by the server with the rates in force today. Issuing sends the document to the simulated SII. </target>
+      </segment>
+    </unit>
+    <unit id="wizard.discard">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:322,324</note>
+      </notes>
+      <segment>
+        <source> Descartar borrador </source>
+        <target> Discard draft </target>
+      </segment>
+    </unit>
+    <unit id="wizard.issue">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.html:331,332</note>
+      </notes>
+      <segment>
+        <source> Emitir </source>
+        <target> Issue </target>
+      </segment>
+    </unit>
+    <unit id="wizard.rateUf">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:344</note>
+      </notes>
+      <segment>
+        <source>Tarifa por hora (UF)</source>
+        <target>Hourly rate (UF)</target>
+      </segment>
+    </unit>
+    <unit id="wizard.rateClp">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:345</note>
+      </notes>
+      <segment>
+        <source>Tarifa por hora ($)</source>
+        <target>Hourly rate ($)</target>
+      </segment>
+    </unit>
+    <unit id="wizard.leave">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:501</note>
+      </notes>
+      <segment>
+        <source>Hay una factura sin emitir. El borrador se guarda en esta pestaña. ¿Salir de todos modos?</source>
+        <target>There is an invoice not yet issued. The draft is kept in this tab. Leave anyway?</target>
+      </segment>
+    </unit>
+    <unit id="invoice.detailTitle">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/invoices.routes.ts:20</note>
+      </notes>
+      <segment>
+        <source>Detalle de factura</source>
+        <target>Invoice detail</target>
+      </segment>
+    </unit>
+    <unit id="sii.simulatedHint">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/simulated-badge.ts:8,9</note>
+      </notes>
+      <segment>
+        <source>Simulación: no se envía ningún documento real al SII</source>
+        <target>Simulation: no real document is sent to SII</target>
+      </segment>
+    </unit>
+    <unit id="sii.simulated">
+      <notes>
+        <note category="location">projects/app/src/app/features/invoices/simulated-badge.ts:11,14</note>
+      </notes>
+      <segment>
+        <source>SIMULADO</source>
+        <target>SIMULATED</target>
+      </segment>
+    </unit>
+    <unit id="paginator.perPage">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:7</note>
+      </notes>
+      <segment>
+        <source>Por página:</source>
+        <target>Per page:</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:8</note>
+      </notes>
+      <segment>
+        <source>Página siguiente</source>
+        <target>Next page</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:9</note>
+      </notes>
+      <segment>
+        <source>Página anterior</source>
+        <target>Previous page</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:10</note>
+      </notes>
+      <segment>
+        <source>Primera página</source>
+        <target>First page</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:11</note>
+      </notes>
+      <segment>
+        <source>Última página</source>
+        <target>Last page</target>
+      </segment>
+    </unit>
+    <unit id="paginator.empty">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:15</note>
+      </notes>
+      <segment>
+        <source>0 de 0</source>
+        <target>0 of 0</target>
+      </segment>
+    </unit>
+    <unit id="paginator.range">
+      <notes>
+        <note category="location">projects/app/src/app/shared/paginator-intl.ts:19</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="from" disp="from"/>–<ph id="1" equiv="to" disp="to"/> de <ph id="2" equiv="total" disp="length"/></source>
+        <target><ph id="0" equiv="from" disp="from"/>–<ph id="1" equiv="to" disp="to"/> of <ph id="2" equiv="total" disp="length"/></target>
       </segment>
     </unit>
   </file>

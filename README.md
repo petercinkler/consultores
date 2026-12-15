@@ -2,7 +2,7 @@
 
 Time tracking and invoicing for contractors, built around Chilean business rules: RUT validation, CLP and UF amounts, 19% IVA on facturas, and boletas de honorarios with a retention rate that changes every year. Full stack: **Angular 22 + Angular Material** on the front end and **Spring Boot 4 / Java 25** on the back end, with PostgreSQL.
 
-> Status: phase 2 (Chilean business rules). See [PLAN.md](PLAN.md) for the roadmap.
+> Status: phase 4 (invoicing). See [PLAN.md](PLAN.md) for the roadmap.
 
 ## How to run
 
@@ -96,9 +96,11 @@ The `demo` profile (on by default in Docker Compose; set `SPRING_PROFILES_ACTIVE
 | contractor@demo.cl | Contractor (bills with facturas) |
 | contractor.boleta@demo.cl | Contractor (bills with boletas de honorarios) |
 
-The seed also adds three clients, three projects managed by `manager@demo.cl`, an approved week three weeks back and a submitted week last week, dated from the day the database is created. The current week is left empty for you to fill in.
+The seed also adds four clients (one of which the simulated SII always rejects), four projects managed by `manager@demo.cl`, an approved week three weeks back and a submitted week last week, dated from the day the database is created. The current week is left empty for you to fill in.
 
 **A two-minute tour:** sign in as María (`contractor@demo.cl`) and log this week's hours under *Mis horas*. Type `7,5` or `7:30`, move with the arrow keys, and submit. Then sign in as Rodrigo (`manager@demo.cl`), open *Aprobaciones* and reject one project with a comment. Back as María, the comment shows above the grid and the week can be edited again.
+
+**Invoicing:** as Rodrigo, open *Facturas → Nueva factura*, pick *Fintech Demo SpA* and go through the four steps. The approved week bills María (rate in CLP) and Felipe (rate in UF) on one invoice. After *Emitir*, the simulated SII answers within a few seconds and the invoice can be marked as paid. An invoice for *Comercial Rechazo Demo Ltda.* is always rejected; void it to free its hours. María then finds both under *Mis documentos*.
 
 ## Chilean business rules
 
@@ -121,6 +123,16 @@ The seed also adds three clients, three projects managed by `manager@demo.cl`, a
 - Submitting sends each project's hours to that project's manager. The week is approved when every manager approves, and goes back to the contractor as soon as one rejects, always with a comment.
 - The grid saves itself shortly after you stop typing. If you edit the same week in two tabs, the second save gets a 409 and reloads instead of overwriting the first (`@Version` optimistic locking).
 - Contractors only ever reach their own weeks; the API takes the contractor from the token, never from the URL. A manager asking for a review on someone else's project gets a 404.
+
+## How invoicing works
+
+- An invoice goes from the firm to one client for a period. It may cover several contractors: one line per contractor and project, built from hours in fully **approved** weeks that no invoice in force has billed yet. Hours can be lowered (not raised) and rates changed per line; rates are expressed in the invoice's currency, converting a contractor's CLP or UF rate at the UF value of the day.
+- The wizard's figures are a preview. The review step shows the server's calculation, and issuing stores a snapshot: UF value and date, tax percent and every total. Later rate or UF changes never alter an issued invoice.
+- An hour is billed at most once: a unique index on `invoice_line_entry.time_entry_id` makes a second invoice for the same hours fail with a 409, even when both are issued at the same moment. Voiding an invoice frees its hours.
+- **SII is simulated.** `MockSiiDteGateway` behind the `SiiDteGateway` port answers after a few seconds (`SII_MOCK_DELAY`) and rejects the receiver RUTs listed in `app.sii.mock.reject-ruts`. Every such answer carries a *SIMULADO* badge in the UI. **No real DTE is ever issued.**
+- Only an invoice SII accepted can be marked as paid; only an issued, unpaid one can be voided.
+- Managers invoice and see only hours and invoices of projects they lead (others answer 404); admins see everything. Contractors see the invoices that include their hours, with only their own lines.
+- Admins add IVA and retention rates under *Impuestos y UF*. A new rate ends the open-ended rate of the same kind on its first day; rates not yet in force can be deleted.
 
 ## Tests and other tasks
 

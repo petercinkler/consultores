@@ -20,3 +20,29 @@ export function reviewStatusLabel(status: ReviewStatus): string {
     ? $localize`:@@status.pending:Pendiente`
     : timesheetStatusLabel(status);
 }
+
+export type InvoiceStatus = 'ISSUED' | 'PAID' | 'VOID';
+export type SiiStatus = 'ENVIADO' | 'ACEPTADO' | 'RECHAZADO';
+
+export function invoiceStatusLabel(status: InvoiceStatus): string {
+  switch (status) {
+    case 'ISSUED':
+      return $localize`:@@status.issued:Emitida`;
+    case 'PAID':
+      return $localize`:@@status.paid:Pagada`;
+    case 'VOID':
+      return $localize`:@@status.void:Anulada`;
+  }
+}
+
+/** The simulated SII's verdict. */
+export function siiStatusLabel(status: SiiStatus): string {
+  switch (status) {
+    case 'ENVIADO':
+      return $localize`:@@status.siiSent:Enviada al SII`;
+    case 'ACEPTADO':
+      return $localize`:@@status.siiAccepted:Aceptada por el SII`;
+    case 'RECHAZADO':
+      return $localize`:@@status.siiRejected:Rechazada por el SII`;
+  }
+}
