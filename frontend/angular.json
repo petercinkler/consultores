@@ -121,7 +121,11 @@
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/ngx-chile/tsconfig.lib.json"
+            "tsConfig": "projects/ngx-chile/tsconfig.lib.json",
+            "assets": [
+              { "glob": "LICENSE", "input": "projects/ngx-chile", "output": "." },
+              { "glob": "CHANGELOG.md", "input": "projects/ngx-chile", "output": "." }
+            ]
           },
           "configurations": {
             "production": {},
