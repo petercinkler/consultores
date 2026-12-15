@@ -49,7 +49,10 @@ import {
 } from './invoices.api';
 import { convertRate, defaultDescription, isQuarterHours, lineAmount } from './invoice-math';
 
-/** Survives a reload of the page (not of the browser session): see PLAN.md §6.4. */
+/**
+ * `sessionStorage` key of the unsaved draft, so a page reload doesn't lose it.
+ * It lasts for the browser tab only, and is cleared when the invoice is issued or discarded.
+ */
 export const DRAFT_KEY = 'consultores.invoice-draft';
 
 type LineForm = FormGroup<{
