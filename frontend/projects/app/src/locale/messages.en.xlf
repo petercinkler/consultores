@@ -169,8 +169,8 @@
         <note category="location">projects/app/src/app/core/layout/language-menu.ts:19,21</note>
       </notes>
       <segment>
-        <source>Cambiar idioma</source>
-        <target>Change language</target>
+        <source>, cambiar idioma</source>
+        <target>, change language</target>
       </segment>
     </unit>
     <unit id="nav.home">
@@ -3121,6 +3121,15 @@
       <segment>
         <source> Todas las horas aprobadas están facturadas </source>
         <target>All approved hours are invoiced</target>
+      </segment>
+    </unit>
+    <unit id="shell.user.buttonSuffix">
+      <notes>
+        <note category="location">projects/app/src/app/core/layout/shell.html:35,38</note>
+      </notes>
+      <segment>
+        <source>, menú de usuario</source>
+        <target>, user menu</target>
       </segment>
     </unit>
   </file>

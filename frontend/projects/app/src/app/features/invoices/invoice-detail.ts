@@ -63,7 +63,11 @@ const SII_POLL_MAX = 30;
           {{ typeLabel(d.documentType) }}
           <ng-container i18n="@@invoice.number">N.º {{ d.number }}</ng-container>
         </h1>
-        <app-status-chip [status]="d.status" />
+        <app-status-chip
+          [status]="d.status"
+          data-testid="invoice-status"
+          [attr.data-status]="d.status"
+        />
         <span class="spacer"></span>
         @if (d.status === 'ISSUED') {
           <button
@@ -75,7 +79,13 @@ const SII_POLL_MAX = 30;
             <mat-icon>paid</mat-icon>
             <ng-container i18n="@@invoice.markPaid">Marcar como pagada</ng-container>
           </button>
-          <button mat-stroked-button type="button" [disabled]="busy()" (click)="act('void')">
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="busy()"
+            (click)="act('void')"
+            data-testid="void"
+          >
             <mat-icon>block</mat-icon>
             <ng-container i18n="@@invoice.void">Anular</ng-container>
           </button>
@@ -130,7 +140,11 @@ const SII_POLL_MAX = 30;
             <app-simulated-badge />
           </h2>
           <p aria-live="polite">
-            <app-status-chip [status]="d.sii.status" />
+            <app-status-chip
+              [status]="d.sii.status"
+              data-testid="sii-status"
+              [attr.data-status]="d.sii.status"
+            />
             @if (d.sii.status === 'ENVIADO') {
               <span class="muted" i18n="@@invoice.siiWaiting">esperando respuesta…</span>
             }

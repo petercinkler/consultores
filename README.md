@@ -140,6 +140,7 @@ The seed also adds four clients (one of which the simulated SII always rejects),
 |---|---|
 | Backend tests (Testcontainers needs Docker) | `cd backend && ./mvnw verify` |
 | Frontend unit tests | `cd frontend && npm test` |
+| Browser tests: axe (WCAG 2.2 AA) on every main page in both languages, plus the invoicing flow | start the stack with `docker compose up`, then `cd frontend && npx playwright install chromium && npm run e2e` (another URL: `E2E_BASE_URL`) |
 | Lint and format (in `frontend/`) | `npm run lint` · `npm run format` |
 | Update the translation source after changing UI text (in `frontend/`) | `npm run i18n:extract`, then translate the new units in `projects/app/src/locale/messages.en.xlf` |
 | Production build of both languages | `cd frontend && npm run build` (output in `dist/app/browser/es` and `/en`) |
