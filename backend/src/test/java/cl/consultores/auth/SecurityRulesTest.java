@@ -73,6 +73,9 @@ class SecurityRulesTest {
     cl.consultores.dashboard.DashboardService dashboard;
 
     @MockitoBean
+    cl.consultores.invoice.InvoicePdf invoicePdf;
+
+    @MockitoBean
     cl.consultores.client.ClientRepository clients;
 
     @MockitoBean

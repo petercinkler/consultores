@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, DOCUMENT } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  LOCALE_ID,
   signal,
   untracked,
 } from '@angular/core';
@@ -69,6 +70,16 @@ const SII_POLL_MAX = 30;
           [attr.data-status]="d.status"
         />
         <span class="spacer"></span>
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="downloading()"
+          (click)="downloadPdf(d)"
+          data-testid="pdf"
+        >
+          <mat-icon>download</mat-icon>
+          <ng-container i18n="@@invoice.pdf">Descargar PDF</ng-container>
+        </button>
         @if (d.status === 'ISSUED') {
           <button
             mat-stroked-button
@@ -266,6 +277,9 @@ export class InvoiceDetail {
   private readonly api = inject(InvoicesApi);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly locale = inject(LOCALE_ID);
+  private readonly document = inject(DOCUMENT);
+  protected readonly downloading = signal(false);
 
   /** From the route, through withComponentInputBinding. */
   readonly id = input.required<string>();
@@ -335,6 +349,27 @@ export class InvoiceDetail {
       }
     } finally {
       this.busy.set(false);
+    }
+  }
+
+  protected async downloadPdf(d: Detail): Promise<void> {
+    this.downloading.set(true);
+    this.actionError.set(null);
+    try {
+      const { blob, filename } = await this.api.pdf(
+        d.id,
+        this.locale.startsWith('en') ? 'en' : 'es',
+      );
+      const url = URL.createObjectURL(blob);
+      const link = this.document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (e) {
+      this.actionError.set(problemMessage(e));
+    } finally {
+      this.downloading.set(false);
     }
   }
 

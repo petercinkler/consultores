@@ -131,6 +131,7 @@ The seed also adds four clients (one of which the simulated SII always rejects),
 - An hour is billed at most once: a unique index on `invoice_line_entry.time_entry_id` makes a second invoice for the same hours fail with a 409, even when both are issued at the same moment. Voiding an invoice frees its hours.
 - **SII is simulated.** `MockSiiDteGateway` behind the `SiiDteGateway` port answers after a few seconds (`SII_MOCK_DELAY`) and rejects the receiver RUTs listed in `app.sii.mock.reject-ruts`. Every such answer carries a *SIMULADO* badge in the UI. **No real DTE is ever issued.**
 - Only an invoice SII accepted can be marked as paid; only an issued, unpaid one can be voided.
+- **PDF:** *Descargar PDF* on the invoice page (`GET /api/v1/invoices/{id}/pdf?lang=es|en`, built with OpenPDF) prints it in the page's language. Every page is watermarked *SIMULADO · SIN VALIDEZ TRIBUTARIA* and says it is not a DTE. The issuing firm comes from `ISSUER_NAME` and `ISSUER_RUT` and defaults to a fictional demo firm.
 - Managers invoice and see only hours and invoices of projects they lead (others answer 404); admins see everything. Contractors see the invoices that include their hours, with only their own lines.
 - Admins add IVA and retention rates under *Impuestos y UF*. A new rate ends the open-ended rate of the same kind on its first day; rates not yet in force can be deleted.
 
