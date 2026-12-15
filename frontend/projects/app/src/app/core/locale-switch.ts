@@ -28,6 +28,17 @@ export class LocaleSwitch {
   hrefFor(target: AppLanguage, routerUrl: string): string {
     const base = this.document.querySelector('base')?.getAttribute('href') ?? '/';
     const root = base.replace(new RegExp(`${this.current.subPath}/$`), '');
-    return `${root}${target.subPath}${routerUrl}`;
+    return `${root}${target.subPath}${stripLanguagePrefixes(routerUrl)}`;
   }
+}
+
+/**
+ * `ng serve` serves one build at "/", so after a switch the router sees "/en/…" as part of the
+ * route. Dropping any leading language segments keeps repeated switches from nesting them
+ * (/en/es/en/…).
+ */
+export function stripLanguagePrefixes(routerUrl: string): string {
+  const prefixes = LANGUAGES.map((l) => l.subPath).join('|');
+  const stripped = routerUrl.replace(new RegExp(`^(/(${prefixes}))+(?=/|\\?|#|$)`), '');
+  return stripped.startsWith('/') ? stripped : `/${stripped}`;
 }
