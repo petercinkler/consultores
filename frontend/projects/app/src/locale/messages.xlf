@@ -1474,7 +1474,7 @@
     </unit>
     <unit id="week.over24">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:127,129</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:131,133</note>
       </notes>
       <segment>
         <source> Un día suma más de 24 horas. Corrígelo para guardar. </source>
@@ -1482,7 +1482,7 @@
     </unit>
     <unit id="week.invalidCell">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:132,135</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:136,139</note>
       </notes>
       <segment>
         <source> Las celdas en rojo no son horas válidas: usa cuartos de hora, como 7,5 o 7:45. </source>
@@ -1490,7 +1490,7 @@
     </unit>
     <unit id="week.state.pending">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:141,143</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:145,147</note>
       </notes>
       <segment>
         <source>Cambios sin guardar…</source>
@@ -1498,7 +1498,7 @@
     </unit>
     <unit id="week.state.saving">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:144,146</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:148,150</note>
       </notes>
       <segment>
         <source>Guardando…</source>
@@ -1506,7 +1506,7 @@
     </unit>
     <unit id="week.state.saved">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:147,149</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:151,153</note>
       </notes>
       <segment>
         <source>Guardado</source>
@@ -1514,7 +1514,7 @@
     </unit>
     <unit id="week.submit">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:162,163</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:166,167</note>
       </notes>
       <segment>
         <source> Enviar a aprobación </source>
@@ -1522,7 +1522,7 @@
     </unit>
     <unit id="week.waiting">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:165,168</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:169,172</note>
       </notes>
       <segment>
         <source>Enviada. Espera la revisión de tu jefe de proyecto.</source>
@@ -1530,7 +1530,7 @@
     </unit>
     <unit id="week.back">
       <notes>
-        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:171,172</note>
+        <note category="location">projects/app/src/app/features/timesheets/timesheet-week.html:175,176</note>
       </notes>
       <segment>
         <source>← Todas mis semanas</source>
