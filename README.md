@@ -2,7 +2,48 @@
 
 Time tracking and invoicing for contractors, built around Chilean business rules: RUT validation, CLP and UF amounts, 19% IVA on facturas, and boletas de honorarios with a retention rate that changes every year. Full stack: **Angular 22 + Angular Material** on the front end and **Spring Boot 4 / Java 25** on the back end, with PostgreSQL.
 
-> Status: phase 4 (invoicing). See [PLAN.md](PLAN.md) for the roadmap.
+> Status: phase 5 (polish). See [PLAN.md](PLAN.md) for the roadmap.
+
+![Issuing a factura: pick the client, price it in UF, adjust the hours, review the server's totals, issue; the simulated SII accepts it and it is marked as paid](docs/demo.gif)
+
+| | | |
+|---|---|---|
+| <img src="docs/screenshots/02-timesheet-week.png" alt="A contractor's week: hours per project and day, with totals" width="260"> | <img src="docs/screenshots/03-home-manager.png" alt="A manager's home page: weeks to approve and approved hours not yet invoiced" width="260"> | <img src="docs/screenshots/05-invoice-wizard-hours.png" alt="Invoice wizard, hours step: one line per contractor and project, rates in UF" width="260"> |
+| <img src="docs/screenshots/07-invoice-detail.png" alt="An invoice: client, UF snapshot, lines, totals and the simulated SII's answer" width="260"> | <img src="docs/screenshots/08-invoice-pdf.png" alt="The invoice PDF, watermarked as simulated" width="260"> | <img src="docs/screenshots/09-admin-tax.png" alt="Admin: IVA and retention rates with their validity, and recent UF values" width="260"> |
+
+More in [docs/screenshots](docs/screenshots): the login page, a week under review, the wizard's review step, the invoice in English and the home page on a phone.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    browser["Browser<br/>Angular 22 + Material<br/>one build per language"]
+    subgraph web["web · nginx"]
+        static["/es/ and /en/<br/>static builds"]
+        proxy["/api proxy"]
+    end
+    subgraph api["api · Spring Boot 4, Java 25"]
+        direction TB
+        rest["REST /api/v1<br/>auth · timesheets · invoices<br/>dashboard · PDF"]
+        uf["UfService<br/>daily cache"]
+        port["SiiDteGateway<br/>(port)"]
+        mock["MockSiiDteGateway<br/>simulated answers"]
+        poll["SiiStatusPoller"]
+        rest --> uf
+        rest --> port
+        poll --> port
+        port -.-> mock
+    end
+    db[("PostgreSQL 18<br/>Flyway migrations")]
+    cmf["CMF API /<br/>mindicador.cl"]
+
+    browser --> static
+    browser -- "JSON + JWT" --> proxy --> rest
+    api --> db
+    uf -- "UF of the day" --> cmf
+```
+
+The API checks every request twice: URL rules and `@PreAuthorize` for the role, then ownership in the service (a contractor reaches only their own weeks, a manager only their projects). Money and dates follow the rules in [Chilean business rules](#chilean-business-rules); no real DTE ever leaves the system.
 
 ## How to run
 
@@ -153,5 +194,7 @@ backend/    Spring Boot API (Flyway migrations in src/main/resources/db)
 frontend/   Angular workspace
   projects/app/        the application
   projects/ngx-chile/  reusable library: RUT, CLP and UF helpers (phase 2)
+  e2e/                 Playwright + axe browser tests
+docs/       the README's screenshots and demo GIF
 docker-compose.yml     db + api + web (nginx)
 ```
