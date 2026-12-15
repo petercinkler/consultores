@@ -326,6 +326,7 @@
           type="button"
           [disabled]="!preview() || issuing()"
           (click)="issue()"
+          data-testid="issue"
           i18n="@@wizard.issue"
         >
           Emitir

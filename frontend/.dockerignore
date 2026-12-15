@@ -3,3 +3,6 @@ dist
 .angular
 coverage
 .vscode
+test-results
+playwright-report
+e2e

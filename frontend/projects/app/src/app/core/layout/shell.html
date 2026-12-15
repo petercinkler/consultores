@@ -25,16 +25,17 @@
 
   <app-language-menu />
 
-  <button
-    mat-button
-    class="user-button"
-    [matMenuTriggerFor]="userMenu"
-    i18n-aria-label="@@shell.user.button"
-    aria-label="Menú de usuario"
-  >
+  <button mat-button class="user-button" [matMenuTriggerFor]="userMenu">
     <mat-icon aria-hidden="true">account_circle</mat-icon>
+    <!-- The accessible name starts with the visible text (WCAG 2.5.3). -->
     @if (!isHandset()) {
-      <span>{{ auth.user()?.displayName }}</span>
+      <span>{{ auth.user()?.displayName }}</span><span
+        class="cdk-visually-hidden"
+        i18n="@@shell.user.buttonSuffix"
+        >, menú de usuario</span
+      >
+    } @else {
+      <span class="cdk-visually-hidden" i18n="@@shell.user.button">Menú de usuario</span>
     }
   </button>
   <mat-menu #userMenu="matMenu" xPosition="before">

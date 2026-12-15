@@ -12,14 +12,11 @@ import { LANGUAGES, LocaleSwitch } from '../locale-switch';
   selector: 'app-language-menu',
   imports: [MatButtonModule, MatIconModule, MatMenuModule],
   template: `
-    <button
-      mat-button
-      [matMenuTriggerFor]="languageMenu"
-      i18n-aria-label="@@shell.language.button"
-      aria-label="Cambiar idioma"
-    >
+    <!-- The accessible name starts with the visible text (WCAG 2.5.3), then says what it does. -->
+    <button mat-button [matMenuTriggerFor]="languageMenu">
       <mat-icon aria-hidden="true">language</mat-icon>
-      {{ localeSwitch.current.label }}
+      {{ localeSwitch.current.label
+      }}<span class="cdk-visually-hidden" i18n="@@shell.language.button">, cambiar idioma</span>
     </button>
     <mat-menu #languageMenu="matMenu">
       @for (language of languages; track language.locale) {

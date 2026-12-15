@@ -70,7 +70,7 @@ export interface InvoiceActionData {
       </mat-dialog-content>
       <mat-dialog-actions align="end">
         <button mat-button type="button" mat-dialog-close i18n="@@common.cancel">Cancelar</button>
-        <button mat-flat-button type="submit">
+        <button mat-flat-button type="submit" data-testid="confirm">
           @if (data.kind === 'pay') {
             <ng-container i18n="@@invoice.markPaid">Marcar como pagada</ng-container>
           } @else {
