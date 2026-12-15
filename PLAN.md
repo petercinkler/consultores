@@ -247,6 +247,11 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 - **Inactive clients** can still be invoiced for approved hours.
 - **Managers** invoice only hours of projects they lead and see only invoices made entirely of those; admins see all.
 
+### Decisions (2026-12-15, phase 5)
+- **Invoice PDF:** OpenPDF, rendered on the server in the language the user has the app in (`?lang=es|en`). It is deliberately unmistakable as a demo: "(simulada)" in the title, a diagonal *SIMULADO · SIN VALIDEZ TRIBUTARIA* watermark on every page, a footer saying it is not a DTE, and no SII stamp or barcode.
+- **Issuer:** the firm on the PDF comes from `ISSUER_NAME` and `ISSUER_RUT`, defaulting to a fictional demo firm.
+- **Browser tests** run in the `compose` CI job, against the same images that get deployed.
+
 ## 11. Phase 0 status: done
 - The backend (Spring Boot 4.2, Java 25) has `GET /api/v1/meta`, actuator health with probes, Swagger UI at `/api/docs`, a Flyway baseline and a `demo` profile with its own migration folder. Its full-context test runs against Postgres through Testcontainers and is skipped when Docker is not available.
 - The frontend (Angular 22) has the Material shell: skip link, toolbar, language menu and a footer showing the API version. Home and 404 pages are lazy loaded. Production builds are localized and output `/es/` and `/en/`. The workspace includes the `ngx-chile` library stub and ESLint with the accessibility rules.
@@ -309,3 +314,12 @@ Phase 2 comes before the CRUD on purpose: the local business rules are what set 
 - **Tests:** back end `InvoiceTest`, `MockSiiDteGatewayTest`, `TaxRateTest`, the role matrix in `SecurityRulesTest`, and `InvoiceFlowIntegrationTest` (Testcontainers: issue, accept, pay, stale version, ownership 404s, rejection then void, rule codes, tax-rate add and delete). Front end: invoice math, the pay/void dialog, and the wizard (lines, validators, issue, draft restore in CLP and UF).
 - **Checked by hand** against PostgreSQL and in headless Chromium: the whole flow above, both languages build, and the screenshots looked right. The browser check found two wizard bugs, both fixed with tests. A restored UF draft converted untyped rates as if the invoice were in CLP (35.000 UF per hour). And a reload right after an edit could lose the last 300 ms of changes.
 - **Not done here:** dashboard cards per role, and the invoice PDF (phase 5).
+
+## 16. Phase 5 status: done
+- **Leftovers from earlier phases:** the language menu no longer nests prefixes in dev (`/en/es/en/…`). The home page cards show live figures from `GET /api/v1/dashboard`: a contractor's hours this week, weeks awaiting approval and last document; a manager's weeks to approve; approved hours not yet invoiced, estimated in pesos (UF rates at today's UF), for a manager's projects or, for an admin, all of them.
+- **Accessibility:** Playwright + `@axe-core/playwright` (`frontend/e2e`) check WCAG 2.2 A and AA on every main page, for each role, in both languages; serious and critical violations fail CI. The first run found one problem, fixed: the language and user buttons had accessible names that did not include their visible text (WCAG 2.5.3). The run now reports no violations of any impact.
+- **Invoicing flow in the browser:** issue a boleta to the client the simulated SII rejects, download its PDF, void it. Voiding frees the hours, so the test can run any number of times.
+- **ES/EN:** the production build already refuses missing translations. A scan of every page of the English build found one untranslated label ("IVA" on the home page), now "VAT". Chilean terms stay in brackets on purpose, e.g. "Invoice (factura)".
+- **Invoice PDF:** `GET /api/v1/invoices/{id}/pdf`, with the same visibility as the invoice; a *Descargar PDF* button on the invoice page.
+- **README:** a demo GIF of the invoicing flow, six screenshots (eleven in `docs/screenshots`), and an architecture diagram in Mermaid.
+- **Tests added:** `DashboardIntegrationTest`, `InvoicePdfTest` (text extracted from the rendered PDF, both languages), the PDF in `InvoiceFlowIntegrationTest`, `locale-switch.spec.ts`, `dashboard.spec.ts`, and the 10 browser tests.
