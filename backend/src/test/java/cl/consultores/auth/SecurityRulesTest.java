@@ -70,6 +70,9 @@ class SecurityRulesTest {
     cl.consultores.uf.UfService uf;
 
     @MockitoBean
+    cl.consultores.dashboard.DashboardService dashboard;
+
+    @MockitoBean
     cl.consultores.client.ClientRepository clients;
 
     @MockitoBean

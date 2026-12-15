@@ -1379,7 +1379,7 @@
     </unit>
     <unit id="dashboard.card.timesheets.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:23</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:33</note>
       </notes>
       <segment>
         <source>Mis horas</source>
@@ -1387,7 +1387,7 @@
     </unit>
     <unit id="dashboard.card.timesheets.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:24</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:34</note>
       </notes>
       <segment>
         <source>Registra las horas de la semana y envíalas a aprobación.</source>
@@ -1395,7 +1395,7 @@
     </unit>
     <unit id="dashboard.card.documents.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:30</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:41</note>
       </notes>
       <segment>
         <source>Mis documentos</source>
@@ -1403,7 +1403,7 @@
     </unit>
     <unit id="dashboard.card.documents.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:31</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:42</note>
       </notes>
       <segment>
         <source>Revisa las facturas y boletas emitidas a tu nombre.</source>
@@ -1411,7 +1411,7 @@
     </unit>
     <unit id="dashboard.card.approvals.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:37</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:49</note>
       </notes>
       <segment>
         <source>Aprobaciones</source>
@@ -1419,7 +1419,7 @@
     </unit>
     <unit id="dashboard.card.approvals.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:38</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:50</note>
       </notes>
       <segment>
         <source>Semanas enviadas por los consultores de tus proyectos.</source>
@@ -1427,7 +1427,7 @@
     </unit>
     <unit id="dashboard.card.invoices.title">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:44</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:57</note>
       </notes>
       <segment>
         <source>Facturas</source>
@@ -1435,7 +1435,7 @@
     </unit>
     <unit id="dashboard.card.invoices.body">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:45</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:58</note>
       </notes>
       <segment>
         <source>Emite facturas o boletas de honorarios a partir de horas aprobadas.</source>
@@ -1443,15 +1443,127 @@
     </unit>
     <unit id="dashboard.greeting">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:55,56</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:78,79</note>
       </notes>
       <segment>
         <source>Hola, <ph id="0" equiv="INTERPOLATION" disp="{{ firstName() }}"/></source>
       </segment>
     </unit>
+    <unit id="dashboard.week.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:99,100</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ c.hoursThisWeek | number: &apos;1.0-2&apos; }}"/> h esta semana </source>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:109,111</note>
+      </notes>
+      <segment>
+        <source>Ninguna semana esperando aprobación.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.one">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:114,116</note>
+      </notes>
+      <segment>
+        <source>1 semana esperando aprobación.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.many">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:119,120</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ c.weeksAwaitingApproval }}"/> semanas esperando aprobación. </source>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:132,133</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ typeLabel(d.documentType) }}"/> N.º <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.number }}"/></source>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.last">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:137,139</note>
+      </notes>
+      <segment>
+        <source> Tus horas: <ph id="0" equiv="INTERPOLATION" disp="{{ d.amountClp | clp }}"/> · emitida el <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.issueDate | date: &apos;longDate&apos; }}"/> </source>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:141,143</note>
+      </notes>
+      <segment>
+        <source>Aún no hay documentos con tus horas.</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.one">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:150,151</note>
+      </notes>
+      <segment>
+        <source>1 semana por aprobar</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.many">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:152,153</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ n }}"/> semanas por aprobar</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:156,158</note>
+      </notes>
+      <segment>
+        <source>Nada por aprobar</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:164,165</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledHours | number: &apos;1.0-2&apos; }}"/> h aprobadas sin facturar </source>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.clp">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:169,170</note>
+      </notes>
+      <segment>
+        <source>Unos <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledClp | clp }}"/> a las tarifas actuales</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.uf">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:173,174</note>
+      </notes>
+      <segment>
+        <source> (UF del <ph id="0" equiv="INTERPOLATION" disp="{{ inv.ufDate | date: &apos;shortDate&apos; }}"/>)</source>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:180,181</note>
+      </notes>
+      <segment>
+        <source> Todas las horas aprobadas están facturadas </source>
+      </segment>
+    </unit>
     <unit id="dashboard.card.open">
       <notes>
-        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:74,75</note>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:191,192</note>
       </notes>
       <segment>
         <source>Abrir</source>

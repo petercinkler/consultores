@@ -18,4 +18,11 @@ public final class CurrentUser {
         }
         throw new AuthenticationCredentialsNotFoundException("No signed-in user");
     }
+
+    /** Whether the signed-in user has the role, given without the {@code ROLE_} prefix. */
+    public static boolean hasRole(String role) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(a -> ("ROLE_" + role).equals(a.getAuthority()));
+    }
 }

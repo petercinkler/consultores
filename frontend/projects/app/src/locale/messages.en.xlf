@@ -2997,5 +2997,131 @@
         <target><ph id="0" equiv="from" disp="from"/>–<ph id="1" equiv="to" disp="to"/> of <ph id="2" equiv="total" disp="length"/></target>
       </segment>
     </unit>
+    <unit id="dashboard.week.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:99,100</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ c.hoursThisWeek | number: &apos;1.0-2&apos; }}"/> h esta semana </source>
+        <target> <ph id="0" equiv="INTERPOLATION" disp="{{ c.hoursThisWeek | number: &apos;1.0-2&apos; }}"/> h this week </target>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:109,111</note>
+      </notes>
+      <segment>
+        <source>Ninguna semana esperando aprobación.</source>
+        <target>No weeks awaiting approval.</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.one">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:114,116</note>
+      </notes>
+      <segment>
+        <source>1 semana esperando aprobación.</source>
+        <target>1 week awaiting approval.</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.week.awaiting.many">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:119,120</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ c.weeksAwaitingApproval }}"/> semanas esperando aprobación. </source>
+        <target> <ph id="0" equiv="INTERPOLATION" disp="{{ c.weeksAwaitingApproval }}"/> weeks awaiting approval. </target>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.title">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:132,133</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ typeLabel(d.documentType) }}"/> N.º <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.number }}"/></source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ typeLabel(d.documentType) }}"/> No. <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.number }}"/></target>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.last">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:137,139</note>
+      </notes>
+      <segment>
+        <source> Tus horas: <ph id="0" equiv="INTERPOLATION" disp="{{ d.amountClp | clp }}"/> · emitida el <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.issueDate | date: &apos;longDate&apos; }}"/> </source>
+        <target> Your hours: <ph id="0" equiv="INTERPOLATION" disp="{{ d.amountClp | clp }}"/> · issued on <ph id="1" equiv="INTERPOLATION_1" disp="{{ d.issueDate | date: &apos;longDate&apos; }}"/> </target>
+      </segment>
+    </unit>
+    <unit id="dashboard.documents.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:141,143</note>
+      </notes>
+      <segment>
+        <source>Aún no hay documentos con tus horas.</source>
+        <target>No documents with your hours yet.</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.one">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:150,151</note>
+      </notes>
+      <segment>
+        <source>1 semana por aprobar</source>
+        <target>1 week to approve</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.many">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:152,153</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ n }}"/> semanas por aprobar</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ n }}"/> weeks to approve</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.approvals.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:156,158</note>
+      </notes>
+      <segment>
+        <source>Nada por aprobar</source>
+        <target>Nothing to approve</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.hours">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:164,165</note>
+      </notes>
+      <segment>
+        <source> <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledHours | number: &apos;1.0-2&apos; }}"/> h aprobadas sin facturar </source>
+        <target> <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledHours | number: &apos;1.0-2&apos; }}"/> approved hours not invoiced </target>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.clp">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:169,170</note>
+      </notes>
+      <segment>
+        <source>Unos <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledClp | clp }}"/> a las tarifas actuales</source>
+        <target>About <ph id="0" equiv="INTERPOLATION" disp="{{ inv.unbilledClp | clp }}"/> at current rates</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.uf">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:173,174</note>
+      </notes>
+      <segment>
+        <source> (UF del <ph id="0" equiv="INTERPOLATION" disp="{{ inv.ufDate | date: &apos;shortDate&apos; }}"/>)</source>
+        <target> (UF of <ph id="0" equiv="INTERPOLATION" disp="{{ inv.ufDate | date: &apos;shortDate&apos; }}"/>)</target>
+      </segment>
+    </unit>
+    <unit id="dashboard.unbilled.none">
+      <notes>
+        <note category="location">projects/app/src/app/features/dashboard/dashboard.ts:180,181</note>
+      </notes>
+      <segment>
+        <source> Todas las horas aprobadas están facturadas </source>
+        <target>All approved hours are invoiced</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
