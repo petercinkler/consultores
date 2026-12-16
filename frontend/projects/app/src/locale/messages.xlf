@@ -2360,7 +2360,7 @@
     </unit>
     <unit id="wizard.rateUf">
       <notes>
-        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:351</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:354</note>
       </notes>
       <segment>
         <source>Tarifa por hora (UF)</source>
@@ -2368,7 +2368,7 @@
     </unit>
     <unit id="wizard.rateClp">
       <notes>
-        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:352</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:355</note>
       </notes>
       <segment>
         <source>Tarifa por hora ($)</source>
@@ -2376,7 +2376,7 @@
     </unit>
     <unit id="wizard.leave">
       <notes>
-        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:510</note>
+        <note category="location">projects/app/src/app/features/invoices/invoice-wizard.ts:513</note>
       </notes>
       <segment>
         <source>Hay una factura sin emitir. El borrador se guarda en esta pestaña. ¿Salir de todos modos?</source>
