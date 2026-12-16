@@ -29,6 +29,7 @@ import org.springframework.test.web.servlet.ResultMatcher;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import cl.consultores.TestcontainersConfiguration;
+import cl.consultores.shared.chile.ChileTime;
 import cl.consultores.user.AppUser;
 import cl.consultores.user.AppUserRepository;
 import cl.consultores.user.Role;
@@ -58,8 +59,9 @@ class InvoiceFlowIntegrationTest {
     @Autowired
     SiiStatusPoller poller;
 
-    private final String from = LocalDate.now().minusDays(60).toString();
-    private final String to = LocalDate.now().toString();
+    // Chile's date, as the API uses: the server's own date (UTC on CI) is a day ahead in the evening.
+    private final String from = LocalDate.now(ChileTime.ZONE).minusDays(60).toString();
+    private final String to = LocalDate.now(ChileTime.ZONE).toString();
 
     @Test
     void issueAcceptPay() throws Exception {
